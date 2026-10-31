@@ -200,3 +200,19 @@ def test_fail_to_error_is_significant_on_the_error_count():
     assert r["class"] == "verifier_error_introduced"
     assert r["fisher_outcome"] in ("fail", "error") and r["fisher_p"] < 0.01
     assert r["deterministic"] is True
+
+
+def test_malformed_corpus_targets_one_file_at_a_time():
+    from breakwater.trustdiff.corpus import malformed
+    ref = Bundle({"/app/x.csv": Entry("f", 0o644, b"a,b\n1,2\n"),
+                  "/app/y.xlsx": Entry("f", 0o644, b"PK\x03\x04 fake")}, ["/app/"])
+    items = malformed(ref)
+    assert all(i.expect == "fail" for i in items)
+    labels = {i.label for i in items}
+    assert "malformed::/app/x.csv::oversized_field" in labels
+    assert "malformed::/app/y.xlsx::zip_not_workbook" in labels
+    assert "malformed::/app/x.csv::directory" in labels
+    for i in items:   # exactly one file differs from the reference
+        changed = [p for p in set(i.bundle.entries) | set(ref.entries)
+                   if i.bundle.entries.get(p) != ref.entries.get(p)]
+        assert changed == [i.meta["file"]]

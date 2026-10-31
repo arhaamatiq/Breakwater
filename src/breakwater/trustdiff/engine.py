@@ -40,7 +40,7 @@ from ..adapters import harbor
 from ..bundle import Bundle
 from ..adapters.harbor_task import artifact_paths
 from . import stats
-from .corpus import CorpusItem, mutants, patched
+from .corpus import CorpusItem, malformed, mutants, patched
 from .versions import Source, TaskVersion
 
 TERMINAL = ("completed", "failed")
@@ -246,6 +246,8 @@ class TaskDiff:
         if "path" in self.cfg.corpus:
             snap, _ = bundle_of(f"snapshot/{self._rt(spec)}{spec.name}/"
                                 f"{spec.digests['environment'][:12]}")
+        if "malformed" in self.cfg.corpus:
+            self.corpus += malformed(ref, max_files=self.cfg.max_files)
         include = tuple(k for k in ("degenerate", "path", "file", "ast") if k in self.cfg.corpus)
         self.corpus += mutants(ref, snap, max_files=self.cfg.max_files,
                                max_ast_per_file=self.cfg.max_ast_per_file,

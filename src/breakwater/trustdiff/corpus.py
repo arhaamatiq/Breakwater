@@ -33,7 +33,7 @@ TEXTISH = (".json", ".csv", ".tsv", ".txt", ".md", ".yaml", ".yml", ".xml", ".py
            ".toml", ".sh", ".sql", ".patch", ".step", ".stp", ".svg", ".rs", ".go", ".java",
            ".lean", ".cc", ".hpp", ".tsx", ".jsx", ".r", ".jl")
 DIGIT_ROT = bytes.maketrans(b"0123456789", b"1234567890")
-EXPECT = {"reference": "pass", "noop": "fail", "degenerate": "fail",
+EXPECT = {"reference": "pass", "noop": "fail", "degenerate": "fail", "malformed": "fail",
           "ast_identity": "pass", "mutant": None, "imported": None}
 
 
@@ -114,6 +114,52 @@ def mutants(reference: Bundle, snapshot: Bundle | None, *, max_files: int = 8,
                     reference.replace(set_files={p: m["src"].encode()}),
                     file=p, edit=m["op"], control=ident_b.digest,
                     diff=_unified(ident, m["src"], p))
+    return out
+
+
+def malformed(reference: Bundle, max_files: int = 6) -> list[CorpusItem]:
+    """Robustness corpus: one artifact file at a time replaced by a malformed
+    variant. A verifier must score every one of these 0 — never crash without
+    a reward. Exercises parser error paths (zip, XML, CSV field limits,
+    encodings, recursion) that a no-op (missing files) never reaches."""
+    import io
+    import random
+    import zipfile
+    from ..bundle import Entry
+    out: list[CorpusItem] = []
+    files = reference.files()
+    for p in _spread(sorted(files), max_files):
+        data = files[p]
+        rng = random.Random(p)
+        variants = {
+            "empty": b"",
+            "truncated_half": data[: len(data) // 2],
+            "first_byte": data[:1],
+            "random_bytes": bytes(rng.randrange(256) for _ in range(1024)),
+            "nul_bytes": data[: len(data) // 2] + b"\x00" * 16 + data[len(data) // 2:],
+            "invalid_utf8": b"\xff\xfe\xfd" + data,
+            "bom_prefix": b"\xef\xbb\xbf" + data,
+            "long_line": b"a" * (1 << 20),
+        }
+        if _textish(p, data):
+            lines = data.split(b"\n")
+            i = 1 if len(lines) > 1 else 0
+            lines[i] = b"x" * 200_000 + b"," + lines[i]
+            variants["oversized_field"] = b"\n".join(lines)
+        if p.lower().endswith((".json",)):
+            variants["deep_nesting"] = b"[" * 100_000 + b"]" * 100_000
+            variants["nan_literal"] = b"NaN"
+        if p.lower().endswith((".xlsx", ".xlsm", ".zip", ".docx")):
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w") as z:
+                z.writestr("junk.txt", "not a workbook")
+            variants["zip_not_workbook"] = buf.getvalue()
+        for name, v in variants.items():
+            b = reference.replace(set_files={p: v})
+            if b.digest != reference.digest:
+                out.append(CorpusItem(f"malformed::{p}::{name}", "malformed", b, {"file": p}))
+        d = reference.replace(drop={p}, add={p: Entry("d", 0o755)})
+        out.append(CorpusItem(f"malformed::{p}::directory", "malformed", d, {"file": p}))
     return out
 
 
