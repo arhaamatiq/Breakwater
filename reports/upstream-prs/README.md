@@ -128,3 +128,32 @@ shadow-relay missing patch (collect hook always creates it) · embedding-drift
 zero-norm (unspecified by the instruction) · VF2 idle threshold (evidence, no
 minimal fix) · risk-scorer (broad `except` already covers it) ·
 session-window-debug gaps (already reported, #2430/#2334).
+
+## Status 2026-11-01 (after the user opened #2486 and #2487)
+
+- **#2486** (RewardKit, all three tasks) failed two bot checks: "Task fix changelog" (missing
+  `[#2486]` link) and the overview note "modifies multiple tasks, separate into their own PRs".
+  Split into one branch per task, each one commit on `main` @ `4031b483`, changelog link
+  pre-filled with the *predicted* next PR numbers (submit in this order, or fix the link):
+
+  | order | branch | predicted # | version |
+  |---|---|---|---|
+  | 1 | `bw/rewardkit-glycan-unparseable-workbook` @ `3d5fd36d` | #2488 | 2.0.5→2.1.0 |
+  | 2 | `bw/rewardkit-fin-saccr-unparseable-csv` @ `b5f0ea57` | #2489 | 3.0.5→3.1.0 |
+  | 3 | `bw/rewardkit-gsea-unparseable-csv` @ `56ddfec1` | #2490 | 2.0.7→2.1.0 |
+
+  Each task directory is byte-identical to `ec23b521` (the validated combined commit) except
+  the README link; static checks 28/28 per branch (image-digests is CI-only); the Harbor 0.25
+  and Breakwater evidence above carries over unchanged and was not re-run. #2486 stays open until
+  the three replacements are submitted.
+- **#2487** (BEP): only failure was the changelog link; fixed in `7baf9c13` (force-pushed with
+  lease). Static checks now pass; the `Update` job still fails (below).
+- **`Update` job** (`issue-category.yml`) raises "TASK_PROJECT_ID and PROJECT_TOKEN must be
+  configured" when the `PROJECT_TOKEN` secret is absent, which is the case for every fork PR:
+  failed on #1965, #2486, #2487 and 8/8 other open fork PRs sampled; not a PR defect.
+- **#1965**: the Sept 11 "Task Validation ❌ / Task Review not available / Automated Checks waiting"
+  comments are from commit `3ac9893`, not the current head `90305d7b`, and were never refreshed
+  (`/validate` and `/review` are maintainer-only). Public hosted job
+  `33d46a48-d4f4-407c-8dc5-d8dba90805ce` (Oct 28, run by Walker Hughes on his fork's `3e2a061d`):
+  oracle 1.00, nop 0.00, 0 errors; its `tests/checks.py` and `task.toml` are byte-identical (same
+  git blob SHAs) to the PR head, only `README.md` differs. Main has no biped changes since the PR base.
