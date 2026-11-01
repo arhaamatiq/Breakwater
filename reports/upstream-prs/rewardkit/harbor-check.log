@@ -1,0 +1,11 @@
+oracle {'rewards': {'reward': 1.0}, 'exception': None, 'trial': '/Volumes/Files/Projects/project-x/reports/upstream-prs/rewardkit/harbor/glycan/run-oracle/2026-10-31__17-04-02/glycan-ms2-elucidation__M9qsHjs'}
+nop {'rewards': {'reward': 0.0}, 'exception': None, 'trial': '/Volumes/Files/Projects/project-x/reports/upstream-prs/rewardkit/harbor/glycan/run-nop/2026-10-31__17-05-31/glycan-ms2-elucidation__mcMepmu'}
+truncated_half {'base': (None, 'RewardFileNotFoundError'), 'fix': ({'reward': 0.0}, None)}
+random_bytes {'base': (None, 'RewardFileNotFoundError'), 'fix': ({'reward': 0.0}, None)}
+nul_bytes {'base': (None, 'RewardFileNotFoundError'), 'fix': ({'reward': 0.0}, None)}
+workbook_xml_corrupt {'base': (None, 'RewardFileNotFoundError'), 'fix': ({'reward': 0.0}, None)}
+oracle {'rewards': {'reward': 1.0}, 'exception': None, 'trial': '/Volumes/Files/Projects/project-x/reports/upstream-prs/rewardkit/harbor/fin-saccr-rwa/run-oracle/2026-10-31__17-14-37/fin-saccr-rwa__Zv5LS3L'}
+nop {'rewards': {'reward': 0.0}, 'exception': None, 'trial': '/Volumes/Files/Projects/project-x/reports/upstream-prs/rewardkit/harbor/fin-saccr-rwa/run-nop/2026-10-31__17-17-08/fin-saccr-rwa__tHmZ2p9'}
+oversized_field {'base': (None, 'RewardFileNotFoundError'), 'fix': ({'reward': 0.0}, None)}
+long_line {'base': (None, 'RewardFileNotFoundError'), 'fix': ({'reward': 0.0}, None)}
+RK-HARBOR-DONE

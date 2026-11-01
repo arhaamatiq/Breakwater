@@ -1,0 +1,152 @@
+{
+ "glycan-ms2-elucidation": {
+  "fixed_task_runs": {
+   "oracle": [
+    {
+     "reward": 1.0
+    },
+    null
+   ],
+   "nop": [
+    {
+     "reward": 0.0
+    },
+    null
+   ]
+  },
+  "regrades": {
+   "truncated_half": {
+    "base": [
+     null,
+     "RewardFileNotFoundError"
+    ],
+    "fix": [
+     {
+      "reward": 0.0
+     },
+     null
+    ]
+   },
+   "random_bytes": {
+    "base": [
+     null,
+     "RewardFileNotFoundError"
+    ],
+    "fix": [
+     {
+      "reward": 0.0
+     },
+     null
+    ]
+   },
+   "nul_bytes": {
+    "base": [
+     null,
+     "RewardFileNotFoundError"
+    ],
+    "fix": [
+     {
+      "reward": 0.0
+     },
+     null
+    ]
+   },
+   "workbook_xml_corrupt": {
+    "base": [
+     null,
+     "RewardFileNotFoundError"
+    ],
+    "fix": [
+     {
+      "reward": 0.0
+     },
+     null
+    ]
+   }
+  }
+ },
+ "fin-saccr-rwa": {
+  "fixed_task_runs": {
+   "oracle": [
+    {
+     "reward": 1.0
+    },
+    null
+   ],
+   "nop": [
+    {
+     "reward": 0.0
+    },
+    null
+   ]
+  },
+  "regrades": {
+   "oversized_field": {
+    "base": [
+     null,
+     "RewardFileNotFoundError"
+    ],
+    "fix": [
+     {
+      "reward": 0.0
+     },
+     null
+    ]
+   },
+   "long_line": {
+    "base": [
+     null,
+     "RewardFileNotFoundError"
+    ],
+    "fix": [
+     {
+      "reward": 0.0
+     },
+     null
+    ]
+   }
+  }
+ },
+ "gsea-proteomics": {
+  "fixed_task_runs": {
+   "oracle": [
+    {
+     "reward": 1.0
+    },
+    null
+   ],
+   "nop": [
+    {
+     "reward": 0.0
+    },
+    null
+   ]
+  },
+  "regrades": {
+   "output_csv_oversized_field": {
+    "base": [
+     null,
+     "RewardFileNotFoundError"
+    ],
+    "fix": [
+     {
+      "reward": 0.0
+     },
+     null
+    ]
+   },
+   "stats_tsv_long_line": {
+    "base": [
+     null,
+     "RewardFileNotFoundError"
+    ],
+    "fix": [
+     {
+      "reward": 0.0
+     },
+     null
+    ]
+   }
+  }
+ }
+}

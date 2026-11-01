@@ -1,0 +1,157 @@
+From ec23b5217aba54e23149ee0ade3a15e6f181737f Mon Sep 17 00:00:00 2001
+From: Arhaam Atiq <arhaamatiq04@gmail.com>
+Date: Sat, 31 Oct 2026 17:01:17 -0700
+Subject: [PATCH] Grade unparseable submissions as failures in three RewardKit
+ verifiers
+
+The #2287 migration guards submission checks with a SUBMISSION_ERRORS
+allowlist; an exception outside it aborts the whole RewardKit reward, so
+the trial records no reward instead of reward 0 as under the previous
+pytest verifiers. Truncated or corrupt workbooks raise zipfile.BadZipFile
+in glycan-ms2-elucidation, and CSV fields over csv.field_size_limit raise
+csv.Error in fin-saccr-rwa and gsea-proteomics. Add those exceptions,
+mirroring fin-saccr-rwa's existing workbook entries.
+---
+ tasks/fin-saccr-rwa/README.md                | 2 ++
+ tasks/fin-saccr-rwa/task.toml                | 2 +-
+ tasks/fin-saccr-rwa/tests/checks.py          | 1 +
+ tasks/glycan-ms2-elucidation/README.md       | 2 ++
+ tasks/glycan-ms2-elucidation/task.toml       | 2 +-
+ tasks/glycan-ms2-elucidation/tests/checks.py | 6 ++++++
+ tasks/gsea-proteomics/README.md              | 2 ++
+ tasks/gsea-proteomics/task.toml              | 2 +-
+ tasks/gsea-proteomics/tests/checks.py        | 1 +
+ 9 files changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/tasks/fin-saccr-rwa/README.md b/tasks/fin-saccr-rwa/README.md
+index af2ee6a7..0eae2459 100644
+--- a/tasks/fin-saccr-rwa/README.md
++++ b/tasks/fin-saccr-rwa/README.md
+@@ -16,6 +16,8 @@ See [instruction.md](instruction.md) for the full task instruction. Additional i
+ 
+ ## Change Log
+ 
++- `3.1.0` Updated verifier to grade unparseable CSV submissions as failures.
++
+ - [#2287](https://github.com/harbor-framework/terminal-bench/pull/2287) `3.0.5` Standardize verifier to use RewardKit and emit CTRF results.
+ 
+ - [#2201](https://github.com/harbor-framework/terminal-bench/pull/2201) `3.0.4` Pinned verifier dependencies with uv lockfiles.
+diff --git a/tasks/fin-saccr-rwa/task.toml b/tasks/fin-saccr-rwa/task.toml
+index 88251bc5..7ee2e772 100644
+--- a/tasks/fin-saccr-rwa/task.toml
++++ b/tasks/fin-saccr-rwa/task.toml
+@@ -9,7 +9,7 @@ artifacts = [
+ 
+ [task]
+ name = "terminal-bench/fin-saccr-rwa"
+-version = "3.0.5"
++version = "3.1.0"
+ description = ""
+ authors = [{ name = "ScaleAI", email = "tbench@scale.com" }]
+ [metadata]
+diff --git a/tasks/fin-saccr-rwa/tests/checks.py b/tasks/fin-saccr-rwa/tests/checks.py
+index cc4c9e42..bf3d62da 100644
+--- a/tasks/fin-saccr-rwa/tests/checks.py
++++ b/tasks/fin-saccr-rwa/tests/checks.py
+@@ -169,6 +169,7 @@ SUBMISSION_ERRORS = (
+     BadZipFile,
+     ParseError,
+     InvalidFileException,
++    csv.Error,
+ )
+ 
+ 
+diff --git a/tasks/glycan-ms2-elucidation/README.md b/tasks/glycan-ms2-elucidation/README.md
+index ef5fbd40..06fb85f9 100644
+--- a/tasks/glycan-ms2-elucidation/README.md
++++ b/tasks/glycan-ms2-elucidation/README.md
+@@ -16,6 +16,8 @@ See [instruction.md](instruction.md) for the full task instruction. Additional i
+ 
+ ## Change Log
+ 
++- `2.1.0` Updated verifier to grade unreadable workbook submissions as failures.
++
+ - [#2287](https://github.com/harbor-framework/terminal-bench/pull/2287) `2.0.5` Standardize verifier to use RewardKit and emit CTRF results.
+ 
+ - [#2201](https://github.com/harbor-framework/terminal-bench/pull/2201) `2.0.4` Pinned environment and verifier dependencies with uv lockfiles.
+diff --git a/tasks/glycan-ms2-elucidation/task.toml b/tasks/glycan-ms2-elucidation/task.toml
+index f1ef42cd..e9a55651 100644
+--- a/tasks/glycan-ms2-elucidation/task.toml
++++ b/tasks/glycan-ms2-elucidation/task.toml
+@@ -9,7 +9,7 @@ artifacts = [
+ 
+ [task]
+ name = "terminal-bench/glycan-ms2-elucidation"
+-version = "2.0.5"
++version = "2.1.0"
+ description = ""
+ authors = [{ name = "ScaleAI", email = "tbench@scale.com" }]
+ [metadata]
+diff --git a/tasks/glycan-ms2-elucidation/tests/checks.py b/tasks/glycan-ms2-elucidation/tests/checks.py
+index 75756eae..15cd7c95 100644
+--- a/tasks/glycan-ms2-elucidation/tests/checks.py
++++ b/tasks/glycan-ms2-elucidation/tests/checks.py
+@@ -16,9 +16,12 @@ from collections import Counter
+ from functools import cache
+ from math import isclose
+ from pathlib import Path
++from xml.etree.ElementTree import ParseError
++from zipfile import BadZipFile
+ 
+ import numpy as np
+ from openpyxl import load_workbook
++from openpyxl.utils.exceptions import InvalidFileException
+ from rewardkit import criterion
+ 
+ OUTPUT_PATH = Path("/results/output.json")
+@@ -213,6 +216,9 @@ SUBMISSION_ERRORS = (
+     IndexError,
+     AttributeError,
+     StopIteration,
++    BadZipFile,
++    ParseError,
++    InvalidFileException,
+ )
+ 
+ 
+diff --git a/tasks/gsea-proteomics/README.md b/tasks/gsea-proteomics/README.md
+index f1702339..373d021b 100644
+--- a/tasks/gsea-proteomics/README.md
++++ b/tasks/gsea-proteomics/README.md
+@@ -16,6 +16,8 @@ See [instruction.md](instruction.md) for the full task instruction. Additional i
+ 
+ ## Change Log
+ 
++- `2.1.0` Updated verifier to grade unparseable CSV submissions as failures.
++
+ - [#2287](https://github.com/harbor-framework/terminal-bench/pull/2287) `2.0.7` Standardize verifier to use RewardKit and emit CTRF results.
+ 
+ - [#2201](https://github.com/harbor-framework/terminal-bench/pull/2201) `2.0.6` Pinned verifier dependencies with uv lockfiles.
+diff --git a/tasks/gsea-proteomics/task.toml b/tasks/gsea-proteomics/task.toml
+index bd562c08..99716693 100644
+--- a/tasks/gsea-proteomics/task.toml
++++ b/tasks/gsea-proteomics/task.toml
+@@ -6,7 +6,7 @@ artifacts = ["/results/output.csv", "/results/gsea_stats.tsv", "/results/leading
+ 
+ [task]
+ name = "terminal-bench/gsea-proteomics"
+-version = "2.0.7"
++version = "2.1.0"
+ description = ""
+ authors = [{ name = "ScaleAI", email = "tbench@scale.com" }]
+ [metadata]
+diff --git a/tasks/gsea-proteomics/tests/checks.py b/tasks/gsea-proteomics/tests/checks.py
+index 0abd4d5c..e158fe6b 100644
+--- a/tasks/gsea-proteomics/tests/checks.py
++++ b/tasks/gsea-proteomics/tests/checks.py
+@@ -115,6 +115,7 @@ SUBMISSION_ERRORS = (
+     IndexError,
+     AttributeError,
+     StopIteration,
++    csv.Error,
+ )
+ 
+ 
+-- 
+2.50.1 (Apple Git-155)
+

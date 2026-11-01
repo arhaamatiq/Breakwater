@@ -1,0 +1,54 @@
+{
+  "receipt_version": 2,
+  "kind": "trustdiff",
+  "task": "fin-saccr-rwa",
+  "class": "false_pass_both",
+  "severity": "HIGH",
+  "label": "malformed::/app/inputs/portfolio.csv::nul_bytes",
+  "bundle_kind": "malformed",
+  "expect": "fail",
+  "claim": "a known-bad output passes under both versions",
+  "bundle": {
+    "digest": "sha256:e7ce41819c9faeb3768b8ee94a31464768d4e5baf950e8693950c7ee5ecc9add",
+    "file": "bundles/e7ce41819c9faeb3.tar"
+  },
+  "versions": {
+    "base": {
+      "label": "base",
+      "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+      "repo": "https://github.com/harbor-framework/terminal-bench.git",
+      "path": "/Users/arhaamatiq/.breakwater/tasks/4031b48384a5946b/fin-saccr-rwa",
+      "task_version": "3.0.5",
+      "verifier_digest": "67838347acbc3ea3c2896a18f39d5b91614da15922467ce02ea01437b94a92e1"
+    },
+    "head": {
+      "label": "head",
+      "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+      "repo": "https://github.com/harbor-framework/terminal-bench.git",
+      "path": "/Users/arhaamatiq/.breakwater/tasks/4031b48384a5946b/fin-saccr-rwa",
+      "task_version": "3.0.5",
+      "verifier_digest": "67838347acbc3ea3c2896a18f39d5b91614da15922467ce02ea01437b94a92e1"
+    }
+  },
+  "observed": {
+    "base": [
+      "pass"
+    ],
+    "head": [
+      "pass"
+    ],
+    "fisher_p": 1.0
+  },
+  "checks_moved": [],
+  "metric_shifts": {},
+  "meta": {
+    "file": "/app/inputs/portfolio.csv"
+  },
+  "replay": {
+    "expect": {
+      "base": "PASS",
+      "head": "PASS"
+    },
+    "n": 3
+  }
+}

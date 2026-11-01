@@ -1,0 +1,54 @@
+{
+  "receipt_version": 2,
+  "kind": "trustdiff",
+  "task": "gsea-proteomics",
+  "class": "error_both",
+  "severity": "MEDIUM",
+  "label": "malformed::/results/gsea_stats.tsv::long_line",
+  "bundle_kind": "malformed",
+  "expect": "fail",
+  "claim": "no reward under either version \u2014 check the harness and platform before reading anything else about this task",
+  "bundle": {
+    "digest": "sha256:65ddbfdd6560fd677e0eae064297c009157f5f1dbe2f5a582a9d07e4c76f42a0",
+    "file": "bundles/65ddbfdd6560fd67.tar"
+  },
+  "versions": {
+    "base": {
+      "label": "base",
+      "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+      "repo": "https://github.com/harbor-framework/terminal-bench.git",
+      "path": "/Users/arhaamatiq/.breakwater/tasks/4031b48384a5946b/gsea-proteomics",
+      "task_version": "2.0.7",
+      "verifier_digest": "964a139eb87969c5c8f184119060ce63473c37d139c4d89f291b3195b8239900"
+    },
+    "head": {
+      "label": "head",
+      "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+      "repo": "https://github.com/harbor-framework/terminal-bench.git",
+      "path": "/Users/arhaamatiq/.breakwater/tasks/4031b48384a5946b/gsea-proteomics",
+      "task_version": "2.0.7",
+      "verifier_digest": "964a139eb87969c5c8f184119060ce63473c37d139c4d89f291b3195b8239900"
+    }
+  },
+  "observed": {
+    "base": [
+      "error"
+    ],
+    "head": [
+      "error"
+    ],
+    "fisher_p": 1.0
+  },
+  "checks_moved": [],
+  "metric_shifts": {},
+  "meta": {
+    "file": "/results/gsea_stats.tsv"
+  },
+  "replay": {
+    "expect": {
+      "base": "ERROR",
+      "head": "ERROR"
+    },
+    "n": 3
+  }
+}

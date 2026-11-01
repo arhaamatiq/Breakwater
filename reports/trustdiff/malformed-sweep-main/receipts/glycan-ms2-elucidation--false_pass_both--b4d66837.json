@@ -1,0 +1,54 @@
+{
+  "receipt_version": 2,
+  "kind": "trustdiff",
+  "task": "glycan-ms2-elucidation",
+  "class": "false_pass_both",
+  "severity": "HIGH",
+  "label": "malformed::/app/data/output_format.txt::nul_bytes",
+  "bundle_kind": "malformed",
+  "expect": "fail",
+  "claim": "a known-bad output passes under both versions",
+  "bundle": {
+    "digest": "sha256:b4d668373e0f83d6e75918b570307a885ce88675ed77967995ef47b882d13299",
+    "file": "bundles/b4d668373e0f83d6.tar"
+  },
+  "versions": {
+    "base": {
+      "label": "base",
+      "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+      "repo": "https://github.com/harbor-framework/terminal-bench.git",
+      "path": "/Users/arhaamatiq/.breakwater/tasks/4031b48384a5946b/glycan-ms2-elucidation",
+      "task_version": "2.0.5",
+      "verifier_digest": "72d7e0175ec3d0803247b4566724d928d8d3e62eb8ac7dc4f5f1b91a59dc3c83"
+    },
+    "head": {
+      "label": "head",
+      "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+      "repo": "https://github.com/harbor-framework/terminal-bench.git",
+      "path": "/Users/arhaamatiq/.breakwater/tasks/4031b48384a5946b/glycan-ms2-elucidation",
+      "task_version": "2.0.5",
+      "verifier_digest": "72d7e0175ec3d0803247b4566724d928d8d3e62eb8ac7dc4f5f1b91a59dc3c83"
+    }
+  },
+  "observed": {
+    "base": [
+      "pass"
+    ],
+    "head": [
+      "pass"
+    ],
+    "fisher_p": 1.0
+  },
+  "checks_moved": [],
+  "metric_shifts": {},
+  "meta": {
+    "file": "/app/data/output_format.txt"
+  },
+  "replay": {
+    "expect": {
+      "base": "PASS",
+      "head": "PASS"
+    },
+    "n": 3
+  }
+}
