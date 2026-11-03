@@ -1,0 +1,14 @@
+# Chaos Mesh, release "chaos-mesh", namespace "chaos-mesh".
+# EKS nodes run containerd, not docker.
+chaosDaemon:
+  runtime: containerd
+  socketPath: /run/containerd/containerd.sock
+
+controllerManager:
+  replicaCount: 1
+  enableFilterNamespace: false # experiments may target the "breakwater" namespace
+
+dashboard:
+  create: true
+  service:
+    type: ClusterIP # reach it with kubectl port-forward (see up.sh output)

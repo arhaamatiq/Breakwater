@@ -107,13 +107,15 @@ def s3_client():
         if _s3_client is None:
             import boto3  # lazy: the file backend never pays for (or needs) boto3
             from botocore.client import Config as BotoConfig
+            # Empty BW_S3_* means "unset": real S3 endpoint and the default
+            # credential chain (IRSA on EKS) instead of MinIO's static keys.
             _s3_client = boto3.client(
                 "s3",
-                endpoint_url=CFG.s3_endpoint,
-                aws_access_key_id=CFG.s3_key,
-                aws_secret_access_key=CFG.s3_secret,
+                endpoint_url=CFG.s3_endpoint or None,
+                aws_access_key_id=CFG.s3_key or None,
+                aws_secret_access_key=CFG.s3_secret or None,
                 config=BotoConfig(signature_version="s3v4", retries={"max_attempts": 3}),
-                region_name="us-east-1",
+                region_name=os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "us-east-1",
             )
         return _s3_client
 

@@ -1,0 +1,31 @@
+# Copy to terraform.tfvars (git-ignored) and edit. Everything here is optional; the defaults give the
+# 6 x c6i.2xlarge on-demand benchmark cluster described in README.md.
+
+region = "us-east-1"
+name   = "breakwater"
+
+# Refuse to run against any other AWS account (recommended).
+# allowed_account_ids = ["123456789012"]
+
+# Restrict the public Kubernetes API endpoint to your own address.
+# cluster_endpoint_public_access_cidrs = ["203.0.113.7/32"]
+
+# Extra cluster admins (IAM role / user ARNs); the identity running terraform is always admin.
+# admin_principal_arns = ["arn:aws:iam::123456789012:role/Admin"]
+
+# --- nodes ---
+node_count         = 6
+node_instance_type = "c6i.2xlarge"
+node_capacity_type = "ON_DEMAND" # or "SPOT" (then spot_additional_instance_types adds capacity pools)
+# spot_additional_instance_types = ["c6a.2xlarge", "c5.2xlarge", "c5a.2xlarge", "c7i.2xlarge"]
+
+# Cost control: 0 nodes (RDS, NAT and the EKS control plane keep billing).
+# scale_node_group_to_zero = true
+
+# --- network ---
+single_nat_gateway = true # false = one NAT gateway per AZ (+$0.05/hour each)
+az_count           = 3
+
+# --- database ---
+db_instance_class = "db.t4g.medium"
+db_multi_az       = false

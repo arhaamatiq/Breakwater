@@ -1,0 +1,50 @@
+# Argo Workflows (chart 2.x = Argo Workflows 4.x), release "argo-workflows", namespace "argo".
+# up.sh adds a generated values file on top of this one with the account-specific parts:
+#   controller.workflowNamespaces, IRSA role annotations, the reports bucket and region.
+singleNamespace: false
+
+# The Prometheus Operator CRDs exist by now (kube-prometheus-stack is installed first); do not rely on
+# API discovery to decide whether to render the ServiceMonitor.
+apiVersionOverrides:
+  monitoring: monitoring.coreos.com/v1
+
+# Artifacts go to the reports bucket with the pod's IAM role (IRSA); no static keys.
+useStaticCredentials: false
+artifactRepository:
+  archiveLogs: true
+  s3:
+    endpoint: s3.amazonaws.com
+    useSDKCreds: true
+
+# Workflow pods run as this service account (created in every workflow namespace, with its own RBAC).
+workflow:
+  serviceAccount:
+    create: true
+    name: argo-workflow
+  rbac:
+    create: true
+
+controller:
+  replicas: 1
+  metricsConfig:
+    enabled: true
+  serviceMonitor:
+    enabled: true
+    namespace: monitoring
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+
+# The UI is only reachable through kubectl port-forward (ClusterIP); "server" auth means the port-forward
+# itself is the access control, so keep it to people who may already administer the cluster.
+server:
+  authModes: [server]
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 512Mi

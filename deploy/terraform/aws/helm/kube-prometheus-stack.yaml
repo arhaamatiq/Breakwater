@@ -1,0 +1,82 @@
+# kube-prometheus-stack, release "kube-prometheus-stack", namespace "monitoring".
+# Service names the docs / port-forward commands rely on:
+#   kube-prometheus-stack-prometheus:9090, kube-prometheus-stack-grafana:80, kube-prometheus-stack-alertmanager:9093
+
+# Pick up ServiceMonitors / PodMonitors / PrometheusRules / Probes from every namespace, whatever their labels
+# (the Breakwater chart's monitoring.labels is empty).
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    probeSelectorNilUsesHelmValues: false
+    scrapeConfigSelectorNilUsesHelmValues: false
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    retention: 7d
+    retentionSize: 40GB
+    resources:
+      requests:
+        cpu: 500m
+        memory: 2Gi
+      limits:
+        memory: 6Gi
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 50Gi
+  service:
+    type: ClusterIP
+
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+
+grafana:
+  # Admin credentials come from a Secret that up.sh creates once (random password); see README.
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  defaultDashboardsEnabled: true
+  persistence:
+    enabled: false # dashboards are provisioned from ConfigMaps
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+      searchNamespace: ALL # the Breakwater chart's dashboards live in the "breakwater" namespace
+  additionalDataSources:
+    - name: Jaeger
+      type: jaeger
+      access: proxy
+      url: http://jaeger.observability:16686
+      editable: false
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+
+# EKS does not expose these control-plane components; scraping them only produces permanently "down" targets.
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+prometheusOperator:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi

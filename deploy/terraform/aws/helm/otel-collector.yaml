@@ -1,0 +1,73 @@
+# OpenTelemetry collector, release "otel-collector", namespace "observability".
+# Service "otel-collector" (4317 gRPC, 4318 HTTP) -> Jaeger "jaeger.observability:4317".
+mode: deployment
+fullnameOverride: otel-collector
+replicaCount: 2
+
+image:
+  repository: otel/opentelemetry-collector-contrib
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 1Gi
+
+ports:
+  jaeger-compact:
+    enabled: false
+  jaeger-thrift:
+    enabled: false
+  jaeger-grpc:
+    enabled: false
+  zipkin:
+    enabled: false
+  metrics:
+    enabled: true
+
+serviceMonitor:
+  enabled: true
+  metricsEndpoints:
+    - port: metrics
+      interval: 15s
+
+config:
+  receivers:
+    # Only OTLP is used; drop the chart's default receivers so no unused ports are opened.
+    jaeger: null
+    zipkin: null
+    prometheus: null
+    otlp:
+      protocols:
+        grpc:
+          endpoint: ${env:MY_POD_IP}:4317
+        http:
+          endpoint: ${env:MY_POD_IP}:4318
+  processors:
+    memory_limiter:
+      check_interval: 1s
+      limit_percentage: 80
+      spike_limit_percentage: 25
+    batch:
+      send_batch_size: 2048
+      timeout: 1s
+  exporters:
+    debug: null
+    otlp/jaeger:
+      endpoint: jaeger.observability:4317
+      tls:
+        insecure: true
+      sending_queue:
+        queue_size: 5000
+      retry_on_failure:
+        enabled: true
+        max_elapsed_time: 60s
+  service:
+    pipelines:
+      logs: null
+      metrics: null
+      traces:
+        receivers: [otlp]
+        processors: [memory_limiter, batch]
+        exporters: [otlp/jaeger]
