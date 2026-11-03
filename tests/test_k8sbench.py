@@ -114,6 +114,9 @@ def _run_fixture() -> RunData:
     run.suppressed_events.update({"B": 1})                    # w1's late B submission
     run.stale_events.update({"B": 1})
     run.reaped[("B", 1)].append(8.5)
+    for k, ts in {("A", 1): [3.0], ("B", 1): [8.5, 12.0], ("B", 2): [11.0],
+                  ("C", 1): [4.0], ("C", 2): [6.0], ("E", 1): [6.0]}.items():
+        run.ends[k] = ts                      # lease-ending events (result/suppress/reap)
     return run
 
 
@@ -174,16 +177,81 @@ def test_fault_recovery_time_and_causes():
 def test_fault_resolved_workers_and_effective_snapshot():
     run = _run_fixture()
     run.faults = [Fault(fault_id="spot-01", fault="spot_interruption", at=1.5, event_id=1,
-                        affected=[{"trial_id": "B", "worker_id": "w1", "epoch": 1},
-                                  {"trial_id": "C", "worker_id": "w2", "epoch": 1}],
-                        resolved_workers=["w1"], effective_at=4.0,
-                        effective_affected=[{"trial_id": "C", "worker_id": "w2", "epoch": 2}])]
+                        resolved_workers=["w1"], effective_at=4.0)]
     f = analysis.analyze_faults(run)["per_fault"][0]
-    ids = {(t["trial_id"], t["epoch"]) for t in f["trials"]}
-    assert ids == {("B", 1), ("C", 2)}       # C@1 dropped (not on a resolved node), C@2 added
+    # at 1.5 w1 held A@1; at 4.0 (effective) w1 held B@1; w2's leases are not affected
+    assert {(t["trial_id"], t["epoch"]) for t in f["trials"]} == {("A", 1), ("B", 1)}
     b = next(t for t in f["trials"] if t["trial_id"] == "B")
     assert b["recovery_s"] == 8.0 and b["recovery_from_effective_s"] == 5.5
-    assert f["affected_without_result"] == 1  # C failed
+    assert f["finished_by_original_execution"] == 1 and f["interrupted_trials"] == 1
+
+
+def test_running_at_reconstructs_leases_from_the_log():
+    """The guard against the snapshot race: leases are rebuilt from event times
+    (each transaction's start), not from what a READ COMMITTED query could see."""
+    run = _run_fixture()
+    run.claims["F"] = [Claim(4.98, 1, "w1")]       # claim txn began 20 ms before the fault
+    run.claims["G"] = [Claim(5.30, 1, "w1")]       # while the kill command was in flight
+    run.claims["H"] = [Claim(8.00, 1, "w1")]       # after the command returned + grace
+    for t in ("F", "G", "H"):
+        run.trials[t] = TrialRow(t, "completed", 0.0, 2)
+    run.claims["F"].append(Claim(12.0, 2, "w2"))
+    run.claims["G"].append(Claim(12.5, 2, "w2"))
+    got = {(a["trial_id"], a["epoch"]) for a in
+           analysis.running_at(run, 5.0, {"w1"}, claimed_until=5.4)}
+    assert got == {("B", 1), ("F", 1), ("G", 1)}   # A ended at 3.0; H too late
+    assert {(a["trial_id"]) for a in analysis.running_at(run, 5.0, {"w1"})} == {"B", "F"}
+    assert {a["trial_id"] for a in analysis.running_at(run, 5.0, None)} >= {"B", "F", "C"}
+    # the stored snapshot (what the fault transaction could read) saw only B
+    run.faults = [Fault(fault_id="pod_kill-01", fault="pod_kill", at=5.0, event_id=1,
+                        applied_at=5.4, affected_workers=["w1"],
+                        affected=[{"trial_id": "B", "worker_id": "w1", "epoch": 1}])]
+    f = analysis.analyze_faults(run)["per_fault"][0]
+    assert f["affected_trials"] == 3 and f["found_only_in_log"] == 2
+    assert f["interrupted_trials"] == 3
+    assert sorted(t["recovery_s"] for t in f["trials"]) == [4.5, 7.0, 7.5]
+
+
+def test_lasting_faults_cover_their_whole_window():
+    """A partition bites after `kubectl apply` returns and lasts until cleared:
+    leases the affected workers claimed meanwhile, then lost, are attributed."""
+    run = _run_fixture()
+    run.claims["P"] = [Claim(9.0, 1, "w3"), Claim(20.0, 2, "w1")]   # w3 claimed mid-partition
+    run.trials["P"] = TrialRow("P", "completed", 0.0, 2)
+    run.ends[("P", 1)] = [15.0]                                       # reaped
+    run.reaped[("P", 1)] = [15.0]
+    part = Fault(fault_id="np", fault="network_partition", at=4.5, event_id=1,
+                 applied_at=5.5, cleared_at=19.5, affected_workers=["w3"],
+                 params={"seconds": 15})
+    kill = Fault(fault_id="pk", fault="pod_kill", at=4.5, event_id=2, applied_at=5.5,
+                 affected_workers=["w3"])
+    assert analysis.fault_window_end(part) == 19.5 and analysis.fault_window_end(kill) == 7.5
+    run.faults = [part, kill]
+    fa = {f["fault_id"]: f for f in analysis.analyze_faults(run)["per_fault"]}
+    assert {t["trial_id"] for t in fa["np"]["trials"]} == {"E", "P"}
+    assert fa["np"]["interrupted_trials"] == 1 and fa["np"]["recovery_s"]["p50"] == 15.5
+    assert {t["trial_id"] for t in fa["pk"]["trials"]} == {"E"}       # P claimed at 9 > 7.5
+
+
+def test_progress_gaps():
+    claims = [0.1, 0.2, 3.5, 3.6, 30.0]
+    g = analysis.progress_gaps(claims, 0.0, 10.0)
+    assert g == {"max_gap_s": 6.4, "first_after_s": 0.1}       # run went on: capped at end
+    g = analysis.progress_gaps([0.1, 0.2, 3.5], 0.0, 10.0)
+    assert g == {"max_gap_s": 3.3, "first_after_s": 0.1}       # run ended: drain not a gap
+    assert analysis.progress_gaps([], 0.0, 1.0) == {"max_gap_s": None, "first_after_s": None}
+
+
+def test_recovery_groups_keep_db_and_network_faults_apart():
+    run = _run_fixture()
+    run.faults = [Fault(fault_id="k", fault="pod_kill", at=5.0, event_id=1,
+                        affected_workers=["w1"]),
+                  Fault(fault_id="d", fault="db_restart", at=3.5, event_id=2)]
+    rec = analysis.analyze_faults(run)["recovery_s"]
+    assert rec["worker_node_faults"]["n"] == 1 and rec["worker_node_faults"]["max"] == 4.5
+    assert rec["by_type"]["db_restart"]["n"] == 2            # B@1 and C@1 were running at 3.5
+    assert rec["by_type"]["db_restart"]["max"] == 6.0       # B re-claimed at 9.5
+    assert rec["all_faults_including_db_and_network"]["n"] == 3
 
 
 # ============================================================== workload
@@ -279,20 +347,41 @@ def test_kind_stall_falls_back_to_node_namespace_when_worker_is_pid1():
     assert sh.calls[-1][4] == "-CONT" and "bw-w-1" not in kb.stalled
 
 
-def test_db_restart_refuses_ephemeral_postgres():
+def test_db_restart_never_wipes_an_ephemeral_postgres():
     pg = {"metadata": {"name": "breakwater-postgres"}, "spec": {"selector": {"app": "pg"}}}
+    pods = ("kubectl", "--context", "kind-breakwater", "-n", "breakwater", "get", "pods")
     sh = FakeShell({("kubectl", "--context", "kind-breakwater", "-n", "breakwater", "get", "svc"):
-                    json.dumps(pg),
-                    ("kubectl", "--context", "kind-breakwater", "-n", "breakwater", "get", "pods"):
-                    _pods_json(("pg-0", "n1", [{"name": "d", "emptyDir": {}}]))})
-    kb = KindBackend(sh, namespace="breakwater", dsn="postgresql://u:p@h/db")
+                    json.dumps(pg), pods: _pods_json(("pg-0", "n1", [{"name": "d", "emptyDir": {}}])),
+                    ("kubectl",): ""})
+    kb = KindBackend(sh, namespace="breakwater", dsn="postgresql://u:p@h/db",
+                     db_restart_method="pod-delete")
     with pytest.raises(RuntimeError, match="no PersistentVolumeClaim"):
         kb.db_restart()
-    sh.responses[("kubectl", "--context", "kind-breakwater", "-n", "breakwater", "get", "pods")] = \
-        _pods_json(("pg-0", "n1", [{"name": "d", "persistentVolumeClaim": {"claimName": "data"}}]))
-    sh.responses[("kubectl", "--context", "kind-breakwater", "-n", "breakwater", "delete")] = ""
-    assert kb.db_restart()["pods"] == ["pg-0"]
+    # auto on an emptyDir pod: restart the container in place (data survives), never delete
+    kb.db_restart_method = "auto"
+    info = kb.db_restart()
+    assert info["method"] == "container-restart"
+    assert sh.calls[-1][5:] == ["exec", "pg-0", "-c", "worker", "--", "sh", "-c", "kill -INT 1"]
+    assert not any("delete" in c for c in sh.calls)
+    # auto with a PVC: delete the pod
+    sh.responses[pods] = _pods_json(
+        ("pg-0", "n1", [{"name": "d", "persistentVolumeClaim": {"claimName": "data"}}]))
+    assert kb.db_restart()["method"] == "pod-delete"
     assert sh.calls[-1][-4:] == ["delete", "pod", "pg-0", "--wait=false"]
+
+
+def test_dsn_from_secret_is_not_kept_in_history():
+    import base64
+    secret = base64.b64encode(b"postgresql://bw:s3cret@breakwater-postgres:5432/bw").decode()
+    sh = FakeShell({("kubectl", "--context", "kind-breakwater", "-n", "breakwater", "get",
+                     "secret"): secret})
+    kb = KindBackend(sh, namespace="breakwater", dsn="postgresql://x@y/z",
+                     dsn_secret="breakwater-db", port_forward=False)
+    kb.load_dsn_secret()
+    assert kb.dsn() == "postgresql://bw:s3cret@breakwater-postgres:5432/bw"
+    assert sh.calls[-1][5:] == ["get", "secret", "breakwater-db", "-o", "jsonpath={.data.dsn}"]
+    assert all("s3cret" not in (c.stdout or "") for c in sh.history)
+    assert "s3cret" not in json.dumps([c.summary() for c in sh.history])
 
 
 def test_aws_commands():
@@ -343,6 +432,18 @@ def test_network_chaos_manifest_and_env_redaction():
     assert m["spec"]["target"]["selector"]["labelSelectors"] == {"app": "pg"}
     ext = network_chaos_manifest("p", "breakwater", ["w1"], 5, external_hosts=["db.rds"])
     assert ext["spec"]["direction"] == "to" and ext["spec"]["externalTargets"] == ["db.rds"]
+    assert "target" not in ext["spec"]
+    # in-cluster Postgres: pods by label AND the Service ClusterIP (kube-proxy DNAT)
+    both = network_chaos_manifest("p", "breakwater", ["w1"], 15, target_labels={"app": "pg"},
+                                  external_hosts=["10.96.144.60"])
+    assert both["spec"]["direction"] == "to"
+    assert both["spec"]["externalTargets"] == ["10.96.144.60"]
+    assert both["spec"]["target"]["selector"]["labelSelectors"] == {"app": "pg"}
+    svc = {"spec": {"selector": {"app": "pg"}, "clusterIP": "10.96.144.60"}}
+    sh = FakeShell({("kubectl",): json.dumps(svc)})
+    kb = KindBackend(sh, namespace="breakwater", dsn="postgresql://u:p@h/db")
+    assert kb.partition_target() == {"target_labels": {"app": "pg"},
+                                     "external_hosts": ["10.96.144.60"]}
     with pytest.raises(ValueError):
         network_chaos_manifest("p", "ns", ["w"], 5)
     env = redact_env([{"name": "BW_LEASE_SECONDS", "value": "6"},
@@ -588,11 +689,13 @@ def test_local_smoke_campaign(pg, tmp_path):
     assert all(f["affected_trials"] + f["already_finished_at_injection"] >= 1
                for f in a["faults"]["per_fault"])
     assert a["faults"]["interrupted_trials"] >= 1 and acc["re_executions"] >= 1
-    rec = a["faults"]["recovery_s"]["overall"]
+    rec = a["faults"]["recovery_s"]["worker_node_faults"]
     assert rec["n"] >= 1 and rec["min"] > 0
+    assert a["faults"]["recovery_s"]["all_faults_including_db_and_network"] == rec
     assert (tmp_path / "report" / "report.json").exists()
     md = (tmp_path / "report" / "report.md").read_text()
     assert "Recovery time" in md and "lost (no result, not failed) | 0" in md
+    assert "**worker/node faults**" in md
 
 
 def test_local_scaling_smoke(pg, tmp_path):

@@ -256,6 +256,11 @@ async def run_campaign(cfg: CampaignConfig, backend: Backend) -> dict:
                     await inj.finish(rec)
                 except Exception:
                     pass
+        if cfg.pin_workers and hasattr(backend, "unpin"):
+            try:                       # hand the worker count back to KEDA
+                await asyncio.to_thread(backend.unpin)
+            except Exception as e:
+                log(f"could not restore the KEDA annotation: {e!r}")
         await backend.teardown()
     jp, mp = write_report(cfg.out_dir, report)
     a = report["analysis"]["accounting"]

@@ -49,15 +49,18 @@ kind (cluster `breakwater`; Postgres reached through a supervised
 `kubectl port-forward`, restarted when the Postgres pod is replaced):
 
 ```bash
-uv run python -m breakwater.k8sbench env --backend kind --port-forward \
-    --dsn postgresql://breakwater:<password>@x/breakwater
+uv run python -m breakwater.k8sbench env --backend kind --port-forward --dsn-secret breakwater-db
 uv run python -m breakwater.k8sbench campaign --backend kind --port-forward \
-    --dsn postgresql://breakwater:<password>@x/breakwater --trials 1000 --workload mix \
-    --faults pod_kill=3,worker_stall=2,node_loss=1,db_restart=1,network_partition=1 \
-    --fault-start 20 --fault-interval 30 --pin-workers 8
+    --dsn-secret breakwater-db --stall-method node --pin-workers 12 \
+    --trials 2400 --workload mix --units 2 --schedule faults.json   # or --faults pod_kill=3,...
 uv run python -m breakwater.k8sbench scale --backend kind --port-forward \
-    --dsn postgresql://breakwater:<password>@x/breakwater --worker-counts 1,2,4,8,12
+    --dsn-secret breakwater-db --worker-counts 1,2,4,8,12 --units 4 --trials-per-worker 16
 ```
+
+`--dsn-secret breakwater-db` reads the DSN from that Secret at run time (key
+`dsn`); it is never printed or written to a report (`--dsn` works too). On the
+local chart the worker runs as PID 1, so `--stall-method node` stops it from
+the kind node's PID namespace directly instead of trying `kubectl exec` first.
 
 AWS (EKS + RDS; the DSN must be reachable from where the harness runs, e.g. a
 host in the VPC or an SSM port-forward to the RDS endpoint; aws CLI credentials
@@ -118,14 +121,16 @@ that are running one of the campaign's trials at that moment.
 | `worker_stall` | SIGSTOP .. SIGCONT | SIGSTOP via `kubectl exec` (python scans /proc); if the worker is PID 1, from the node container's PID namespace (`docker exec <node> pkill -STOP`) | `kubectl exec` | SIGCONT after `--stall-seconds` |
 | `node_loss` | SIGKILL a process group ("node") | `docker kill` (or `stop`, `--node-stop-mode`) the node container | EC2 terminate, or FIS template | kind/local: `docker start` / respawn after `--node-down-seconds`; aws: the node group replaces it |
 | `spot_interruption` | - | - | FIS template with `aws:ec2:send-spot-instance-interruptions` | - |
-| `db_restart` | `docker restart --pg-container` (opt-in) | delete the Postgres pod(s) behind the Service | `aws rds reboot-db-instance [--force-failover]` | outage observed, then Postgres reachable again |
-| `network_partition` | - | Chaos Mesh `NetworkChaos` partition: chosen worker pods vs the Postgres pods | same, `externalTargets: [<rds endpoint>]` (direction `to`) | the chaos object is deleted after `--partition-seconds` |
+| `db_restart` | `docker restart --pg-container` (opt-in) | restart Postgres behind the Service: container restart in place (SIGINT to the postmaster, fast shutdown; the kubelet restarts it on the same volume) when the pod has no PVC, else delete the pod (`--db-restart-method`) | `aws rds reboot-db-instance [--force-failover]` | outage observed, then Postgres reachable again |
+| `network_partition` | - | Chaos Mesh `NetworkChaos` partition (direction `to`): chosen worker pods vs the Postgres pods by label and the Service ClusterIP in `externalTargets` | same, `externalTargets: [<rds endpoint>]` | the chaos object is deleted after `--partition-seconds` |
 
 Guard rails:
 - `node_loss` never picks the control plane or a node hosting the Postgres/MinIO
   pods (`--allow-stateful-node` overrides).
-- `db_restart` refuses a Postgres pod without a PersistentVolumeClaim
-  (`--allow-ephemeral-db` overrides).
+- `db_restart` never deletes a Postgres pod without a PersistentVolumeClaim:
+  the local chart's bundled Postgres keeps its data in an emptyDir, which a pod
+  deletion would wipe, so `auto` restarts the container in place instead
+  (`--db-restart-method pod-delete --allow-ephemeral-db` forces a deletion).
 - KEDA is paused with `autoscaling.keda.sh/paused-replicas=N` and its previous
   annotation restored at the end, also on failure.
 - Faults with an undo (stall, partition, node down) are undone on any exit.
@@ -158,10 +163,30 @@ Fault events go into the platform's `events` table, on the database clock, with
   with more than one `result_accepted` event. Must be 0.
 - **Safety invariants**: `breakwater.report.verify_invariants` for each
   experiment (trials, ledger and event log reconcile).
-- **Affected trial** of a fault: in the `fault_injected` or `fault_applied`
-  snapshot, minus trials whose result from that same lease epoch was submitted
-  before the fault instant. That last case is a submit transaction that began
-  before the fault and committed after the snapshot read the trial as running.
+- **Affected trial** of a fault: a lease an affected worker held at some instant
+  of the fault's window, rebuilt from the event log (`analysis.leases_during`).
+  That is a `claimed` event before the window ended whose (trial, epoch) had not
+  ended (result, suppression, release, reap) before the fault instant.
+  - Kills, stalls and node loss: the window runs from injection to when the
+    command returned plus 2 s, for kubelet signal delivery after an API-side pod
+    deletion. A dead or stopped worker cannot claim, so the grace adds no false
+    positives.
+  - `db_restart` and `network_partition`: the window runs until the fault was
+    cleared. Their effect builds up after the command returns (chaos-daemon
+    applies the rules a second or two after `kubectl apply`), and a lease claimed
+    in that gap and then lost belongs to the fault.
+
+  Event times are each transaction's start (`now()`), so a claim whose
+  transaction began before the fault but committed after the fault
+  transaction's own query is still found. A READ COMMITTED snapshot misses it.
+  The snapshots stored in `fault_injected`/`fault_applied` are a cross-check.
+  `found_only_in_log` counts what they missed, and
+  `already_finished_at_injection` counts stored entries whose lease had already
+  ended.
+- **Fleet progress** (every fault): the longest stretch with no `claimed` event
+  and with no accepted result, from the fault until 20 s after it was cleared.
+  A database restart can stall every claim and submit without any single lease
+  expiring, so it shows up here rather than as a recovery time.
 - **Interrupted**: an affected trial claimed again with a newer lease epoch.
   Affected trials that were not interrupted finished by the original execution
   (e.g. a stall shorter than the remaining lease).
@@ -174,6 +199,11 @@ Fault events go into the platform's `events` table, on the database clock, with
   `recovery_from_effective_s` measures from `fault_effective` as well.
 - **Time to result**: accepted result `submitted_at` - fault time, interrupted
   trials only.
+- **Grouping**: recovery and time-to-result are reported for worker/node faults
+  (`pod_kill`, `worker_stall`, `node_loss`, `spot_interruption`), per fault
+  type, and only then for all faults including `db_restart` and
+  `network_partition`, on a labelled row. Those two cut the database path for
+  many workers at once and are never folded into the worker/node figures.
 - **Latency**: e2e = result - `trials.created_at`; queue wait = first claim -
   created; exec = the winning execution's `exec_ms`; claim to result = result -
   the winning (worker, epoch) claim.
@@ -210,9 +240,10 @@ is the harness checkout; the workers run the image named in the environment.
 
 ## Caveats
 
-- The kind and AWS backends are exercised by unit tests (command construction,
-  manifests, provider-id and FIS-target parsing, the PVC guard, KEDA pin and
-  restore), not yet by a run against a live cluster.
+- kind: every fault type has run against the live cluster
+  (`reports/k8s/campaign-kind-*`, `reports/k8s/scale-kind-*`). AWS: covered by
+  unit tests only (command construction, manifests, provider-id and FIS-target
+  parsing); no AWS run yet.
 - `worker_stall` needs a non-PID-1 worker for `kubectl exec`; on kind the
   node-namespace fallback handles PID 1, on EKS it does not. A liveness probe
   may restart a stalled container before SIGCONT; the report then shows the
@@ -221,6 +252,11 @@ is the harness checkout; the workers run the image named in the environment.
   Worker nodes usually re-register; the control plane is never targeted.
 - A partition drops packets, it does not reset connections: in-flight
   Postgres calls on partitioned workers hang until the partition heals.
+- Workers reach Postgres through the Service ClusterIP, and kube-proxy rewrites
+  it to the pod IP in the node's network namespace. A NetworkChaos that names
+  only the Postgres pods therefore never matches worker traffic; the first kind
+  campaign measured exactly that (no lease lost during a 15 s partition). The
+  injector now adds the ClusterIP to `externalTargets`.
 - Throughput assumes the campaign's experiment is the only work in the queue;
   the report records `other_pending_trials_at_start`.
 - Local "nodes" are process groups on one host. Local scaling numbers measure

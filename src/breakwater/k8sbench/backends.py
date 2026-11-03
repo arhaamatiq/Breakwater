@@ -89,15 +89,15 @@ def network_chaos_manifest(name: str, namespace: str, worker_pods: list[str], se
     spec = {"action": "partition", "mode": "all",
             "selector": {"pods": {namespace: sorted(worker_pods)}},
             "duration": f"{max(1, int(round(seconds)))}s"}
+    if not external_hosts and not target_labels:
+        raise ValueError("partition needs target_labels or external_hosts")
+    spec["direction"] = direction
+    if target_labels:
+        spec["target"] = {"mode": "all", "selector": {"namespaces": [namespace],
+                                                      "labelSelectors": dict(target_labels)}}
     if external_hosts:
         spec["direction"] = "to"            # externalTargets only support egress
         spec["externalTargets"] = list(external_hosts)
-    elif target_labels:
-        spec["direction"] = direction
-        spec["target"] = {"mode": "all", "selector": {"namespaces": [namespace],
-                                                      "labelSelectors": dict(target_labels)}}
-    else:
-        raise ValueError("partition needs target_labels or external_hosts")
     return {"apiVersion": "chaos-mesh.org/v1alpha1", "kind": "NetworkChaos",
             "metadata": {"name": name, "namespace": namespace,
                          "labels": {"app.kubernetes.io/managed-by": "breakwater-k8sbench"}},
@@ -514,7 +514,8 @@ class KubeBackend(Backend):
                  port_forward: bool = False, local_port: int | None = None,
                  allow_stateful_node: bool = False, allow_ephemeral_db: bool = False,
                  stall_method: str = "auto", partition_direction: str = "both",
-                 node_stop_mode: str = "kill"):
+                 node_stop_mode: str = "kill", db_restart_method: str = "auto",
+                 dsn_secret: str | None = None):
         super().__init__()
         self.shell = shell
         self.kube = Kube(shell, context, namespace)
@@ -526,6 +527,8 @@ class KubeBackend(Backend):
         self.allow_stateful_node, self.allow_ephemeral_db = allow_stateful_node, allow_ephemeral_db
         self.stall_method, self.partition_direction = stall_method, partition_direction
         self.node_stop_mode = node_stop_mode
+        self.db_restart_method = db_restart_method
+        self.dsn_secret = dsn_secret
         self.pf: PortForward | None = (PortForward(self.kube, pg_service, local_port=local_port)
                                        if port_forward else None)
         self._keda_prev: tuple[str, str | None] | None = None
@@ -540,7 +543,21 @@ class KubeBackend(Backend):
         if self.pf:
             self.pf.ensure(restart=True)
 
+    def load_dsn_secret(self) -> None:
+        """Take the DSN from a k8s Secret (`name` or `name:key`, key default `dsn`)
+        at runtime; the value is never logged or written to a report."""
+        if not self.dsn_secret or getattr(self, "_dsn_loaded", False):
+            return
+        import base64
+        name, _, key = self.dsn_secret.partition(":")
+        key = key or "dsn"
+        r = self.kube.run("get", "secret", name, "-o", "jsonpath={.data." + key + "}")
+        self._dsn = base64.b64decode(r.stdout.strip()).decode()
+        r.stdout = "<secret>"                      # keep it out of the command history
+        self._dsn_loaded = True
+
     async def setup(self) -> None:
+        await asyncio.to_thread(self.load_dsn_secret)
         if self.pf:
             self.pf.ensure()
         if await events.wait_reachable(self.dsn(), timeout=60, on_fail=self.on_db_fail) is None:
@@ -618,19 +635,54 @@ class KubeBackend(Backend):
         return self.kube.pods(",".join(f"{k}={v}" for k, v in sel.items()))
 
     def db_restart(self) -> dict:
+        """Restart the in-cluster Postgres.
+
+        pod-delete         delete the pod (the StatefulSet recreates it); needs a
+                           PVC, else the database comes back empty
+        container-restart  SIGINT to the postmaster (PID 1 in the container, which
+                           handles it: fast shutdown, like a managed-database
+                           reboot); the container exits and the kubelet restarts
+                           it in the same pod, on the same volume, emptyDir included
+        auto               pod-delete when every pod has a PVC, else container-restart
+        """
         pods = [p for p in self.pg_pods() if not p["terminating"]]
         if not pods:
             raise RuntimeError("no running postgres pod behind service " + self.pg_service)
         no_pvc = [p["name"] for p in pods if not p["pvc"]]
+        method = self.db_restart_method
+        if method == "auto":
+            method = "container-restart" if no_pvc else "pod-delete"
+        if method == "container-restart":
+            out = {"method": method, "signal": "SIGINT", "pods": [], "commands": []}
+            for p in pods:
+                before = p["restarts"]
+                r = self.kube.run("exec", p["name"], "-c", p["containers"][0], "--",
+                                  "sh", "-c", "kill -INT 1")
+                out["pods"].append({"name": p["name"], "restarts_before": before,
+                                    "pvc": p["pvc"]})
+                out["commands"].append(r.summary())
+            return out
         if no_pvc and not self.allow_ephemeral_db:
             raise RuntimeError(f"refusing to delete {no_pvc}: no PersistentVolumeClaim, the "
-                               "database would come back empty (pass --allow-ephemeral-db)")
+                               "database would come back empty (pass --allow-ephemeral-db "
+                               "or use --db-restart-method container-restart)")
         r = self.kube.run("delete", "pod", *[p["name"] for p in pods], "--wait=false")
-        return {"pods": [p["name"] for p in pods], "command": r.summary()}
+        return {"method": "pod-delete", "pods": [p["name"] for p in pods],
+                "command": r.summary()}
 
     # ---- network partition (Chaos Mesh)
     def partition_target(self) -> dict:
-        return {"target_labels": self.kube.service_selector(self.pg_service)}
+        """Postgres pods by label AND the Service's ClusterIP. Workers dial the
+        Service; kube-proxy DNATs ClusterIP -> pod IP in the node's network
+        namespace, after the packet has left the pod, so rules matching only
+        pod IPs inside the worker pods never see that traffic (a pods-only
+        partition measured on kind left every worker connected)."""
+        svc = self.kube.json("get", "svc", self.pg_service, check=False).get("spec", {})
+        out = {"target_labels": svc.get("selector") or {}}
+        ip = svc.get("clusterIP")
+        if ip and ip != "None":
+            out["external_hosts"] = [ip]
+        return out
 
     def partition(self, name: str, workers: list[str], seconds: float) -> dict:
         crd = self.kube.run("get", "crd", "networkchaos.chaos-mesh.org", namespaced=False,

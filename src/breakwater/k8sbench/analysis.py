@@ -18,11 +18,12 @@ Definitions (docs/failure-testing.md has the long form)
   duplicate result recorded
                   a result row beyond the first for a trial, or a second
                   `result_accepted` event: must be 0
-  affected trial  running on an affected worker/node at the fault instant: the
-                  `fault_injected` snapshot (trial, worker, lease epoch) plus the
-                  `fault_applied` snapshot taken when the action returned (a
-                  claim racing the first snapshot), minus trials whose result
-                  from that same epoch was submitted before the fault instant
+  affected trial  a lease an affected worker held at some instant of the fault's
+                  window, reconstructed from the event log (leases_during): from
+                  the injection instant until the command returned + 2 s for
+                  kills, stalls and node loss, until the fault was cleared for
+                  db_restart and network_partition. The snapshots stored in the
+                  fault events are a cross-check, unioned in.
   interrupted     affected trial that was claimed again with a newer epoch
   recovery time   next `claimed` event (epoch > snapshot epoch) - fault time
   time to result  accepted result's submitted_at - fault time
@@ -195,6 +196,9 @@ class RunData:
     # (trial_id, epoch) -> [at] for requeue causes
     released: dict[tuple, list[float]] = field(default_factory=lambda: defaultdict(list))
     reaped: dict[tuple, list[float]] = field(default_factory=lambda: defaultdict(list))
+    # (trial_id, epoch) -> [at] of every event that ended that lease: result_accepted,
+    # duplicate_suppressed, released, requeued, exhausted
+    ends: dict[tuple, list[float]] = field(default_factory=lambda: defaultdict(list))
     faults: list[Fault] = field(default_factory=list)
 
 
@@ -284,33 +288,140 @@ def analyze_throughput(run: RunData, n_workers: int | None = None,
     return out
 
 
-def _fault_affected(f: Fault) -> list[dict]:
-    rows = f.affected
+WORKER_NODE_FAULTS = ("pod_kill", "worker_stall", "node_loss", "spot_interruption")
+SHARED_FAULTS = ("db_restart", "network_partition")   # hit the database path, not one worker
+
+
+def running_at(run: RunData, t: float, workers: set[str] | None,
+               claimed_until: float | None = None) -> list[dict]:
+    """Leases held at instant `t` by `workers` (None = any), reconstructed from
+    the provenance log: a `claimed` event at or before `claimed_until` (default
+    `t`) whose (trial, epoch) has no ending event (result, suppression,
+    release, reap) at or before `t`.
+
+    This is the race-free snapshot. Event times are each transaction's now()
+    (its start), so a claim whose transaction began before the fault but
+    committed after the fault's own snapshot query still has at <= t and is
+    found here, while a READ COMMITTED read at t could not see it. With
+    claimed_until = the instant the injecting command returned, it also takes
+    leases an affected worker claimed while the command was still in flight."""
+    until = t if claimed_until is None else max(t, claimed_until)
+    out = []
+    for tid, cl in run.claims.items():
+        for c in cl:
+            if c.at > until or (workers is not None and c.worker_id not in workers):
+                continue
+            if any(e <= t for e in run.ends.get((tid, c.epoch), ())):
+                continue
+            out.append({"trial_id": tid, "worker_id": c.worker_id, "epoch": c.epoch})
+    return out
+
+
+def leases_during(run: RunData, start: float, end: float,
+                  workers: set[str] | None) -> list[dict]:
+    """Leases of `workers` alive at some instant in [start, end]: claimed at or
+    before `end`, not ended before `start` (same log reconstruction as running_at)."""
+    out = []
+    for tid, cl in run.claims.items():
+        for c in cl:
+            if c.at > end or (workers is not None and c.worker_id not in workers):
+                continue
+            if any(e < start for e in run.ends.get((tid, c.epoch), ())):
+                continue
+            out.append({"trial_id": tid, "worker_id": c.worker_id, "epoch": c.epoch})
+    return out
+
+
+# How long a fault keeps hitting its workers after the injection instant.
+#   instantaneous: process killed / stopped / node gone once the command returned;
+#     plus ACTION_GRACE_S for the kubelet to deliver the signal after an API-side
+#     pod deletion (a dead or stopped worker cannot claim, so the grace adds no
+#     false positives)
+#   lasting: the effect builds up after the command (chaos-daemon applies the
+#     rules a second or two after `kubectl apply`; Postgres shuts down then
+#     restarts) and lasts until the fault is cleared
+ACTION_GRACE_S = 2.0
+LASTING_FAULTS = ("db_restart", "network_partition")
+
+
+def fault_window_end(f: Fault) -> float:
+    if f.fault in LASTING_FAULTS:
+        if f.cleared_at is not None:
+            return f.cleared_at
+        dur = float((f.params or {}).get("seconds", 0) or 0)
+        return (f.applied_at or f.at) + dur
+    return (f.applied_at or f.at) + (ACTION_GRACE_S if f.applied_at else 0.0)
+
+
+def _fault_affected(f: Fault, run: RunData) -> tuple[list[dict], dict]:
+    """Affected (trial, worker, epoch) rows of a fault, plus diagnostics.
+
+    Primary: running_at() at the fault instant (claims up to the moment the
+    command returned), and at `fault_effective` when there is one. The
+    snapshots stored in the fault events are unioned in as a cross-check;
+    stored entries the log shows had already ended are dropped (submit began
+    before the fault, committed after the stored snapshot read it)."""
     if f.resolved_workers is not None:
-        keep = set(f.resolved_workers)
-        rows = [a for a in rows if a["worker_id"] in keep]
-    seen = {(a["trial_id"], a["epoch"]) for a in rows}
-    extra = [a for a in f.effective_affected if (a["trial_id"], a["epoch"]) not in seen]
-    return list(rows) + extra
+        workers = set(f.resolved_workers)
+    elif f.affected_workers is not None:
+        workers = set(f.affected_workers)
+    else:
+        workers = None
+    rows = leases_during(run, f.at, fault_window_end(f), workers)
+    if f.effective_at is not None:
+        rows += leases_during(run, f.effective_at, f.effective_at + ACTION_GRACE_S, workers)
+    key = lambda a: (a["trial_id"], a.get("epoch"))  # noqa: E731
+    log_keys = {key(a) for a in rows}
+    rows = [dict(t) for t in {key(a): a for a in rows}.values()]       # dedupe
+    stored: dict = {}
+    for a in list(f.affected) + list(f.effective_affected):
+        if workers is None or a.get("worker_id") in workers:
+            stored.setdefault(key(a), a)
+    done_before = stored_extra = 0
+    for k, a in stored.items():
+        if k in log_keys:
+            continue
+        if any(e <= f.at for e in run.ends.get(k, ())):
+            done_before += 1
+            continue
+        rows.append({"trial_id": a["trial_id"], "worker_id": a.get("worker_id"),
+                     "epoch": a.get("epoch")})
+        stored_extra += 1
+    diag = {"already_finished_at_injection": done_before,
+            "found_only_in_log": len(log_keys - set(stored)),
+            "found_only_in_stored_snapshot": stored_extra}
+    return rows, diag
+
+
+def progress_gaps(times: list[float], start: float, end: float) -> dict:
+    """Fleet progress after a fault: the longest stretch with no event (claim or
+    result) in [start, end], and the first event after start. The window end
+    only counts when the run went on past it (so the final drain is not a gap)."""
+    ts = sorted(times)
+    inside = [t for t in ts if start < t <= end]
+    pts = [start] + inside + ([end] if any(t > end for t in ts) else [])
+    gaps = [b - a for a, b in zip(pts, pts[1:])]
+    return {"max_gap_s": round(max(gaps), 4) if gaps else None,
+            "first_after_s": round(pts[1] - start, 4) if len(pts) > 1 else None}
 
 
 def analyze_faults(run: RunData) -> dict:
     per_fault = []
-    rec_all, ttr_all, rec_eff_all = [], [], []
+    rec_all, rec_eff_all = [], []
     rec_by, ttr_by = defaultdict(list), defaultdict(list)
     injected_by = Counter()
-    for f in sorted(run.faults, key=lambda f: f.at):
+    claim_times = [c.at for cl in run.claims.values() for c in cl]
+    result_times = [r.at for r in run.results.values()]
+    ordered = sorted(run.faults, key=lambda f: f.at)
+    next_at = {id(f): (ordered[i + 1].at if i + 1 < len(ordered) else float("inf"))
+               for i, f in enumerate(ordered)}
+    for f in ordered:
         injected_by[f.fault] += 1
         rows = []
-        done_before = 0
-        for a in _fault_affected(f):
+        affected, diag = _fault_affected(f, run)
+        for a in affected:
             tid, ep = a["trial_id"], a.get("epoch")
             res = run.results.get(tid)
-            if res is not None and res.epoch == ep and res.at <= f.at:
-                # its submit transaction began before the fault and committed
-                # after the snapshot read it as running: it was already done
-                done_before += 1
-                continue
             later = [c for c in run.claims.get(tid, ()) if ep is None or
                      (c.epoch is not None and c.epoch > ep)]
             nxt = min(later, key=lambda c: c.at) if later else None
@@ -334,7 +445,6 @@ def analyze_faults(run: RunData) -> dict:
         rec = [r["recovery_s"] for r in interrupted]
         ttr = [r["time_to_result_s"] for r in interrupted if r["time_to_result_s"] is not None]
         rec_all += rec
-        ttr_all += ttr
         rec_eff_all += [r["recovery_from_effective_s"] for r in interrupted
                         if r["recovery_from_effective_s"] is not None]
         rec_by[f.fault] += rec
@@ -344,13 +454,14 @@ def analyze_faults(run: RunData) -> dict:
             "target": f.target, "params": f.params, "event_id": f.event_id,
             "injected_at": f.at,
             "applied_after_s": round(f.applied_at - f.at, 4) if f.applied_at else None,
+            "affected_window_s": round(fault_window_end(f) - f.at, 4),
             "effective_after_s": round(f.effective_at - f.at, 4) if f.effective_at else None,
             "cleared_after_s": round(f.cleared_at - f.at, 4) if f.cleared_at else None,
             "error": f.error,
             "affected_workers": f.resolved_workers if f.resolved_workers is not None
             else f.affected_workers,
             "affected_trials": len(rows),
-            "already_finished_at_injection": done_before,
+            **diag,
             "interrupted_trials": len(interrupted),
             "finished_by_original_execution": sum(
                 1 for r in rows if r["recovery_s"] is None and r["result_epoch"] is not None
@@ -360,20 +471,34 @@ def analyze_faults(run: RunData) -> dict:
                 and r["result_epoch"] == r["epoch"]),
             "affected_without_result": sum(1 for r in rows if r["time_to_result_s"] is None),
             "requeue_causes": dict(Counter(r["requeue_cause"] for r in interrupted)),
+            # whole fleet, not just affected trials: a database restart can stall
+            # every claim and submit without interrupting any single lease
+            "fleet_progress": (lambda end: {
+                "window_end_after_s": round(end - f.at, 4),
+                "claims": progress_gaps(claim_times, f.at, end),
+                "results": progress_gaps(result_times, f.at, end)})(
+                # until 20 s after clearing, but never into the next fault
+                min(max(f.cleared_at or f.at, f.applied_at or f.at) + 20.0, next_at[id(f)])),
             "recovery_s": summarize(rec),
             "time_to_result_s": summarize(ttr),
             "trials": rows,
         })
+    def grouped(by: dict) -> dict:
+        wn = [v for k in WORKER_NODE_FAULTS for v in by.get(k, [])]
+        return {"worker_node_faults": summarize(wn),
+                "by_type": {k: summarize(v) for k, v in sorted(by.items())},
+                "all_faults_including_db_and_network": summarize(
+                    [v for vs in by.values() for v in vs])}
     return {
         "injected": len(run.faults),
         "injected_by_type": dict(injected_by),
         "failed_injections": sum(1 for f in run.faults if f.error),
         "interrupted_trials": len(rec_all),
-        "recovery_s": {"overall": summarize(rec_all),
-                       "by_type": {k: summarize(v) for k, v in sorted(rec_by.items())}},
+        "groups": {"worker_node_faults": list(WORKER_NODE_FAULTS),
+                   "reported_separately": list(SHARED_FAULTS)},
+        "recovery_s": grouped(rec_by),
         "recovery_from_effective_s": summarize(rec_eff_all),
-        "time_to_result_s": {"overall": summarize(ttr_all),
-                             "by_type": {k: summarize(v) for k, v in sorted(ttr_by.items())}},
+        "time_to_result_s": grouped(ttr_by),
         "per_fault": per_fault,
     }
 
@@ -447,7 +572,10 @@ async def load_run(conn, experiment_ids: list[str], run_id: str | None = None) -
         ep = int(ep) if ep is not None else None
         if kind == "claimed":
             run.claims[tid].append(Claim(_ts(r["at"]), ep, r["worker_id"]))
-        elif kind == "result_accepted":
+            continue
+        if kind != "stale_submission":
+            run.ends[(tid, ep)].append(_ts(r["at"]))
+        if kind == "result_accepted":
             run.accepted_events[tid] += 1
         elif kind == "duplicate_suppressed":
             run.suppressed_events[tid] += 1

@@ -89,6 +89,7 @@ def _summary_row(name, s):
 
 
 SUMMARY_HEADERS = ["", "n", "p50", "p95", "p99", "max", "mean"]
+WORKER_NODE = ("pod_kill", "worker_stall", "node_loss", "spot_interruption")
 
 
 def render_environment(env: dict) -> str:
@@ -161,22 +162,51 @@ def render_campaign_md(r: dict) -> str:
     rows = []
     for f in flt.get("per_fault", []):
         rows.append([f["fault_id"], f["fault"], json.dumps(f.get("target")),
-                     f.get("offset_s"), f["affected_trials"], f["interrupted_trials"],
+                     f.get("offset_s"), f.get("applied_after_s"), f["affected_trials"],
+                     f.get("found_only_in_log"), f["interrupted_trials"],
                      f["finished_by_original_execution"], json.dumps(f.get("requeue_causes")),
                      f["recovery_s"].get("p50"), f["recovery_s"].get("max"),
                      f.get("cleared_after_s"), f.get("error") or ""])
     if rows:
-        lines.append(table(["fault", "type", "target", "at +s", "affected", "interrupted",
-                            "finished by original", "requeue causes", "recovery p50 s",
-                            "recovery max s", "cleared after s", "error"], rows))
-    rec = flt.get("recovery_s", {})
+        lines.append(table(["fault", "type", "target", "at +s", "command s", "affected",
+                            "of which log-only", "interrupted", "finished by original",
+                            "requeue causes", "recovery p50 s", "recovery max s",
+                            "cleared after s", "error"], rows))
+        lines.append("`log-only` = affected leases the event-log reconstruction found that "
+                     "the fault's stored snapshot missed (claim committed after it, or "
+                     "claimed while the injecting command was in flight).\n")
+    prog = [[f["fault_id"], (f.get("fleet_progress") or {}).get("claims", {}).get("max_gap_s"),
+             (f.get("fleet_progress") or {}).get("results", {}).get("max_gap_s"),
+             (f.get("fleet_progress") or {}).get("claims", {}).get("first_after_s"),
+             f.get("cleared_after_s")] for f in flt.get("per_fault", [])]
+    if prog:
+        lines += ["### Fleet progress after each fault (all workers, seconds)\n",
+                  "Longest stretch with no `claimed` event / no accepted result from the fault "
+                  "until 20 s after it was cleared (or the next fault, if sooner); for "
+                  "comparison, the steady gap between claims is a fraction of a second at "
+                  "this fleet size.\n",
+                  table(["fault", "max claim gap", "max result gap", "first claim after",
+                         "cleared after"], prog)]
+
+    def grouped_rows(g: dict) -> list:
+        by = g.get("by_type") or {}
+        wn = [k for k in by if k in WORKER_NODE]
+        shared = [k for k in by if k not in WORKER_NODE]
+        rows = [_summary_row("**worker/node faults** (" + ", ".join(wn) + ")",
+                             g.get("worker_node_faults", {}))]
+        rows += [_summary_row(k, by[k]) for k in wn]
+        rows += [_summary_row(f"{k} (reported separately)", by[k]) for k in shared]
+        if shared:
+            rows.append(_summary_row("all faults incl. " + " + ".join(shared),
+                                     g.get("all_faults_including_db_and_network", {})))
+        return rows
     lines += ["### Recovery time (next `claimed` - `fault_injected`, seconds)\n",
-              table(SUMMARY_HEADERS, [_summary_row("all faults", rec.get("overall", {}))] +
-                    [_summary_row(k, v) for k, v in (rec.get("by_type") or {}).items()])]
-    ttr = flt.get("time_to_result_s", {})
+              "Worker/node faults stop individual workers; `db_restart` and "
+              "`network_partition` cut the database path for many workers at once, so "
+              "they are listed separately and only folded in on the last, labelled row.\n",
+              table(SUMMARY_HEADERS, grouped_rows(flt.get("recovery_s", {})))]
     lines += ["### Time to result for interrupted trials (accepted result - fault, seconds)\n",
-              table(SUMMARY_HEADERS, [_summary_row("all faults", ttr.get("overall", {}))] +
-                    [_summary_row(k, v) for k, v in (ttr.get("by_type") or {}).items()])]
+              table(SUMMARY_HEADERS, grouped_rows(flt.get("time_to_result_s", {})))]
     lines += ["## Throughput and latency\n",
               f"Results {thr.get('results')} over {_fmt(thr.get('span_s'))} s "
               f"(first claim to last result): {_fmt(thr.get('overall_trials_per_s'))} trials/s "

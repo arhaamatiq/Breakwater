@@ -71,6 +71,11 @@ def backend_args(ap: argparse.ArgumentParser) -> None:
     k.add_argument("--allow-ephemeral-db", action="store_true",
                    help="db_restart even if the postgres pod has no PVC (data would be lost)")
     k.add_argument("--kind-cluster", default="breakwater")
+    k.add_argument("--dsn-secret", help="read the DSN at runtime from this Secret "
+                                        "(name or name:key, key default dsn); never logged")
+    k.add_argument("--db-restart-method", choices=("auto", "pod-delete", "container-restart"),
+                   default="auto", help="auto: delete the pod if it has a PVC, else restart "
+                                        "the Postgres container in place (data kept)")
     a = ap.add_argument_group("aws")
     a.add_argument("--aws-region")
     a.add_argument("--aws-profile")
@@ -111,7 +116,8 @@ def make_backend(args, run_id: str, out_dir: Path):
               pg_service=args.pg_service, port_forward=args.port_forward,
               local_port=args.local_port, allow_stateful_node=args.allow_stateful_node,
               allow_ephemeral_db=args.allow_ephemeral_db, stall_method=args.stall_method,
-              partition_direction=args.partition_direction, node_stop_mode=args.node_stop_mode)
+              partition_direction=args.partition_direction, node_stop_mode=args.node_stop_mode,
+              db_restart_method=args.db_restart_method, dsn_secret=args.dsn_secret)
     if args.backend == "kind":
         return KindBackend(shell, kind_cluster=args.kind_cluster, **kw)
     if not args.context:
@@ -200,6 +206,8 @@ def main(argv: list[str] | None = None) -> int:
     common(an)
     an.add_argument("--experiment", action="append", required=True)
     an.add_argument("--workers-pinned", type=int, help="compute steady-state for N workers")
+    an.add_argument("--update-report", help="report dir: recompute its analysis in place "
+                                            "(environment, schedule, commands kept)")
 
     i = sub.add_parser("inject", help="inject one fault now (records fault_injected)")
     common(i)
@@ -253,6 +261,16 @@ def main(argv: list[str] | None = None) -> int:
                                         n_workers=args.workers_pinned)
             for f in res["faults"]["per_fault"]:
                 f["injected_at"] = iso(f["injected_at"])
+            if args.update_report:
+                old = json.loads((Path(args.update_report) / "report.json").read_text())
+                offsets = {f["fault_id"]: f.get("offset_s")
+                           for f in old.get("analysis", {}).get("faults", {}).get("per_fault", [])}
+                for f in res["faults"]["per_fault"]:
+                    f["offset_s"] = offsets.get(f["fault_id"])
+                rep = {**old, "analysis": res, "reanalyzed_at": utcnow()}
+                jp, mp = write_report(args.update_report, rep)
+                log(f"report updated: {jp} / {mp}")
+                return 0 if res["correct"] else 1
             rep = {"kind": "campaign", "run_id": args.run_id, "experiment_ids": args.experiment,
                    "generated_at": utcnow(), "harness": harness_info(), "analysis": res,
                    "environment": {}}
@@ -299,6 +317,8 @@ class KubeSetup:
         self.backend = backend
 
     async def __aenter__(self):
+        if hasattr(self.backend, "load_dsn_secret"):
+            await asyncio.to_thread(self.backend.load_dsn_secret)
         pf = getattr(self.backend, "pf", None)
         if pf:
             pf.ensure()
