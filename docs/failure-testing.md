@@ -1,0 +1,227 @@
+# Failure testing and performance benchmarks (`breakwater.k8sbench`)
+
+`python -m breakwater.k8sbench` drives Breakwater under injected faults and at
+pinned worker counts, then accounts for every trial straight from Postgres
+(trials table, result ledger, provenance events). Each run writes
+`reports/k8s/<run-id>/report.json` (the record) and `report.md` (rendered from
+it). Reports contain measured values and the environment that produced them,
+never targets.
+
+Fixed settings (deploy/CONTRACT.md): lease 6 s, heartbeat 2 s, reaper interval
+1 s, worker pods tolerate `node.kubernetes.io/{unreachable,not-ready}` for 10 s.
+Namespaces and names are the contract's: namespace `breakwater`, Deployment
+`breakwater-worker`, Service `breakwater-postgres`, labels
+`app.kubernetes.io/name=breakwater,app.kubernetes.io/component=worker`. All
+names are flags if a cluster differs.
+
+## Subcommands
+
+| command | does |
+|---|---|
+| `campaign` | submit N trials (default 1000), inject a fault schedule while they run, wait for drain, analyze |
+| `scale` | pin worker counts (and optionally node counts), run a fixed CPU workload per point, measure steady-state throughput and efficiency |
+| `analyze` | recompute a report from Postgres for finished experiment(s) (`--experiment`, `--run-id` to include its faults) |
+| `inject` | inject one fault now against a cluster backend (records the same events) |
+| `env` | print the environment metadata a report would record (read-only) |
+
+Backends: `--backend local` (worker processes on this machine), `kind`,
+`aws` (EKS + RDS). Every kubectl call passes `--context` explicitly (kind
+default `kind-<cluster>`; aws requires `--context`), so the harness never acts
+on whatever context happens to be current.
+
+## Running it
+
+Local, no Kubernetes (uses database `bw_k8sbench` on the docker-compose
+Postgres, `docker compose up -d postgres`; workers are
+`python -m breakwater.worker` processes with `BW_EXECUTOR=subprocess`, the
+reaper is `python -m breakwater.api`):
+
+```bash
+uv run python -m breakwater.k8sbench campaign --backend local --workers 4 --nodes 2 \
+    --trials 400 --workload mix --units 2 \
+    --faults pod_kill=2,worker_stall=2,node_loss=1 --fault-start 5 --fault-interval 7 \
+    --stall-seconds 10 --node-down-seconds 8
+uv run python -m breakwater.k8sbench scale --backend local --worker-counts 1,2,4,8 \
+    --units 4 --trials-per-worker 16
+```
+
+kind (cluster `breakwater`; Postgres reached through a supervised
+`kubectl port-forward`, restarted when the Postgres pod is replaced):
+
+```bash
+uv run python -m breakwater.k8sbench env --backend kind --port-forward \
+    --dsn postgresql://breakwater:<password>@x/breakwater
+uv run python -m breakwater.k8sbench campaign --backend kind --port-forward \
+    --dsn postgresql://breakwater:<password>@x/breakwater --trials 1000 --workload mix \
+    --faults pod_kill=3,worker_stall=2,node_loss=1,db_restart=1,network_partition=1 \
+    --fault-start 20 --fault-interval 30 --pin-workers 8
+uv run python -m breakwater.k8sbench scale --backend kind --port-forward \
+    --dsn postgresql://breakwater:<password>@x/breakwater --worker-counts 1,2,4,8,12
+```
+
+AWS (EKS + RDS; the DSN must be reachable from where the harness runs, e.g. a
+host in the VPC or an SSM port-forward to the RDS endpoint; aws CLI credentials
+come from your normal AWS CLI configuration, `--aws-profile`/`--aws-region`
+are passed through):
+
+```bash
+uv run python -m breakwater.k8sbench campaign --backend aws --context <eks-context> \
+    --dsn "$BW_DSN" --aws-region us-west-2 --rds-instance-id <rds-id> --db-host <rds-endpoint> \
+    --node-loss-method fis --fis-node-template <EXT...> --fis-spot-template <EXT...> \
+    --faults pod_kill=3,worker_stall=2,node_loss=1,spot_interruption=1,db_restart=1,network_partition=1 \
+    --trials 2000 --pin-workers 32
+uv run python -m breakwater.k8sbench scale --backend aws --context <eks-context> --dsn "$BW_DSN" \
+    --worker-counts 1,2,4,8,16,32,64,96 --units 4 --trials-per-worker 16 \
+    --node-counts 2,4,8 --node-selector eks.amazonaws.com/nodegroup=workers \
+    --node-scale-cmd "aws eks update-nodegroup-config --cluster-name <c> --nodegroup-name workers --scaling-config minSize={n},maxSize={n},desiredSize={n}"
+```
+
+`--node-loss-method terminate` (default) terminates the EC2 instance behind
+the chosen node (`spec.providerID`), or `--instance-id`. A schedule can also be
+given explicitly: `--schedule faults.json` with
+`[{"at_s": 30, "fault": "pod_kill", "params": {}}, ...]` (seconds after
+submission).
+
+Exit status: 0 when the run's checks hold (0 lost, one result per finished
+trial, every trial finished, safety invariants hold), 1 otherwise.
+
+## Workloads
+
+Every trial carries its own task blob (`spec.task_blob`), so workers need no
+registry. Trial ids are `{experiment}/{task_id}/r{index:06d}` with `index`
+0..N-1, so the id set is known before submission and every trial is accounted
+for. Specs are byte-identical for the same arguments and `--seed`.
+
+- `cpu`: identical CPU-bound trials. One work unit = 250,000 chained SHA-256
+  rounds in the solve phase (about 0.085 s of one Apple-silicon core in
+  CPython); no sleeps or I/O, so throughput scales only with real compute. The
+  expected digest is precomputed once per unit count and checked by the strict
+  verifier.
+- `suite`: built-in suite tasks (`benchmarks/suite.py`), uniform draw.
+- `mix` (campaign default): a suite task with probability `--suite-fraction`
+  (0.5), else a CPU task of `--units` x {1,2,4,8} units with weights
+  .4/.3/.2/.1 (short-task heavy, long tail).
+
+`--submit api` posts a `suite` workload through `POST /experiments`; the
+default submits through `db.create_experiment` (the API takes built-in task
+names only).
+
+## Faults
+
+All injectors share one interface (`faults.Injector`: choose target, record,
+act, later clear). Targets are drawn with a seeded RNG, preferring workers
+that are running one of the campaign's trials at that moment.
+
+| fault | local | kind | aws | cleared by |
+|---|---|---|---|---|
+| `pod_kill` | SIGKILL the process, respawn under a new id | `kubectl delete pod --grace-period=0 --force` | same | - (Deployment replaces it) |
+| `worker_stall` | SIGSTOP .. SIGCONT | SIGSTOP via `kubectl exec` (python scans /proc); if the worker is PID 1, from the node container's PID namespace (`docker exec <node> pkill -STOP`) | `kubectl exec` | SIGCONT after `--stall-seconds` |
+| `node_loss` | SIGKILL a process group ("node") | `docker kill` (or `stop`, `--node-stop-mode`) the node container | EC2 terminate, or FIS template | kind/local: `docker start` / respawn after `--node-down-seconds`; aws: the node group replaces it |
+| `spot_interruption` | - | - | FIS template with `aws:ec2:send-spot-instance-interruptions` | - |
+| `db_restart` | `docker restart --pg-container` (opt-in) | delete the Postgres pod(s) behind the Service | `aws rds reboot-db-instance [--force-failover]` | outage observed, then Postgres reachable again |
+| `network_partition` | - | Chaos Mesh `NetworkChaos` partition: chosen worker pods vs the Postgres pods | same, `externalTargets: [<rds endpoint>]` (direction `to`) | the chaos object is deleted after `--partition-seconds` |
+
+Guard rails:
+- `node_loss` never picks the control plane or a node hosting the Postgres/MinIO
+  pods (`--allow-stateful-node` overrides).
+- `db_restart` refuses a Postgres pod without a PersistentVolumeClaim
+  (`--allow-ephemeral-db` overrides).
+- KEDA is paused with `autoscaling.keda.sh/paused-replicas=N` and its previous
+  annotation restored at the end, also on failure.
+- Faults with an undo (stall, partition, node down) are undone on any exit.
+- An aborted or timed-out run fails its own queued/running trials
+  (`last_error 'k8sbench: ...'`, event `k8sbench_cancelled`) so the fleet stops
+  working on them.
+
+### Fault provenance in Postgres
+
+Fault events go into the platform's `events` table, on the database clock, with
+`payload.run_id` and `payload.fault_id`:
+
+| kind | when | payload |
+|---|---|---|
+| `fault_injected` | immediately before the injecting command, in one transaction with the snapshot | fault type, backend, target, params, `affected_workers` (null = all), `running`: [{trial_id, worker_id, epoch, attempt}] |
+| `fault_applied` | after the command returned | `action_s`, second `running` snapshot of the same workers |
+| `fault_failed` | the command raised | `error` |
+| `fault_targets_resolved` | FIS resolved its targets | instances, nodes, `affected_workers` |
+| `fault_effective` | spot: the node went NotReady/cordoned/away | `running` snapshot at that instant |
+| `fault_cleared` | the undo finished | command, or `unreachable_s` for `db_restart` |
+
+## Definitions
+
+- **lost**: a trial with no result row that is not `failed`, after drain.
+- **failed**: exhausted `max_attempts` (campaign default 10) without a result.
+- **executions started**: `claimed` events. **Re-executions**: claims beyond a
+  trial's first. **Duplicate executions completed**: submissions the ledger
+  suppressed (`duplicate_suppressed`).
+- **Duplicate results recorded**: result rows beyond one per trial, plus trials
+  with more than one `result_accepted` event. Must be 0.
+- **Safety invariants**: `breakwater.report.verify_invariants` for each
+  experiment (trials, ledger and event log reconcile).
+- **Affected trial** of a fault: in the `fault_injected` or `fault_applied`
+  snapshot, minus trials whose result from that same lease epoch was submitted
+  before the fault instant. That last case is a submit transaction that began
+  before the fault and committed after the snapshot read the trial as running.
+- **Interrupted**: an affected trial claimed again with a newer lease epoch.
+  Affected trials that were not interrupted finished by the original execution
+  (e.g. a stall shorter than the remaining lease).
+- **Recovery time**: next `claimed` event with epoch > snapshot epoch, minus the
+  `fault_injected` time (both Postgres `now()`). The event is written before the
+  command runs, so command latency (kubectl/docker/aws round trip) is included.
+  Each interrupted trial also records how it was requeued: `released` (worker
+  SIGTERM handling) or `lease_expired` (reaper). For spot interruptions the
+  contract clock still starts at FIS start, which includes the 2-minute notice.
+  `recovery_from_effective_s` measures from `fault_effective` as well.
+- **Time to result**: accepted result `submitted_at` - fault time, interrupted
+  trials only.
+- **Latency**: e2e = result - `trials.created_at`; queue wait = first claim -
+  created; exec = the winning execution's `exec_ms`; claim to result = result -
+  the winning (worker, epoch) claim.
+- **Percentiles**: linear interpolation between closest ranks (= Postgres
+  `percentile_cont`, numpy default); tested against `percentile_cont`.
+- **Steady state** (scale): the window starts when every pinned worker has made
+  its first claim, plus a warm-up of one median claim-to-result time (`--warmup`
+  overrides). It ends at the last first-claim of any trial, when the queue ran
+  dry and drain began. Throughput = the sum over workers of
+  (results - 1) / (last - first result time) inside the window. That
+  completion-to-completion rate does not depend on where the window edges fall.
+  `count/window` (results in window / length) is reported as a cross-check and
+  carries up to ±1 completion per worker of edge quantization.
+- **Scaling efficiency**: E(N) = T(N) / ((N/N0) · T(N0)), N0 = the smallest
+  measured worker count (per node count).
+
+## Environment metadata
+
+`report.json.environment.{before,after}` records:
+- cluster type: `kind` / `eks` (from node `providerID`) / `local-processes`;
+- kube context and server version;
+- nodes: count, per-node instance type, capacity type, zone, allocatable;
+- worker and API Deployments: replicas, image, env with secrets redacted, resources;
+- worker pods per node, and the KEDA ScaledObject (min, max, paused replicas);
+- whether the Chaos Mesh CRD is present;
+- lease, heartbeat and reaper settings as set in the Deployment env (null = the
+  `config.py` default applies);
+- Postgres version and DSN (password masked);
+- harness git sha and dirty-file count.
+
+The report also records the exact external commands run (`commands`), the
+planned, injected and skipped faults, and the workload composition. The git sha
+is the harness checkout; the workers run the image named in the environment.
+
+## Caveats
+
+- The kind and AWS backends are exercised by unit tests (command construction,
+  manifests, provider-id and FIS-target parsing, the PVC guard, KEDA pin and
+  restore), not yet by a run against a live cluster.
+- `worker_stall` needs a non-PID-1 worker for `kubectl exec`; on kind the
+  node-namespace fallback handles PID 1, on EKS it does not. A liveness probe
+  may restart a stalled container before SIGCONT; the report then shows the
+  clear error.
+- kind node loss: a restarted node container can come back with a new IP.
+  Worker nodes usually re-register; the control plane is never targeted.
+- A partition drops packets, it does not reset connections: in-flight
+  Postgres calls on partitioned workers hang until the partition heals.
+- Throughput assumes the campaign's experiment is the only work in the queue;
+  the report records `other_pending_trials_at_start`.
+- Local "nodes" are process groups on one host. Local scaling numbers measure
+  this host (workers, Postgres and the harness share its cores), not a cluster.
