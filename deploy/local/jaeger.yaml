@@ -1,0 +1,136 @@
+# Jaeger v2 all-in-one (in-memory storage) for the local kind cluster.
+# Namespace: observability. Service: jaeger (16686 UI/API, 4317/4318 OTLP).
+# The OTel collector (otel-collector.yaml) forwards traces here over OTLP.
+#
+# Applied by scripts/k8s/up.sh with `kubectl apply -n observability -f`.
+# Config: the image's built-in all-in-one config minus the receivers/extensions
+# nothing here uses, with a smaller in-memory trace cap so the pod stays under
+# its memory limit. Data is lost when the pod restarts (local only).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jaeger-config
+  labels:
+    app.kubernetes.io/name: jaeger
+data:
+  config.yaml: |
+    service:
+      extensions: [jaeger_storage, jaeger_query, healthcheckv2]
+      pipelines:
+        traces:
+          receivers: [otlp]
+          processors: [batch]
+          exporters: [jaeger_storage_exporter]
+      telemetry:
+        resource:
+          service.name: jaeger
+        metrics:
+          level: none
+        logs:
+          level: info
+    extensions:
+      jaeger_query:
+        storage:
+          traces: memstore
+        http:
+          endpoint: 0.0.0.0:16686
+        grpc:
+          endpoint: 0.0.0.0:16685
+      jaeger_storage:
+        backends:
+          memstore:
+            memory:
+              max_traces: 20000
+      healthcheckv2:
+        use_v2: true
+        http:
+          endpoint: 0.0.0.0:13133
+    receivers:
+      otlp:
+        protocols:
+          grpc:
+            endpoint: 0.0.0.0:4317
+          http:
+            endpoint: 0.0.0.0:4318
+    processors:
+      batch: {}
+    exporters:
+      jaeger_storage_exporter:
+        trace_storage: memstore
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jaeger
+  labels:
+    app.kubernetes.io/name: jaeger
+    app.kubernetes.io/component: all-in-one
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: jaeger
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: jaeger
+        app.kubernetes.io/component: all-in-one
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: jaeger
+          image: quay.io/jaegertracing/jaeger:2.22.0
+          imagePullPolicy: IfNotPresent
+          args: ["--config", "/etc/jaeger/config.yaml"]
+          env:
+            - name: GOMEMLIMIT
+              value: "300MiB"
+          ports:
+            - {name: ui, containerPort: 16686}
+            - {name: query-grpc, containerPort: 16685}
+            - {name: otlp-grpc, containerPort: 4317}
+            - {name: otlp-http, containerPort: 4318}
+            - {name: health, containerPort: 13133}
+          readinessProbe:
+            httpGet: {path: /status, port: health}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /status, port: health}
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources:
+            requests: {cpu: 10m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: config, mountPath: /etc/jaeger, readOnly: true}
+      volumes:
+        - name: config
+          configMap: {name: jaeger-config}
+      nodeSelector:
+        node-role.kubernetes.io/control-plane: ""
+      tolerations:
+        - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jaeger
+  labels:
+    app.kubernetes.io/name: jaeger
+spec:
+  selector:
+    app.kubernetes.io/name: jaeger
+  ports:
+    - {name: ui, port: 16686, targetPort: ui}
+    - {name: query-grpc, port: 16685, targetPort: query-grpc}
+    - {name: otlp-grpc, port: 4317, targetPort: otlp-grpc}
+    - {name: otlp-http, port: 4318, targetPort: otlp-http}

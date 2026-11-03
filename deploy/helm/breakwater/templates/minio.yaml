@@ -1,0 +1,103 @@
+{{- if .Values.minio.enabled }}
+{{- $m := .Values.minio -}}
+{{- $sel := dict "component" "minio" -}}
+# Bundled single-instance MinIO (local clusters only; AWS uses S3). The bucket
+# itself is created by the schema job (storage.ensure_store).
+apiVersion: v1
+kind: Service
+metadata:
+  name: breakwater-minio
+  labels:
+    {{- include "bw.labels" . | nindent 4 }}
+    app.kubernetes.io/component: minio
+spec:
+  selector:
+    {{- include "bw.selector" $sel | nindent 4 }}
+  ports:
+    - {name: s3, port: 9000, targetPort: s3, protocol: TCP}
+    - {name: console, port: 9001, targetPort: console, protocol: TCP}
+{{- if $m.persistence.enabled }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: breakwater-minio
+  labels:
+    {{- include "bw.labels" . | nindent 4 }}
+    app.kubernetes.io/component: minio
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- with $m.persistence.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ $m.persistence.size }}
+{{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: breakwater-minio
+  labels:
+    {{- include "bw.labels" . | nindent 4 }}
+    app.kubernetes.io/component: minio
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels:
+      {{- include "bw.selector" $sel | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "bw.labels" . | nindent 8 }}
+        app.kubernetes.io/component: minio
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: minio
+          image: {{ $m.image }}
+          imagePullPolicy: {{ $m.pullPolicy }}
+          args: ["server", "/data", "--console-address", ":9001"]
+          env:
+            - name: MINIO_ROOT_USER
+              valueFrom:
+                secretKeyRef: {name: {{ include "bw.s3Secret" . }}, key: accessKey}
+            - name: MINIO_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: {{ include "bw.s3Secret" . }}, key: secretKey}
+            - name: MINIO_BROWSER_LOGIN_ANIMATION
+              value: "off"
+          ports:
+            - {name: s3, containerPort: 9000, protocol: TCP}
+            - {name: console, containerPort: 9001, protocol: TCP}
+          readinessProbe:
+            httpGet: {path: /minio/health/ready, port: s3}
+            periodSeconds: 3
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet: {path: /minio/health/live, port: s3}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+          resources:
+            {{- toYaml $m.resources | nindent 12 }}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          {{- if $m.persistence.enabled }}
+          persistentVolumeClaim: {claimName: breakwater-minio}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+      {{- with $m.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $m.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}

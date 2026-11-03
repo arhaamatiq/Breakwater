@@ -1,0 +1,116 @@
+{{- $sel := dict "component" "worker" -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: breakwater-worker
+  labels:
+    {{- include "bw.labels" . | nindent 4 }}
+    app.kubernetes.io/component: worker
+spec:
+  {{- if not .Values.keda.enabled }}
+  replicas: {{ .Values.worker.replicas }}
+  {{- end }}
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 25%, maxSurge: 25%}
+  selector:
+    matchLabels:
+      {{- include "bw.selector" $sel | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "bw.labels" . | nindent 8 }}
+        app.kubernetes.io/component: worker
+        {{- with .Values.worker.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      annotations:
+        {{- include "bw.podAnnotations" . | nindent 8 }}
+        {{- with .Values.worker.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "bw.serviceAccountName" . }}
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      # SIGTERM: stop claiming, release in-flight trials (requeue with
+      # last_error='worker shutdown'), exit within this grace period.
+      terminationGracePeriodSeconds: {{ .Values.worker.terminationGracePeriodSeconds }}
+      {{- if .Values.waitForSchema.enabled }}
+      initContainers:
+        {{- include "bw.waitForSchema" (dict "ctx" .) | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: worker
+          image: {{ include "bw.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python", "-m", "breakwater.worker", "--id", "$(POD_NAME)"]
+          ports:
+            - {name: metrics, containerPort: {{ .Values.config.metricsPort }}, protocol: TCP}
+          env:
+            {{- include "bw.env" (dict "ctx" . "service" "breakwater-worker") | nindent 12 }}
+            {{- with .Values.worker.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          {{- with .Values.worker.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.worker.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.worker.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+      tolerations:
+        {{- include "bw.nodeFailureTolerations" .Values.worker.nodeFailureTolerationSeconds | nindent 8 }}
+        {{- with .Values.worker.tolerations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.worker.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.worker.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- if .Values.worker.topologySpread.enabled }}
+      topologySpreadConstraints:
+        - maxSkew: {{ .Values.worker.topologySpread.maxSkew }}
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: {{ .Values.worker.topologySpread.whenUnsatisfiable }}
+          nodeTaintsPolicy: Honor
+          labelSelector:
+            matchLabels:
+              {{- include "bw.selector" $sel | nindent 14 }}
+          matchLabelKeys: [pod-template-hash]
+      {{- end }}
+{{- if .Values.worker.headlessService }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: breakwater-worker
+  labels:
+    {{- include "bw.labels" . | nindent 4 }}
+    app.kubernetes.io/component: worker
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: false
+  selector:
+    {{- include "bw.selector" $sel | nindent 4 }}
+  ports:
+    - name: metrics
+      port: {{ .Values.config.metricsPort }}
+      targetPort: metrics
+      protocol: TCP
+{{- end }}

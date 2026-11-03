@@ -1,0 +1,16 @@
+apiVersion: v2
+name: breakwater
+description: >-
+  Breakwater fault-tolerant evaluation platform: FastAPI control plane + reaper,
+  lease-based Postgres queue, KEDA-scaled workers, Prometheus/Grafana monitoring,
+  and optional bundled Postgres/MinIO for local clusters.
+type: application
+version: 0.1.0
+appVersion: "0.4.0.dev0"
+kubeVersion: ">=1.29.0-0"
+keywords: [evaluation, benchmarks, postgres, keda, prometheus]
+home: https://github.com/arhaamatiq/Breakwater
+sources:
+  - https://github.com/arhaamatiq/Breakwater
+maintainers:
+  - name: Arhaam Atiq

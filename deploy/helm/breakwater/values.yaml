@@ -1,0 +1,301 @@
+# Breakwater Helm chart: default values.
+#
+# Defaults describe a "cloud" install (external Postgres such as RDS, S3 through
+# the default AWS credential chain / IRSA, kube-prometheus-stack and KEDA
+# already installed). values-local.yaml flips on the bundled Postgres + MinIO
+# and caps autoscaling for the kind cluster in deploy/kind/.
+#
+# Resource names are fixed by deploy/CONTRACT.md and do not depend on the
+# release name: breakwater-api, breakwater-worker, breakwater-postgres,
+# breakwater-minio, Secret breakwater-db. Install one release per namespace.
+
+image:
+  # Local: breakwater:dev (kind-loaded). AWS: <account>.dkr.ecr.<region>.amazonaws.com/breakwater
+  repository: breakwater
+  # AWS: the git SHA the image was built from.
+  tag: dev
+  pullPolicy: IfNotPresent
+  # Optional image ID / digest. When set it is stamped on every pod as the
+  # annotation breakwater.io/image-id, so `helm upgrade` rolls the pods when a
+  # rebuilt image keeps the same tag (scripts/k8s/up.sh sets it).
+  id: ""
+
+imagePullSecrets: []
+
+# Extra labels added to every object the chart creates.
+commonLabels: {}
+
+serviceAccount:
+  create: true
+  name: breakwater
+  # AWS: eks.amazonaws.com/role-arn for IRSA (S3 access without static keys).
+  annotations: {}
+  automountServiceAccountToken: false
+
+# Pod-level and container-level security for api, worker and the schema job.
+# The image runs as uid/gid 10001 and needs no capabilities.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: ["ALL"]
+
+# ---------------------------------------------------------------- runtime config
+# Rendered as BW_* environment variables on the api, worker and schema job
+# (see the env table in deploy/CONTRACT.md; defaults live in src/breakwater/config.py).
+config:
+  # docker (local dev, needs a daemon) | subprocess (the pod is the sandbox).
+  executor: subprocess
+  # Trial slots per worker pod. 1 pod = 1 worker = 1 slot; KEDA's
+  # targetQueryValue is set to the same number.
+  workerConcurrency: 1
+  # Failure settings used for every recovery number in the benchmarks.
+  leaseSeconds: 6
+  heartbeatSeconds: 2
+  reaperInterval: 1
+  metricsPort: 9100
+  # OpenTelemetry: one trace per trial, exported over OTLP/gRPC.
+  tracing: true
+  otlpEndpoint: http://otel-collector.observability:4317
+  # Any other env vars for every Breakwater container, e.g.
+  #   - {name: BW_MAX_ATTEMPTS, value: "5"}
+  extraEnv: []
+
+# ---------------------------------------------------------------- database
+db:
+  # Postgres DSN, stored by the chart in Secret breakwater-db under `dsn`.
+  # The chart creates that Secret when it has something to put in it: this
+  # value, or (when empty) the bundled Postgres (postgres.enabled=true).
+  # With neither, the chart expects an existing Secret breakwater-db with a
+  # `dsn` key (e.g. created by Terraform from the RDS outputs).
+  # The same DSN feeds KEDA's postgresql trigger, so spell out sslmode:
+  #   postgresql://breakwater:<pw>@<rds-endpoint>:5432/breakwater?sslmode=require
+  dsn: ""
+
+# ---------------------------------------------------------------- artifacts
+artifacts:
+  # BW_ARTIFACTS. s3://<bucket> (no key prefix). The schema job creates the
+  # bucket if it does not exist.
+  url: s3://breakwater-artifacts
+  s3:
+    # BW_S3_ENDPOINT. Empty = AWS default endpoint. Ignored (derived) when
+    # minio.enabled=true.
+    endpoint: ""
+    # BW_S3_KEY / BW_S3_SECRET. Empty = boto3 default chain (IRSA on EKS).
+    # When non-empty they are stored in Secret breakwater-s3.
+    accessKey: ""
+    secretKey: ""
+
+# ---------------------------------------------------------------- API + reaper
+api:
+  # 2+ replicas; exactly one holds the reaper advisory lock at a time.
+  replicas: 2
+  port: 8400
+  service:
+    type: ClusterIP
+    port: 8400
+    annotations: {}
+  resources:
+    requests: {cpu: 50m, memory: 96Mi}
+    limits: {cpu: 500m, memory: 256Mi}
+  readinessProbe:
+    httpGet: {path: /readyz, port: http}
+    initialDelaySeconds: 1
+    periodSeconds: 2
+    timeoutSeconds: 2
+    failureThreshold: 2
+  livenessProbe:
+    httpGet: {path: /healthz, port: http}
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3
+  # Spread replicas across nodes: a hard topology spread (maxSkew 1 over
+  # kubernetes.io/hostname, tainted nodes ignored) plus a soft anti-affinity.
+  topologySpread:
+    enabled: true
+    maxSkew: 1
+    whenUnsatisfiable: DoNotSchedule
+  podAntiAffinity: soft   # soft | hard | none
+  pdb:
+    enabled: true
+    minAvailable: 1
+  terminationGracePeriodSeconds: 15
+  # Move API replicas off an unreachable/not-ready node after this many seconds.
+  nodeFailureTolerationSeconds: 10
+  extraEnv: []
+  podAnnotations: {}
+  podLabels: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+# ---------------------------------------------------------------- workers
+worker:
+  # Used only when keda.enabled=false (otherwise KEDA owns the replica count
+  # and the Deployment does not set spec.replicas).
+  replicas: 1
+  # SIGTERM -> stop claiming, release in-flight trials, exit. Must exceed the
+  # time a release takes; trials are requeued, not finished, on shutdown.
+  terminationGracePeriodSeconds: 20
+  # Evict worker pods from an unreachable/not-ready node after this many
+  # seconds (default Kubernetes value is 300).
+  nodeFailureTolerationSeconds: 10
+  resources:
+    requests: {cpu: 25m, memory: 64Mi}
+    # The subprocess executor runs trials inside the pod, so the limit covers
+    # the worker plus one trial process per slot.
+    limits: {cpu: "1", memory: 512Mi}
+  readinessProbe:
+    httpGet: {path: /healthz, port: metrics}
+    initialDelaySeconds: 1
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 2
+  livenessProbe:
+    httpGet: {path: /healthz, port: metrics}
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3
+  # Soft spread across nodes (ScheduleAnyway): node loss must not block scale-up.
+  topologySpread:
+    enabled: true
+    maxSkew: 1
+    whenUnsatisfiable: ScheduleAnyway
+  # Headless Service breakwater-worker (metrics port) for DNS-based discovery.
+  headlessService: true
+  extraEnv: []
+  podAnnotations: {}
+  podLabels: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+# Init container on api/worker pods that blocks until the schema exists, so
+# pods wait in Init (instead of crash-looping) until the schema job has run.
+waitForSchema:
+  enabled: true
+  timeoutSeconds: 600
+  resources:
+    requests: {cpu: 10m, memory: 32Mi}
+    limits: {cpu: 200m, memory: 128Mi}
+
+# ---------------------------------------------------------------- schema job
+# `python -m breakwater.setup`: applies schema.sql (idempotent; also the
+# upgrade path for new columns) and creates the artifact bucket.
+schemaJob:
+  enabled: true
+  # Helm hooks. post-install: on first install the job needs release objects
+  # (Secret breakwater-db, bundled Postgres/MinIO). pre-upgrade: on upgrades
+  # the schema is expanded before new pods roll out. With an externally managed
+  # Secret and database (db.dsn empty, postgres.enabled=false) use
+  # "pre-install,pre-upgrade" so `helm install --wait` works too.
+  # Note: with post-install, do not pass --wait on the first install (the pods
+  # wait for the schema, which the hook only applies after the wait).
+  hooks: post-install,pre-upgrade
+  command: ["python", "-m", "breakwater.setup"]
+  backoffLimit: 6
+  activeDeadlineSeconds: 600
+  resources:
+    requests: {cpu: 20m, memory: 64Mi}
+    limits: {cpu: 500m, memory: 256Mi}
+
+# ---------------------------------------------------------------- autoscaling
+# KEDA ScaledObject on breakwater-worker with a postgresql trigger; the DSN is
+# read from Secret breakwater-db through a TriggerAuthentication.
+keda:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 64
+  pollingInterval: 5
+  cooldownPeriod: 60
+  query: "SELECT count(*) FROM trials WHERE state IN ('queued','running')"
+  # Optional HPA behavior (advanced.horizontalPodAutoscalerConfig.behavior).
+  behavior: {}
+
+# ---------------------------------------------------------------- monitoring
+# Requires the Prometheus Operator CRDs (kube-prometheus-stack). The selectors
+# of the Prometheus instance must match `labels` below (or be nil-selectors).
+monitoring:
+  labels: {}
+  serviceMonitor:
+    enabled: true
+    interval: 5s
+    scrapeTimeout: 4s
+  podMonitor:
+    enabled: true
+    interval: 5s
+    scrapeTimeout: 4s
+  prometheusRule:
+    enabled: true
+    # Thresholds for the alert rules in templates/prometheusrule.yaml.
+    errorRateThreshold: 0.25        # (execution errors + error outcomes) / claims
+    leaseExpirySpike: 5             # leases reaped in 5m
+    queueStalledFor: 5m
+    workersDownFor: 1m
+  # Grafana dashboards as ConfigMaps picked up by the Grafana sidecar.
+  dashboards:
+    enabled: true
+    # Namespace for the ConfigMaps; empty = release namespace (the sidecar
+    # must watch it, e.g. searchNamespace: ALL).
+    namespace: ""
+    label: grafana_dashboard
+    labelValue: "1"
+    folderAnnotation: grafana_folder
+    folder: Breakwater
+
+# ---------------------------------------------------------------- bundled Postgres
+# Single-instance Postgres for local clusters. Off on AWS (RDS).
+postgres:
+  enabled: false
+  image: postgres:16-alpine
+  pullPolicy: IfNotPresent
+  username: breakwater
+  password: breakwater
+  database: breakwater
+  # Extra server settings (-c key=value).
+  settings:
+    max_connections: "200"
+    shared_buffers: 64MB
+    # Detect dead clients (e.g. an API replica on a failed node that held the
+    # reaper advisory lock) in ~10 s instead of the 2 h kernel default, so its
+    # session-level locks are released and another replica can take over.
+    tcp_keepalives_idle: "5"
+    tcp_keepalives_interval: "2"
+    tcp_keepalives_count: "3"
+    tcp_user_timeout: "10000"
+  persistence:
+    # false = emptyDir (data survives container restarts, not pod deletion).
+    enabled: false
+    size: 1Gi
+    storageClass: ""
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: "1", memory: 512Mi}
+  nodeSelector: {}
+  tolerations: []
+
+# ---------------------------------------------------------------- bundled MinIO
+# Single-instance MinIO (S3 API) for local clusters. Off on AWS (S3).
+minio:
+  enabled: false
+  image: minio/minio:latest
+  pullPolicy: IfNotPresent
+  rootUser: breakwater
+  rootPassword: breakwater123
+  persistence:
+    enabled: false
+    size: 2Gi
+    storageClass: ""
+  resources:
+    requests: {cpu: 25m, memory: 128Mi}
+    limits: {cpu: 500m, memory: 384Mi}
+  nodeSelector: {}
+  tolerations: []

@@ -1,0 +1,39 @@
+# Local multi-node cluster for Breakwater: 1 control-plane + 3 workers.
+#
+#   kind create cluster --config deploy/kind/cluster.yaml   (scripts/k8s/up.sh does this)
+#
+# The node image is the one already present in the local Docker store; kind
+# only pulls it if it is missing. The control-plane keeps its NoSchedule taint,
+# so every Breakwater pod (and every third-party controller) lands on the three
+# workers, which is what the node-failure tests need: losing one worker node
+# takes out roughly a third of the worker pods and possibly one API replica.
+#
+# Node labels let tests and chaos experiments target a node without parsing
+# names:
+#   breakwater.io/pool=workers        all three worker nodes
+#   breakwater.io/node=node-a|b|c     exactly one node each
+#   e.g. kubectl get pods -l app.kubernetes.io/component=worker \
+#          --field-selector spec.nodeName=$(kubectl get node -l breakwater.io/node=node-b -o name | cut -d/ -f2)
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: breakwater
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.34.3
+    labels:
+      breakwater.io/pool: control-plane
+  - role: worker
+    image: kindest/node:v1.34.3
+    labels:
+      breakwater.io/pool: workers
+      breakwater.io/node: node-a
+  - role: worker
+    image: kindest/node:v1.34.3
+    labels:
+      breakwater.io/pool: workers
+      breakwater.io/node: node-b
+  - role: worker
+    image: kindest/node:v1.34.3
+    labels:
+      breakwater.io/pool: workers
+      breakwater.io/node: node-c

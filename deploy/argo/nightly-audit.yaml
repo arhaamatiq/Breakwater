@@ -261,7 +261,7 @@ metadata:
     app.kubernetes.io/name: breakwater
     app.kubernetes.io/component: nightly-audit
 spec:
-  schedule: "0 3 * * *"                  # 03:00 UTC every night
+  schedules: ["0 3 * * *"]               # 03:00 UTC every night (Argo v4: list form)
   timezone: UTC
   concurrencyPolicy: Forbid              # never two audits at once: they would race on state.json
   startingDeadlineSeconds: 3600          # a controller outage under an hour still runs tonight's audit

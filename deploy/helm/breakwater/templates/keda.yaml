@@ -1,0 +1,48 @@
+{{- if .Values.keda.enabled }}
+# KEDA reads the DSN from Secret breakwater-db (key dsn) through this
+# TriggerAuthentication; the postgresql scaler takes a libpq/pgx URL.
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: breakwater-db
+  labels:
+    {{- include "bw.labels" . | nindent 4 }}
+    app.kubernetes.io/component: worker
+spec:
+  secretTargetRef:
+    - parameter: connection
+      name: {{ include "bw.dbSecret" . }}
+      key: dsn
+---
+# One worker pod per BW_WORKER_CONCURRENCY trials that are queued or running.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: breakwater-worker
+  labels:
+    {{- include "bw.labels" . | nindent 4 }}
+    app.kubernetes.io/component: worker
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: breakwater-worker
+  pollingInterval: {{ .Values.keda.pollingInterval }}
+  cooldownPeriod: {{ .Values.keda.cooldownPeriod }}
+  minReplicaCount: {{ .Values.keda.minReplicas }}
+  maxReplicaCount: {{ .Values.keda.maxReplicas }}
+  {{- with .Values.keda.behavior }}
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        {{- toYaml . | nindent 8 }}
+  {{- end }}
+  triggers:
+    - type: postgresql
+      name: trials-queued-or-running
+      metadata:
+        query: {{ .Values.keda.query | quote }}
+        targetQueryValue: {{ .Values.config.workerConcurrency | quote }}
+      authenticationRef:
+        name: breakwater-db
+{{- end }}

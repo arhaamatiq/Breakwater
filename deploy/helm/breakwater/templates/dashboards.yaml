@@ -1,0 +1,20 @@
+{{- $d := .Values.monitoring.dashboards -}}
+{{- if $d.enabled }}
+{{- range $path, $_ := .Files.Glob "dashboards/*.json" }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: breakwater-dashboard-{{ base $path | trimSuffix ".json" }}
+  namespace: {{ default $.Release.Namespace $d.namespace }}
+  labels:
+    {{- include "bw.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: dashboards
+    {{ $d.label }}: {{ $d.labelValue | quote }}
+  annotations:
+    {{ $d.folderAnnotation }}: {{ $d.folder | quote }}
+data:
+  {{ base $path }}: |-
+    {{- $.Files.Get $path | nindent 4 }}
+{{- end }}
+{{- end }}

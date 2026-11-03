@@ -1,0 +1,33 @@
+# Chaos Mesh for the local kind cluster. Namespace: chaos-mesh. Release: chaos-mesh.
+# kind nodes run containerd, so chaos-daemon talks to
+# /run/containerd/containerd.sock. One controller replica, no dashboard, no DNS
+# server (DNSChaos unused). The controller runs on the control-plane node; the
+# daemon runs on every node (including the control-plane, so chaos can also be
+# injected into the bundled Postgres/MinIO there).
+
+x-infra-node: &infraNode
+  node-role.kubernetes.io/control-plane: ""
+x-infra-tolerations: &infraTolerations
+  - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+
+controllerManager:
+  replicaCount: 1
+  resources:
+    requests: {cpu: 25m, memory: 96Mi}
+    limits: {cpu: 500m, memory: 384Mi}
+  nodeSelector: *infraNode
+  tolerations: *infraTolerations
+
+chaosDaemon:
+  runtime: containerd
+  socketPath: /run/containerd/containerd.sock
+  resources:
+    requests: {cpu: 10m, memory: 48Mi}
+    limits: {cpu: 500m, memory: 256Mi}
+  tolerations: *infraTolerations
+
+dashboard:
+  create: false
+
+dnsServer:
+  create: false

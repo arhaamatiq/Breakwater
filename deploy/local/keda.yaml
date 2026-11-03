@@ -1,0 +1,29 @@
+# KEDA for the local kind cluster. Namespace: keda. Release: keda.
+# Admission webhooks off (one less pod and image); small requests; operator
+# metrics exported to Prometheus. Runs on the control-plane node.
+
+x-infra-node: &infraNode
+  node-role.kubernetes.io/control-plane: ""
+x-infra-tolerations: &infraTolerations
+  - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+
+webhooks:
+  enabled: false
+
+resources:
+  operator:
+    requests: {cpu: 20m, memory: 64Mi}
+    limits: {cpu: 500m, memory: 256Mi}
+  metricServer:
+    requests: {cpu: 20m, memory: 64Mi}
+    limits: {cpu: 500m, memory: 256Mi}
+
+prometheus:
+  operator:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+      interval: 15s
+
+nodeSelector: *infraNode
+tolerations: *infraTolerations

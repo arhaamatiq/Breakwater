@@ -1,0 +1,55 @@
+{{- if .Values.schemaJob.enabled }}
+# Idempotent schema apply/upgrade + artifact bucket creation.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: breakwater-schema
+  labels:
+    {{- include "bw.labels" . | nindent 4 }}
+    app.kubernetes.io/component: schema
+  annotations:
+    helm.sh/hook: {{ .Values.schemaJob.hooks | quote }}
+    helm.sh/hook-weight: "0"
+    # Keep the finished Job (and its logs) until the next install/upgrade.
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  backoffLimit: {{ .Values.schemaJob.backoffLimit }}
+  activeDeadlineSeconds: {{ .Values.schemaJob.activeDeadlineSeconds }}
+  template:
+    metadata:
+      labels:
+        {{- include "bw.labels" . | nindent 8 }}
+        app.kubernetes.io/component: schema
+      annotations:
+        {{- include "bw.podAnnotations" . | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: {{ include "bw.serviceAccountName" . }}
+      automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: setup
+          image: {{ include "bw.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            {{- toYaml .Values.schemaJob.command | nindent 12 }}
+          env:
+            {{- include "bw.env" (dict "ctx" . "service" "breakwater-setup") | nindent 12 }}
+          resources:
+            {{- toYaml .Values.schemaJob.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+      {{- with .Values.worker.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.worker.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}

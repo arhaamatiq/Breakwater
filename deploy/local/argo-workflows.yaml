@@ -1,0 +1,49 @@
+# Argo Workflows (controller + server) for the local kind cluster.
+# Namespace: argo. Release: argo-workflows.
+# Minified CRDs (no CRD-installer Job image), server auth mode "server" (local
+# only: the UI needs no token), small requests, control-plane node.
+# Workflows may run in the argo and breakwater namespaces with the
+# argo-workflow service account the chart creates in each.
+
+x-infra-node: &infraNode
+  node-role.kubernetes.io/control-plane: ""
+x-infra-tolerations: &infraTolerations
+  - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+
+crds:
+  install: true
+  keep: true
+  full: false
+
+singleNamespace: false
+
+workflow:
+  serviceAccount:
+    create: true
+    name: argo-workflow
+  rbac:
+    create: true
+
+controller:
+  workflowNamespaces:
+    - argo
+    - breakwater
+  resources:
+    requests: {cpu: 10m, memory: 64Mi}
+    limits: {cpu: 500m, memory: 256Mi}
+  nodeSelector: *infraNode
+  tolerations: *infraTolerations
+
+executor:
+  resources:
+    requests: {cpu: 10m, memory: 32Mi}
+    limits: {cpu: 250m, memory: 128Mi}
+
+server:
+  enabled: true
+  authModes: [server]
+  resources:
+    requests: {cpu: 10m, memory: 48Mi}
+    limits: {cpu: 250m, memory: 192Mi}
+  nodeSelector: *infraNode
+  tolerations: *infraTolerations

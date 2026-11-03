@@ -1,0 +1,17 @@
+Breakwater {{ .Chart.AppVersion }} installed in namespace {{ .Release.Namespace }}.
+
+API (2+ replicas, one active reaper):
+  kubectl -n {{ .Release.Namespace }} port-forward svc/breakwater-api 8400:8400
+  curl -s localhost:8400/readyz
+
+Submit an experiment:
+  curl -s -XPOST localhost:8400/experiments -H 'content-type: application/json' \
+    -d '{"name":"smoke","replicates":2,"solution":"oracle"}'
+
+Workers: {{ if .Values.keda.enabled }}KEDA-scaled {{ .Values.keda.minReplicas }}..{{ .Values.keda.maxReplicas }} on queued+running trials{{ else }}{{ .Values.worker.replicas }} fixed replicas{{ end }}
+  kubectl -n {{ .Release.Namespace }} get pods -l app.kubernetes.io/component=worker -o wide
+{{- if .Values.schemaJob.enabled }}
+
+Schema job logs:
+  kubectl -n {{ .Release.Namespace }} logs job/breakwater-schema
+{{- end }}

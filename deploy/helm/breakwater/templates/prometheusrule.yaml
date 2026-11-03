@@ -1,0 +1,124 @@
+{{- $r := .Values.monitoring.prometheusRule -}}
+{{- if $r.enabled }}
+{{- $ns := printf "namespace=%q" .Release.Namespace -}}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: breakwater
+  labels:
+    {{- include "bw.labels" . | nindent 4 }}
+    {{- with .Values.monitoring.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  groups:
+    - name: breakwater.rules
+      interval: 15s
+      rules:
+        # Recording rules used by the alerts and dashboards.
+        - record: breakwater:queue_trials:max
+          expr: max by (state) (bw_queue_trials{ {{- $ns -}} })
+        - record: breakwater:workers:max
+          expr: max by (state) (bw_workers{ {{- $ns -}} })
+        - record: breakwater:trials_finished:rate1m
+          expr: sum by (outcome) (rate(bw_worker_trials_finished_total{ {{- $ns -}} }[1m]))
+
+    - name: breakwater.alerts
+      rules:
+        - alert: BreakwaterWorkersDownWhileQueueNonEmpty
+          expr: |
+            max(bw_queue_trials{ {{- $ns -}} ,state="queued"}) > 0
+            and on()
+            (max(bw_workers{ {{- $ns -}} ,state="alive"}) or on() vector(0)) < 1
+          for: {{ $r.workersDownFor }}
+          labels: {severity: critical, service: breakwater}
+          annotations:
+            summary: No live Breakwater workers while trials are queued
+            description: >-
+              {{ "{{" }} $value {{ "}}" }} trials are queued but no worker has
+              heartbeated recently. Check the breakwater-worker Deployment, the
+              KEDA ScaledObject and node health.
+
+        - alert: BreakwaterQueueStalled
+          expr: |
+            max(bw_queue_trials{ {{- $ns -}} ,state="queued"}) > 0
+            and on()
+            max(delta(bw_results_total{ {{- $ns -}} }[{{ $r.queueStalledFor }}])) <= 0
+          for: 2m
+          labels: {severity: warning, service: breakwater}
+          annotations:
+            summary: Breakwater queue is not draining
+            description: >-
+              Trials are queued but the result ledger has not grown in
+              {{ $r.queueStalledFor }}. Workers may be stuck, crash-looping, or
+              failing every claim.
+
+        - alert: BreakwaterHighErrorRate
+          expr: |
+            (
+              (sum(rate(bw_worker_execution_errors_total{ {{- $ns -}} }[5m])) or on() vector(0))
+              +
+              (sum(rate(bw_worker_trials_finished_total{ {{- $ns -}} ,outcome="error"}[5m])) or on() vector(0))
+            )
+            /
+            sum(rate(bw_worker_trials_claimed_total{ {{- $ns -}} }[5m])) > {{ $r.errorRateThreshold }}
+          for: 5m
+          labels: {severity: warning, service: breakwater}
+          annotations:
+            summary: High Breakwater trial error rate
+            description: >-
+              {{ "{{" }} $value | humanizePercentage {{ "}}" }} of claims end in an
+              execution error or an error outcome (threshold {{ $r.errorRateThreshold }}).
+
+        - alert: BreakwaterLeaseExpirySpike
+          expr: |
+            sum(increase(bw_leases_reaped_total{ {{- $ns -}} }[5m])) > {{ $r.leaseExpirySpike }}
+          labels: {severity: warning, service: breakwater}
+          annotations:
+            summary: Many Breakwater leases expired
+            description: >-
+              {{ "{{" }} $value | humanize {{ "}}" }} leases were reaped in 5m:
+              workers are dying, stalling or partitioned from Postgres.
+
+        - alert: BreakwaterDatabaseDown
+          expr: |
+            (max(bw_db_up{ {{- $ns -}} }) or on() vector(0)) < 1
+          for: 1m
+          labels: {severity: critical, service: breakwater}
+          annotations:
+            summary: Breakwater cannot reach Postgres
+            description: No API replica reports a working database connection (bw_db_up).
+
+        - alert: BreakwaterReaperInactive
+          expr: |
+            (sum(bw_reaper_active{ {{- $ns -}} }) or on() vector(0)) < 1
+          for: 1m
+          labels: {severity: critical, service: breakwater}
+          annotations:
+            summary: No Breakwater reaper holds the lock
+            description: >-
+              No API replica reports bw_reaper_active=1, so expired leases are
+              not being requeued.
+
+        - alert: BreakwaterMultipleReapers
+          expr: |
+            sum(bw_reaper_active{ {{- $ns -}} }) > 1
+          for: 1m
+          labels: {severity: warning, service: breakwater}
+          annotations:
+            summary: More than one Breakwater reaper reports active
+            description: >-
+              {{ "{{" }} $value {{ "}}" }} replicas report bw_reaper_active=1; the
+              advisory lock should make this exactly one.
+
+        - alert: BreakwaterScrapeTargetDown
+          expr: |
+            up{ {{- $ns -}} ,component=~"api|worker"} == 0
+          for: 1m
+          labels: {severity: warning, service: breakwater}
+          annotations:
+            summary: Breakwater metrics target down
+            description: >-
+              Prometheus cannot scrape {{ "{{" }} $labels.component {{ "}}" }} pod
+              {{ "{{" }} $labels.pod {{ "}}" }} on node {{ "{{" }} $labels.node {{ "}}" }}.
+{{- end }}

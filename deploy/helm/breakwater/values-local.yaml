@@ -1,0 +1,81 @@
+# Breakwater on the local kind cluster (deploy/kind/cluster.yaml), installed by
+# scripts/k8s/up.sh:
+#
+#   helm upgrade --install breakwater deploy/helm/breakwater -n breakwater \
+#     --create-namespace -f deploy/helm/breakwater/values-local.yaml
+#
+# Bundled Postgres and MinIO run on the control-plane node, outside the failure
+# domain of the three worker nodes (the way RDS/S3 sit outside the EKS node
+# group), so node-failure tests never take the database or artifacts down.
+
+image:
+  repository: breakwater
+  tag: dev
+  # kind-loaded image; never try a registry.
+  pullPolicy: Never
+
+config:
+  executor: subprocess
+  workerConcurrency: 1
+  leaseSeconds: 6
+  heartbeatSeconds: 2
+  reaperInterval: 1
+  tracing: true
+  otlpEndpoint: http://otel-collector.observability:4317
+
+artifacts:
+  url: s3://breakwater-artifacts
+
+api:
+  replicas: 2
+  nodeSelector:
+    breakwater.io/pool: workers
+
+worker:
+  nodeSelector:
+    breakwater.io/pool: workers
+
+keda:
+  enabled: true
+  minReplicas: 1
+  # local cap (8 CPU / 8 GB Docker VM)
+  maxReplicas: 12
+  # Scale up as fast as the queue grows; scale down after the cooldown.
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - {type: Pods, value: 12, periodSeconds: 5}
+    scaleDown:
+      stabilizationWindowSeconds: 60
+      policies:
+        - {type: Percent, value: 100, periodSeconds: 15}
+
+monitoring:
+  # kube-prometheus-stack in deploy/local is configured with nil selectors, so
+  # no release label is required; the label is kept for stock installs.
+  labels:
+    release: kube-prometheus-stack
+
+postgres:
+  enabled: true
+  image: postgres:16-alpine
+  pullPolicy: IfNotPresent
+  persistence:
+    enabled: false
+  nodeSelector:
+    node-role.kubernetes.io/control-plane: ""
+  tolerations:
+    - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+
+minio:
+  enabled: true
+  image: minio/minio:latest
+  # :latest would default to Always; the image is kind-loaded.
+  pullPolicy: IfNotPresent
+  persistence:
+    enabled: false
+  nodeSelector:
+    node-role.kubernetes.io/control-plane: ""
+  tolerations:
+    - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}

@@ -1,0 +1,157 @@
+# kube-prometheus-stack for the local kind cluster, slimmed for an 8 CPU / 8 GB
+# Docker VM: no node-exporter, no control-plane component scrapes, no default
+# rules/dashboards, no admission webhooks (no certgen image), emptyDir storage,
+# 6 h retention. Everything runs on the control-plane node, outside the failure
+# domain of the worker nodes, so a killed worker node never takes Prometheus
+# down mid-experiment.
+#
+# Namespace: monitoring. Release: kube-prometheus-stack.
+
+x-infra-node: &infraNode
+  node-role.kubernetes.io/control-plane: ""
+x-infra-tolerations: &infraTolerations
+  - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+
+crds:
+  enabled: true
+
+defaultRules:
+  create: false
+
+windowsMonitoring:
+  enabled: false
+
+# ------------------------------------------------------------------ scrape jobs
+kubeApiServer: {enabled: false}
+kubeControllerManager: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeEtcd: {enabled: false}
+kubeProxy: {enabled: false}
+coreDns: {enabled: false}
+kubeDns: {enabled: false}
+kubelet:
+  enabled: true
+  serviceMonitor:
+    # container_* series for pod CPU/memory; probes/resource endpoints off.
+    cAdvisor: true
+    probes: false
+    resource: false
+
+nodeExporter:
+  enabled: false
+
+kubeStateMetrics:
+  enabled: true
+kube-state-metrics:
+  collectors:
+    - deployments
+    - replicasets
+    - statefulsets
+    - daemonsets
+    - jobs
+    - pods
+    - nodes
+    - horizontalpodautoscalers
+    - poddisruptionbudgets
+  resources:
+    requests: {cpu: 10m, memory: 32Mi}
+    limits: {cpu: 200m, memory: 128Mi}
+  nodeSelector: *infraNode
+  tolerations: *infraTolerations
+
+# ------------------------------------------------------------------ operator
+prometheusOperator:
+  admissionWebhooks:
+    enabled: false
+    patch:
+      enabled: false
+  tls:
+    enabled: false
+  resources:
+    requests: {cpu: 10m, memory: 48Mi}
+    limits: {cpu: 200m, memory: 192Mi}
+  prometheusConfigReloader:
+    resources:
+      requests: {cpu: 5m, memory: 16Mi}
+      limits: {cpu: 100m, memory: 64Mi}
+  nodeSelector: *infraNode
+  tolerations: *infraTolerations
+
+# ------------------------------------------------------------------ prometheus
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    retention: 6h
+    retentionSize: 512MB
+    walCompression: true
+    # Pick up every ServiceMonitor/PodMonitor/PrometheusRule in the cluster,
+    # not only ones carrying this release's label.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    probeSelectorNilUsesHelmValues: false
+    scrapeConfigSelectorNilUsesHelmValues: false
+    storageSpec: {}
+    resources:
+      requests: {cpu: 50m, memory: 192Mi}
+      limits: {cpu: "1", memory: 1Gi}
+    nodeSelector: *infraNode
+    tolerations: *infraTolerations
+
+# ------------------------------------------------------------------ alertmanager
+alertmanager:
+  enabled: true
+  alertmanagerSpec:
+    replicas: 1
+    retention: 24h
+    storage: {}
+    resources:
+      requests: {cpu: 5m, memory: 24Mi}
+      limits: {cpu: 100m, memory: 96Mi}
+    nodeSelector: *infraNode
+    tolerations: *infraTolerations
+
+# ------------------------------------------------------------------ grafana
+grafana:
+  enabled: true
+  defaultDashboardsEnabled: false
+  persistence:
+    enabled: false
+  testFramework:
+    enabled: false
+  resources:
+    requests: {cpu: 25m, memory: 96Mi}
+    limits: {cpu: 500m, memory: 384Mi}
+  grafana.ini:
+    # Local only: dashboards are readable without logging in.
+    auth.anonymous:
+      enabled: true
+      org_role: Viewer
+    analytics:
+      check_for_updates: false
+      check_for_plugin_updates: false
+      reporting_enabled: false
+    news:
+      news_feed_enabled: false
+  sidecar:
+    resources:
+      requests: {cpu: 5m, memory: 48Mi}
+      limits: {cpu: 100m, memory: 128Mi}
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+      searchNamespace: ALL
+      folderAnnotation: grafana_folder
+      provider:
+        foldersFromFilesStructure: true
+    alerts:
+      enabled: true
+      label: grafana_alert
+      labelValue: "1"
+      searchNamespace: ALL
+    datasources:
+      enabled: true
+  nodeSelector: *infraNode
+  tolerations: *infraTolerations

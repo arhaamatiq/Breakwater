@@ -1,0 +1,53 @@
+# OpenTelemetry Collector (gateway Deployment) for the local kind cluster.
+# Namespace: observability. Release: otel-collector. Service: otel-collector:4317.
+# OTLP in (gRPC 4317, HTTP 4318) -> Jaeger (jaeger.observability:4317, OTLP) out.
+# The k8s distribution image is much smaller than -contrib and has everything
+# this pipeline uses.
+
+mode: deployment
+fullnameOverride: otel-collector
+
+image:
+  repository: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-k8s
+command:
+  name: otelcol-k8s
+
+resources:
+  requests: {cpu: 10m, memory: 48Mi}
+  limits: {cpu: 250m, memory: 192Mi}
+
+ports:
+  jaeger-compact: {enabled: false}
+  jaeger-thrift: {enabled: false}
+  jaeger-grpc: {enabled: false}
+  zipkin: {enabled: false}
+
+config:
+  receivers:
+    jaeger: null
+    zipkin: null
+    prometheus: null
+  exporters:
+    otlp/jaeger:
+      endpoint: jaeger.observability.svc:4317
+      tls:
+        insecure: true
+  service:
+    pipelines:
+      traces:
+        receivers: [otlp]
+        processors: [memory_limiter, batch]
+        exporters: [otlp/jaeger]
+      metrics:
+        receivers: [otlp]
+        processors: [memory_limiter, batch]
+        exporters: [debug]
+      logs:
+        receivers: [otlp]
+        processors: [memory_limiter, batch]
+        exporters: [debug]
+
+nodeSelector:
+  node-role.kubernetes.io/control-plane: ""
+tolerations:
+  - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}

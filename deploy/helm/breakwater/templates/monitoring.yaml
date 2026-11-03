@@ -1,0 +1,61 @@
+{{- $m := .Values.monitoring -}}
+{{- if $m.serviceMonitor.enabled }}
+# API replicas: every endpoint behind Service breakwater-api, path /metrics.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: breakwater-api
+  labels:
+    {{- include "bw.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+    {{- with $m.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "bw.selector" (dict "component" "api") | nindent 6 }}
+  namespaceSelector:
+    matchNames: [{{ .Release.Namespace }}]
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: {{ $m.serviceMonitor.interval }}
+      scrapeTimeout: {{ $m.serviceMonitor.scrapeTimeout }}
+      relabelings:
+        # pod/namespace come from the operator; node from service discovery.
+        - sourceLabels: [__meta_kubernetes_pod_node_name]
+          targetLabel: node
+        - targetLabel: component
+          replacement: api
+{{- end }}
+{{- if $m.podMonitor.enabled }}
+---
+# Worker pods (KEDA-scaled, short-lived): scraped directly, no Service needed.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: breakwater-worker
+  labels:
+    {{- include "bw.labels" . | nindent 4 }}
+    app.kubernetes.io/component: worker
+    {{- with $m.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "bw.selector" (dict "component" "worker") | nindent 6 }}
+  namespaceSelector:
+    matchNames: [{{ .Release.Namespace }}]
+  podMetricsEndpoints:
+    - port: metrics
+      path: /metrics
+      interval: {{ $m.podMonitor.interval }}
+      scrapeTimeout: {{ $m.podMonitor.scrapeTimeout }}
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_node_name]
+          targetLabel: node
+        - targetLabel: component
+          replacement: worker
+{{- end }}
