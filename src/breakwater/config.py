@@ -25,9 +25,20 @@ class Config:
     max_attempts: int = field(default_factory=lambda: int(os.environ.get("BW_MAX_ATTEMPTS", "5")))
     trial_timeout: float = field(default_factory=lambda: float(os.environ.get("BW_TRIAL_TIMEOUT", "60")))
     docker_image: str = field(default_factory=lambda: os.environ.get("BW_DOCKER_IMAGE", "python:3.11-slim"))
+    # Where the split solve/verify harness runs: "docker" (one container per
+    # phase; local dev) or "subprocess" (a fresh temp dir + sys.executable with
+    # rlimits; for Kubernetes, where the worker pod itself is the sandbox).
+    executor: str = field(default_factory=lambda: os.environ.get("BW_EXECUTOR", "docker"))
+    # subprocess executor: address-space cap per phase (docker: 256m RAM + 256m swap)
+    subprocess_mem_mb: int = field(default_factory=lambda: int(os.environ.get("BW_SUBPROCESS_MEM_MB", "512")))
 
     api_host: str = field(default_factory=lambda: os.environ.get("BW_API_HOST", "127.0.0.1"))
     api_port: int = field(default_factory=lambda: int(os.environ.get("BW_API_PORT", "8400")))
+    # worker /metrics + /healthz port (0: any free port, <0: disabled)
+    metrics_port: int = field(default_factory=lambda: int(os.environ.get("BW_METRICS_PORT", "9100")))
+    # OpenTelemetry (OTLP gRPC to OTEL_EXPORTER_OTLP_ENDPOINT); off = no import, no cost
+    tracing: bool = field(default_factory=lambda: os.environ.get(
+        "BW_TRACING", "0").strip().lower() in ("1", "true", "yes", "on"))
 
     @property
     def api_url(self) -> str:

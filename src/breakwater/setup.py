@@ -37,8 +37,10 @@ async def apply_schema():
 def main():
     asyncio.run(apply_schema())
     print(f"artifact store ready: {storage.ensure_store()}")
-    ensure_image()
-    print(f"image '{CFG.docker_image}' ready")
+    # The subprocess executor (Kubernetes) never talks to a Docker daemon.
+    if CFG.executor == "docker":
+        ensure_image()
+        print(f"image '{CFG.docker_image}' ready")
 
 
 if __name__ == "__main__":

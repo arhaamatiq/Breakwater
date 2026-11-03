@@ -37,7 +37,11 @@ CREATE TABLE IF NOT EXISTS trials (
     -- Fencing token: +1 on every claim, never reset (unlike `attempts`, which is
     -- a retry budget). Heartbeat/release must present the epoch they were granted.
     lease_epoch      BIGINT NOT NULL DEFAULT 0,
-    last_error       TEXT                       -- why the last attempt ended without a result
+    last_error       TEXT,                      -- why the last attempt ended without a result
+    -- When reap/release last put this trial back in the queue; cleared by the
+    -- claim that takes it (which returns the old value: requeue-to-claim latency).
+    requeued_at      TIMESTAMPTZ,
+    trace_context    TEXT                       -- W3C traceparent of the trial.enqueue span
 );
 
 -- Results ledger. PRIMARY KEY (trial_id) + INSERT ON CONFLICT DO NOTHING is the
@@ -73,7 +77,8 @@ CREATE TABLE IF NOT EXISTS workers (
     started_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
     last_heartbeat TIMESTAMPTZ NOT NULL DEFAULT now(),
     state          TEXT NOT NULL DEFAULT 'alive'
-                   CHECK (state IN ('alive','dead','stopped'))
+                   CHECK (state IN ('alive','dead','stopped')),
+    node_name      TEXT                         -- k8s node (NODE_NAME) the worker ran on
 );
 
 -- ---------------------------------------------------------------- upgrades
@@ -87,6 +92,8 @@ ALTER TABLE experiments ADD COLUMN IF NOT EXISTS last_claimed_at TIMESTAMPTZ;
 ALTER TABLE trials ADD COLUMN IF NOT EXISTS priority    INT NOT NULL DEFAULT 0;
 ALTER TABLE trials ADD COLUMN IF NOT EXISTS lease_epoch BIGINT NOT NULL DEFAULT 0;
 ALTER TABLE trials ADD COLUMN IF NOT EXISTS last_error  TEXT;
+ALTER TABLE trials ADD COLUMN IF NOT EXISTS requeued_at   TIMESTAMPTZ;
+ALTER TABLE trials ADD COLUMN IF NOT EXISTS trace_context TEXT;
 -- Claim order within an experiment is (created_at, trial_id). now() is the
 -- transaction start, so every trial of one insert batch tied and the order
 -- fell back to trial_id; clock_timestamp() keeps insertion order, which is
@@ -95,6 +102,8 @@ ALTER TABLE trials ALTER COLUMN created_at SET DEFAULT clock_timestamp();
 
 ALTER TABLE results ADD COLUMN IF NOT EXISTS lease_epoch      BIGINT;
 ALTER TABLE results ADD COLUMN IF NOT EXISTS stale_submission BOOLEAN NOT NULL DEFAULT false;
+
+ALTER TABLE workers ADD COLUMN IF NOT EXISTS node_name TEXT;
 
 -- ---------------------------------------------------------------- indexes
 

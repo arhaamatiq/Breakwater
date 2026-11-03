@@ -3,7 +3,8 @@
 Design: at-least-once execution with exactly-once result effect.
   - claim:  fair pick across experiments, row taken with FOR UPDATE SKIP LOCKED
   - lease:  lease_expires_at + heartbeat extension, fenced by (worker_id, lease_epoch)
-  - reap:   expired running trials -> requeued (or failed after max_attempts)
+  - reap:   expired running trials -> requeued (or failed after max_attempts);
+            api.Reaper runs it on whichever API replica holds the reaper advisory lock
   - submit: INSERT ... ON CONFLICT (trial_id) DO NOTHING (one result ever counts)
 
 Fencing. `trials.lease_epoch` is a fencing token: every claim increments it and
@@ -23,6 +24,7 @@ from importlib import resources
 
 import asyncpg
 
+from . import tracing
 from .config import CFG
 
 
@@ -31,8 +33,10 @@ async def _init_conn(conn: asyncpg.Connection) -> None:
         await conn.set_type_codec(t, encoder=json.dumps, decoder=json.loads, schema="pg_catalog")
 
 
-async def make_pool(dsn: str | None = None, min_size: int = 1, max_size: int = 8) -> asyncpg.Pool:
-    return await asyncpg.create_pool(dsn or CFG.dsn, min_size=min_size, max_size=max_size, init=_init_conn)
+async def make_pool(dsn: str | None = None, min_size: int = 1, max_size: int = 8,
+                    **kwargs) -> asyncpg.Pool:
+    return await asyncpg.create_pool(dsn or CFG.dsn, min_size=min_size, max_size=max_size,
+                                     init=_init_conn, **kwargs)
 
 
 async def record_event(conn, kind: str, *, experiment_id=None, trial_id=None, worker_id=None, payload=None):
@@ -60,27 +64,30 @@ async def apply_schema(conn: asyncpg.Connection) -> None:
 
 async def create_experiment(pool, experiment_id: str, name: str, spec: dict, trials: list[dict],
                             priority: int = 0, max_attempts: int | None = None) -> int:
-    """Insert experiment + its trials atomically. trial dicts: {trial_id, task_id, replicate, spec}.
-    priority: higher is served first (strict). max_attempts: claims before a trial is
-    marked failed; defaults to BW_MAX_ATTEMPTS."""
+    """Insert experiment + its trials atomically. trial dicts: {trial_id, task_id, replicate, spec}
+    (+ optional trace_context). priority: higher is served first (strict). max_attempts:
+    claims before a trial is marked failed; defaults to BW_MAX_ATTEMPTS. With tracing on
+    (BW_TRACING=1) each trial gets a `trial.enqueue` span, the root of its trace; its
+    traceparent is stored in trials.trace_context for workers to continue."""
     max_attempts = max_attempts or CFG.max_attempts
-    async with pool.acquire() as conn:
-        async with conn.transaction():
-            await conn.execute(
-                """INSERT INTO experiments (experiment_id, name, spec, priority, max_attempts)
-                   VALUES ($1,$2,$3,$4,$5)""",
-                experiment_id, name, spec, priority, max_attempts)
-            await conn.executemany(
-                """INSERT INTO trials (trial_id, experiment_id, task_id, replicate, spec,
-                                       max_attempts, priority)
-                   VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT (trial_id) DO NOTHING""",
-                [(t["trial_id"], experiment_id, t["task_id"], t["replicate"], t["spec"],
-                  max_attempts, priority)
-                 for t in trials])
-            await record_event(conn, "experiment_created", experiment_id=experiment_id,
-                               payload={"n_trials": len(trials), "priority": priority,
-                                        "max_attempts": max_attempts})
-        return len(trials)
+    with tracing.enqueue_spans(experiment_id, trials) as tps:
+        async with pool.acquire() as conn:
+            async with conn.transaction():
+                await conn.execute(
+                    """INSERT INTO experiments (experiment_id, name, spec, priority, max_attempts)
+                       VALUES ($1,$2,$3,$4,$5)""",
+                    experiment_id, name, spec, priority, max_attempts)
+                await conn.executemany(
+                    """INSERT INTO trials (trial_id, experiment_id, task_id, replicate, spec,
+                                           max_attempts, priority, trace_context)
+                       VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (trial_id) DO NOTHING""",
+                    [(t["trial_id"], experiment_id, t["task_id"], t["replicate"], t["spec"],
+                      max_attempts, priority, tp or t.get("trace_context"))
+                     for t, tp in zip(trials, tps)])
+                await record_event(conn, "experiment_created", experiment_id=experiment_id,
+                                   payload={"n_trials": len(trials), "priority": priority,
+                                            "max_attempts": max_attempts})
+    return len(trials)
 
 
 # ---------------------------------------------------------------- worker side
@@ -131,7 +138,7 @@ WITH exp AS (
     SELECT experiment_id FROM experiments
     {exp_lock}
 ), next AS (
-    SELECT t.trial_id FROM trials t
+    SELECT t.trial_id, t.requeued_at FROM trials t
     WHERE t.state = 'queued' AND t.priority = $4 AND t.experiment_id = $3
       AND EXISTS (SELECT 1 FROM exp)
     ORDER BY t.created_at, t.trial_id
@@ -147,11 +154,13 @@ SET state = 'running',
     lease_expires_at = now() + make_interval(secs => $2),
     attempts = t.attempts + 1,
     lease_epoch = t.lease_epoch + 1,
-    first_started_at = COALESCE(t.first_started_at, now())
+    first_started_at = COALESCE(t.first_started_at, now()),
+    requeued_at = NULL
 FROM next
 WHERE t.trial_id = next.trial_id
 RETURNING t.trial_id, t.experiment_id, t.task_id, t.replicate, t.spec, t.attempts,
-          t.max_attempts, t.lease_epoch, t.priority
+          t.max_attempts, t.lease_epoch, t.priority,
+          t.created_at, next.requeued_at, now() AS claimed_at, t.trace_context
 """
 # Pass 1 (optimistic): only if nobody claimed from this experiment since we
 # ranked it, and skip it if a claim is in flight there right now. Concurrent
@@ -166,10 +175,15 @@ CLAIM_SQL_SHARED = _CLAIM_TEMPLATE.format(exp_lock="""WHERE experiment_id = $3
     FOR NO KEY UPDATE""")
 
 
-async def claim_trial(pool, worker_id: str, lease_seconds: float | None = None):
+async def claim_trial(pool, worker_id: str, lease_seconds: float | None = None, *,
+                      node_name: str | None = None):
     """Claim the next trial under the fair policy. Returns the trial row (including
-    the `lease_epoch` fencing token the caller must present later) or None."""
+    the `lease_epoch` fencing token the caller must present later) or None.
+    The row also carries created_at, claimed_at (database clock), trace_context and
+    requeued_at: when reap/release last requeued it (NULL on a first claim); the
+    claim clears the column, the row returns the value it had."""
     lease = CFG.lease_seconds if lease_seconds is None else lease_seconds
+    claimed_payload = {"node_name": node_name} if node_name else {}
     async with pool.acquire() as conn:
         candidates = await conn.fetch(CANDIDATES_SQL)
         for sql in (CLAIM_SQL_FANOUT, CLAIM_SQL_SHARED):
@@ -183,7 +197,8 @@ async def claim_trial(pool, worker_id: str, lease_seconds: float | None = None):
                         await record_event(conn, "claimed", experiment_id=row["experiment_id"],
                                            trial_id=row["trial_id"], worker_id=worker_id,
                                            payload={"attempt": row["attempts"],
-                                                    "epoch": row["lease_epoch"]})
+                                                    "epoch": row["lease_epoch"],
+                                                    **claimed_payload})
                         return row
         return None
 
@@ -203,7 +218,8 @@ async def heartbeat_trial(pool, trial_id: str, worker_id: str, lease_epoch: int,
 
 
 async def submit_result(pool, *, trial_id, experiment_id, task_id, outcome, detail,
-                        exec_ms, worker_id, attempt, lease_epoch, artifacts) -> bool:
+                        exec_ms, worker_id, attempt, lease_epoch, artifacts,
+                        node_name: str | None = None) -> bool:
     """Exactly-once result effect. Returns True if this submission won, False if a
     result already existed (duplicate execution -> suppressed, logged for metrics).
 
@@ -231,6 +247,8 @@ async def submit_result(pool, *, trial_id, experiment_id, task_id, outcome, deta
                 artifacts, lease_epoch, stale)
             ids = dict(experiment_id=experiment_id, trial_id=trial_id, worker_id=worker_id)
             payload = {"outcome": outcome, "attempt": attempt, "epoch": lease_epoch}
+            if node_name:
+                payload["node_name"] = node_name
             if won:
                 await conn.execute(
                     """UPDATE trials SET state='completed', finished_at=now(),
@@ -248,15 +266,18 @@ async def submit_result(pool, *, trial_id, experiment_id, task_id, outcome, deta
 
 
 async def release_trial(pool, trial_id: str, worker_id: str, lease_epoch: int, reason: str) -> bool:
-    """Worker hit an execution error: hand the trial back immediately (don't wait for
-    lease expiry). Fenced like heartbeat; returns False if the lease was already gone."""
+    """Worker hit an execution error, or is shutting down: hand the trial back
+    immediately (don't wait for lease expiry). Like a reap, the claim's attempt is
+    spent (`failed` once max_attempts is). Fenced like heartbeat; returns False if
+    the lease was already gone."""
     async with pool.acquire() as conn:
         async with conn.transaction():
             row = await conn.fetchrow(
                 """UPDATE trials
                    SET state = CASE WHEN attempts >= max_attempts THEN 'failed' ELSE 'queued' END,
                        worker_id = NULL, lease_expires_at = NULL, last_error = $4,
-                       finished_at = CASE WHEN attempts >= max_attempts THEN now() ELSE finished_at END
+                       finished_at = CASE WHEN attempts >= max_attempts THEN now() ELSE finished_at END,
+                       requeued_at = CASE WHEN attempts >= max_attempts THEN NULL ELSE now() END
                    WHERE trial_id = $1 AND worker_id = $2 AND lease_epoch = $3 AND state = 'running'
                    RETURNING experiment_id, state, attempts""",
                 trial_id, worker_id, lease_epoch, reason)
@@ -268,13 +289,25 @@ async def release_trial(pool, trial_id: str, worker_id: str, lease_epoch: int, r
             return row is not None
 
 
-async def register_worker(pool, worker_id: str):
+async def register_worker(pool, worker_id: str, node_name: str | None = None):
     async with pool.acquire() as conn:
         await conn.execute(
-            """INSERT INTO workers (worker_id) VALUES ($1)
-               ON CONFLICT (worker_id) DO UPDATE SET last_heartbeat = now(), state = 'alive'""",
-            worker_id)
-        await record_event(conn, "worker_started", worker_id=worker_id)
+            """INSERT INTO workers (worker_id, node_name) VALUES ($1, $2)
+               ON CONFLICT (worker_id) DO UPDATE
+               SET last_heartbeat = now(), state = 'alive', node_name = EXCLUDED.node_name""",
+            worker_id, node_name)
+        await record_event(conn, "worker_started", worker_id=worker_id,
+                           payload={"node_name": node_name} if node_name else None)
+
+
+async def stop_worker(pool, worker_id: str, released: int = 0):
+    """Graceful exit (SIGTERM): state 'stopped', so it is never reported dead."""
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            await conn.execute("UPDATE workers SET state = 'stopped' WHERE worker_id = $1",
+                               worker_id)
+            await record_event(conn, "worker_stopped", worker_id=worker_id,
+                               payload={"released": released})
 
 
 async def heartbeat_worker(pool, worker_id: str):
@@ -296,7 +329,8 @@ SET state = CASE WHEN t.attempts >= t.max_attempts THEN 'failed' ELSE 'queued' E
     worker_id = NULL, lease_expires_at = NULL,
     last_error = format('lease expired: worker %s, epoch %s, attempt %s/%s',
                         expired.worker_id, t.lease_epoch, t.attempts, t.max_attempts),
-    finished_at = CASE WHEN t.attempts >= t.max_attempts THEN now() ELSE t.finished_at END
+    finished_at = CASE WHEN t.attempts >= t.max_attempts THEN now() ELSE t.finished_at END,
+    requeued_at = CASE WHEN t.attempts >= t.max_attempts THEN NULL ELSE now() END
 FROM expired
 WHERE t.trial_id = expired.trial_id
 RETURNING t.trial_id, t.experiment_id, t.state, t.attempts, t.lease_epoch,

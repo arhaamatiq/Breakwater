@@ -18,19 +18,37 @@ Trial spec fields (all optional): solution ("agent"|"oracle"|"noop"),
 solution_source (inline code, wins over solution), mode ("full"|"verify_only"),
 outputs (for verify_only), cases ([{input, expected}]), env ({}).
 
+Executors (BW_EXECUTOR). The same harness file set runs either way:
+  docker      one container per phase (network off, 256m, 1 cpu); default
+  subprocess  a fresh temp dir per phase, `sys.executable -S` (stdlib only, like
+              the slim image), minimal env, the trial timeout, and rlimits (CPU
+              seconds, address space, no core). For Kubernetes, where the worker
+              pod is the sandbox: it does not isolate concurrent trials of one
+              worker from each other or cut network access (NetworkPolicy does).
+Harness paths say /work; the subprocess executor points them at its temp dir and
+maps that dir back to /work in logs and outputs, so verdict details (tracebacks
+included) are byte-identical across executors.
+
 All docker-py calls are sync; workers call run_trial via asyncio.to_thread.
 """
 import io
 import json
 import os
+import platform
+import shutil
+import signal
+import subprocess
+import sys
 import tarfile
+import tempfile
+import threading
 import time
 
 import docker
 from docker.errors import DockerException
 
 from .config import CFG
-from . import storage
+from . import storage, tracing
 from .adapters import base as adapters_base
 from .benchmarks.suite import TASKS
 
@@ -182,6 +200,8 @@ def docker_client():
 
 
 def ensure_image():
+    if CFG.executor != "docker":      # subprocess executor: the worker image is the sandbox
+        return
     c = docker_client()
     try:
         c.images.get(CFG.docker_image)
@@ -215,6 +235,40 @@ class TrialExecutionError(Exception):
     """Infra-level failure (docker error, timeout, harness crash). Retryable."""
 
 
+EXECUTORS = ("docker", "subprocess")
+
+# Phase containers / process groups currently running in this process, so a
+# worker shutting down (SIGTERM) can stop them instead of waiting them out.
+_active_lock = threading.Lock()
+_active: dict[int, object] = {}
+
+
+def _track(handle) -> None:
+    with _active_lock:
+        _active[id(handle)] = handle
+
+
+def _untrack(handle) -> None:
+    with _active_lock:
+        _active.pop(id(handle), None)
+
+
+def abort_running() -> int:
+    """Kill every phase this process is executing; their run_trial calls then
+    raise TrialExecutionError promptly. Returns how many were killed."""
+    with _active_lock:
+        handles = list(_active.values())
+    for h in handles:
+        try:
+            if isinstance(h, subprocess.Popen):
+                os.killpg(h.pid, signal.SIGKILL)
+            else:
+                h.kill()
+        except Exception:
+            pass
+    return len(handles)
+
+
 def _run_container(files: dict[str, str], env: dict, label: str, timeout: float,
                    fetch: str) -> tuple[bytes, bytes | None]:
     """Run one phase container; return (logs, fetched file bytes)."""
@@ -231,6 +285,7 @@ def _run_container(files: dict[str, str], env: dict, label: str, timeout: float,
             environment={k: str(v) for k, v in env.items()},
             labels={"breakwater.phase": label},
         )
+        _track(container)
         container.put_archive("/", _tar_bytes({f"work/{k}": v for k, v in files.items()}))
         container.start()
         try:
@@ -254,10 +309,104 @@ def _run_container(files: dict[str, str], env: dict, label: str, timeout: float,
         raise TrialExecutionError(f"{label}: docker error: {e}") from e
     finally:
         if container is not None:
+            _untrack(container)
             try:
                 container.remove(force=True)
             except Exception:
                 pass
+
+
+# Runs first in every subprocess phase: apply rlimits, then exec the harness, so
+# the harness process is exactly `python -S <harness>` with the limits inherited
+# (rlimits survive execve). Not done in a preexec_fn: that is unsafe in a
+# threaded parent, and workers run phases from a thread pool.
+_SUBPROCESS_BOOTSTRAP = """\
+import os, resource, sys
+cpu, mem, harness = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+def cap(name, soft, hard):
+    r = getattr(resource, name, None)
+    if r is None:
+        return
+    try:
+        _, cur_hard = resource.getrlimit(r)
+        if cur_hard != resource.RLIM_INFINITY:
+            soft, hard = min(soft, cur_hard), min(hard, cur_hard)
+        resource.setrlimit(r, (soft, hard))
+    except (ValueError, OSError):
+        pass
+cap('RLIMIT_CORE', 0, 0)
+cap('RLIMIT_CPU', cpu, cpu + 1)
+if mem > 0:
+    cap('RLIMIT_AS', mem, mem)
+if sys.platform.startswith('linux'):
+    try:  # die with the worker thread that started us (PR_SET_PDEATHSIG = 1)
+        import ctypes
+        ctypes.CDLL(None).prctl(1, 9)
+    except Exception:
+        pass
+os.execv(sys.executable, [sys.executable, '-S', harness])
+"""
+
+
+def _subprocess_env(env: dict, workdir: str) -> dict:
+    """Minimal environment, shaped like the slim image's, plus the trial's env."""
+    base = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "HOME": workdir}
+    return {**base, **{k: str(v) for k, v in env.items()}}
+
+
+def _run_subprocess(files: dict[str, str], env: dict, label: str, timeout: float,
+                    fetch: str) -> tuple[bytes, bytes | None]:
+    """Run one phase as a local process in a fresh temp dir; same contract as
+    _run_container: (logs, fetched file bytes) or TrialExecutionError."""
+    root = os.environ.get("BW_SANDBOX_ROOT") or None
+    workdir = os.path.realpath(tempfile.mkdtemp(prefix=f"bw-{label}-", dir=root))
+
+    def to_work(b: bytes) -> bytes:   # sandbox path -> /work, as the container saw it
+        return b.replace(workdir.encode(), b"/work")
+
+    try:
+        for name, content in files.items():
+            if name.endswith("harness.py"):
+                content = content.replace("'/work", "'" + workdir)
+            with open(os.path.join(workdir, name), "w", encoding="utf-8") as f:
+                f.write(content)
+        cpu = max(1, int(timeout) + 1)
+        mem = CFG.subprocess_mem_mb * (1 << 20) if CFG.subprocess_mem_mb > 0 else 0
+        if sys.platform == "darwin":
+            mem = 0          # macOS maps far more address space than it uses
+        try:
+            proc = subprocess.Popen(
+                [sys.executable, "-S", "-c", _SUBPROCESS_BOOTSTRAP, str(cpu), str(mem),
+                 os.path.join(workdir, files_entry(files))],
+                cwd=workdir, env=_subprocess_env(env, workdir), stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+        except OSError as e:
+            raise TrialExecutionError(f"{label}: could not start subprocess: {e}") from e
+        _track(proc)
+        try:
+            logs, _ = proc.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired as e:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except OSError:
+                pass
+            proc.communicate()
+            raise TrialExecutionError(
+                f"{label}: timeout/wait failure: timed out after {timeout:g}s") from e
+        finally:
+            _untrack(proc)
+        try:
+            with open(os.path.join(workdir, fetch), "rb") as f:
+                data = f.read()
+        except OSError:
+            data = None
+        logs = to_work(logs or b"")
+        if proc.returncode != 0 or data is None:
+            raise TrialExecutionError(
+                f"{label}: harness failed exit={proc.returncode} logs={logs[-500:]!r}")
+        return logs, to_work(data)
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
 
 
 def files_entry(files: dict) -> str:
@@ -267,9 +416,15 @@ def files_entry(files: dict) -> str:
     raise ValueError("no harness in file set")
 
 
-def run_trial(trial: dict) -> dict:
+def run_trial(trial: dict, executor: str | None = None) -> dict:
     """Execute one trial. Returns {outcome, detail, exec_ms, artifacts}.
-    Raises TrialExecutionError on infra failure (retried by the worker)."""
+    Raises TrialExecutionError on infra failure (retried by the worker).
+    executor: "docker" | "subprocess" (default BW_EXECUTOR); adapter runtimes
+    (harbor, tbench) bring their own images and always use Docker."""
+    executor = executor or CFG.executor
+    if executor not in EXECUTORS:
+        raise ValueError(f"unknown executor {executor!r}: use one of {EXECUTORS}")
+    _run_phase = _run_container if executor == "docker" else _run_subprocess
     spec = trial.get("spec") or {}
     task_id = trial["task_id"]
     # adapter tasks travel inside the trial spec, so workers stay adapter-blind
@@ -288,7 +443,7 @@ def run_trial(trial: dict) -> dict:
     uploads = {}
 
     if harness == "leaky" and mode == "full":
-        logs, raw = _run_container(
+        logs, raw = _run_phase(
             {"harness.py": LEAKY_HARNESS, "solution.py": src, "verifier.py": task["verifier"],
              "task.json": json.dumps({"task_id": task_id, "cases": cases})},
             env, "leaky", CFG.trial_timeout, "result.json")
@@ -299,7 +454,7 @@ def run_trial(trial: dict) -> dict:
     else:
         if mode == "full":
             public = json.dumps({"cases": [{"input": c["input"]} for c in cases]})
-            solve_logs, raw_out = _run_container(
+            solve_logs, raw_out = _run_phase(
                 {"solve_harness.py": SOLVE_HARNESS, "solution.py": src,
                  "task_public.json": public},
                 env, "solve", CFG.trial_timeout, "outputs.json")
@@ -309,7 +464,7 @@ def run_trial(trial: dict) -> dict:
             outputs = spec["outputs"]
 
         private = json.dumps({"cases": cases})
-        verify_logs, raw_verdicts = _run_container(
+        verify_logs, raw_verdicts = _run_phase(
             {"verify_harness.py": VERIFY_HARNESS, "verifier.py": task["verifier"],
              "task_private.json": private, "outputs.json": json.dumps(outputs)},
             env, "verify", CFG.trial_timeout, "verdicts.json")
@@ -323,11 +478,15 @@ def run_trial(trial: dict) -> dict:
     uploads["verdicts.json"] = json.dumps(verdicts).encode()
     uploads["meta.json"] = json.dumps({
         "trial_id": trial["trial_id"], "task_id": task_id, "mode": mode, "env": env,
-        "harness": harness, "attempt": trial.get("attempts", 0),
-        "image": CFG.docker_image, "exec_ms": exec_ms, "ts": time.time()}).encode()
-    artifacts = [storage.put_bytes(f"{prefix}/{name}", data if isinstance(data, bytes)
-                                   else data.encode())
-                 for name, data in uploads.items()]
+        "harness": harness, "attempt": trial.get("attempts", 0), "executor": executor,
+        "image": (CFG.docker_image if executor == "docker"
+                  else f"python:{platform.python_version()} (subprocess)"),
+        "exec_ms": exec_ms, "ts": time.time()}).encode()
+    with tracing.span("artifacts.store", {"bw.trial_id": trial["trial_id"],
+                                          "bw.artifacts": len(uploads)}):
+        artifacts = [storage.put_bytes(f"{prefix}/{name}", data if isinstance(data, bytes)
+                                       else data.encode())
+                     for name, data in uploads.items()]
 
     detail = {"cases": verdicts["cases"],
               "outputs": json.loads(json.dumps(outputs))}  # normalized copy

@@ -1,14 +1,25 @@
-"""FastAPI control plane: experiment creation, status, reports, provenance.
-Also hosts the reaper (single instance here; production would elect a leader)."""
+"""FastAPI control plane: experiment creation, status, reports, provenance,
+/healthz (process up), /readyz (DB reachable), /metrics (Prometheus).
+
+Also hosts the reaper. Any number of API replicas can run; exactly one reaps at
+a time: the one holding a session-level Postgres advisory lock on a dedicated
+connection (Reaper below). If that replica dies or its connection drops, the
+lock goes with the session and another replica takes it within about one
+reaper interval. Leadership is an efficiency measure, not a safety one: the
+reap is a FOR UPDATE SKIP LOCKED transaction, so two reapers in a brief
+overlap still requeue each expired lease once.
+
+Run: python -m breakwater.api   (binds BW_API_HOST:BW_API_PORT)"""
 import asyncio
 import contextlib
 import time
 import uuid
 
-from fastapi import FastAPI, HTTPException
+import asyncpg
+from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel
 
-from . import db
+from . import db, metrics, tracing
 from .config import CFG
 from .report import compute_report
 from .benchmarks.suite import TASKS
@@ -24,28 +35,171 @@ class ExperimentCreate(BaseModel):
     max_attempts: int | None = None  # default: BW_MAX_ATTEMPTS
 
 
-async def reaper_loop(app):
-    while True:
-        try:
-            reaped = await db.reap_expired_leases(app.state.pool)
-            for r in reaped:
-                print(f"[reaper] {r['trial_id']}: lease expired -> {r['state']} "
-                      f"(attempt {r['attempts']})", flush=True)
-            dead = await db.mark_dead_workers(app.state.pool, CFG.worker_dead_after)
-            for w in dead:
-                print(f"[reaper] worker {w['worker_id']} marked DEAD", flush=True)
-        except Exception as e:
-            print(f"[reaper] error: {e}", flush=True)
-        await asyncio.sleep(CFG.reaper_interval)
+# ---------------------------------------------------------------- reaper
 
+# One key for the whole database: the reaper is a singleton per Breakwater DB.
+REAPER_LOCK_SQL = "SELECT pg_try_advisory_lock(hashtext('breakwater.reaper'))"
+# Server-side TCP keepalive on the lock session, so a leader that vanished
+# without closing its socket (node loss, partition) frees the lock in ~10 s
+# rather than after the kernel default (hours).
+_KEEPALIVE_SQL = ("SET tcp_keepalives_idle = 5; SET tcp_keepalives_interval = 2; "
+                  "SET tcp_keepalives_count = 3")
+
+
+class Reaper:
+    """Leader-elected reaper. Every replica runs one; each tick, a follower tries
+    pg_try_advisory_lock on its own dedicated connection, and the leader checks
+    that connection is still alive (a session-level lock lives exactly as long
+    as its session) before reaping through the shared pool. A leader whose
+    session was killed finds out on its next tick, before it reaps again; until
+    then `active` is stale (as is bw_reaper_active), for under one interval."""
+
+    def __init__(self, pool, dsn: str | None = None, interval: float | None = None,
+                 dead_after: float | None = None, name: str = "reaper"):
+        self.pool, self.dsn, self.name = pool, dsn or CFG.dsn, name
+        self.interval = CFG.reaper_interval if interval is None else interval
+        self.dead_after = CFG.worker_dead_after if dead_after is None else dead_after
+        self.conn: asyncpg.Connection | None = None
+        self.active = False
+        self.reaped = 0                      # leases this instance reaped
+        self.m = metrics.api_metrics()
+
+    def _log(self, msg: str):
+        print(f"[{self.name}] {msg}", flush=True)
+
+    def _set_active(self, active: bool):
+        if active != self.active:
+            self._log("acquired reaper lock: reaping" if active else "reaper lock lost: standing by")
+        self.active = active
+        self.m.reaper_active.set(1 if active else 0)
+
+    async def _drop_conn(self):
+        conn, self.conn = self.conn, None
+        if conn is not None:
+            with contextlib.suppress(Exception):
+                conn.terminate()
+
+    async def lead(self) -> bool:
+        """Refresh leadership; True if this replica holds the reaper lock."""
+        timeout = max(1.0, 2 * self.interval)
+        try:
+            if self.conn is None or self.conn.is_closed():
+                self._set_active(False)
+                self.conn = await asyncpg.connect(self.dsn, timeout=timeout)
+                with contextlib.suppress(Exception):
+                    await self.conn.execute(_KEEPALIVE_SQL)
+            if self.active:
+                await asyncio.wait_for(self.conn.fetchval("SELECT 1"), timeout)
+            else:
+                self._set_active(bool(await asyncio.wait_for(
+                    self.conn.fetchval(REAPER_LOCK_SQL), timeout)))
+        except Exception as e:
+            if self.active:
+                self._log(f"lock connection failed: {e!r}")
+            self._set_active(False)
+            await self._drop_conn()
+        return self.active
+
+    async def step(self) -> list:
+        """One tick: reap (and mark dead workers) iff leader. Returns reaped rows."""
+        if not await self.lead():
+            return []
+        reaped = await db.reap_expired_leases(self.pool)
+        if reaped:
+            self.reaped += len(reaped)
+            self.m.leases_reaped.inc(len(reaped))
+        for r in reaped:
+            self._log(f"{r['trial_id']}: lease expired -> {r['state']} (attempt {r['attempts']})")
+        for w in await db.mark_dead_workers(self.pool, self.dead_after):
+            self._log(f"worker {w['worker_id']} marked DEAD")
+        return reaped
+
+    async def run(self):
+        try:
+            while True:
+                try:
+                    await self.step()
+                except Exception as e:
+                    self._log(f"error: {e}")
+                await asyncio.sleep(self.interval)
+        finally:
+            await self.close()
+
+    async def close(self):
+        """Give the lock up now (closing the session releases it) so a peer
+        takes over on its next tick instead of after a connection timeout."""
+        conn, self.conn = self.conn, None
+        self._set_active(False)
+        if conn is not None:
+            try:
+                await asyncio.wait_for(conn.close(), 2.0)
+            except Exception:
+                conn.terminate()
+
+
+# ---------------------------------------------------------------- metrics
+
+METRICS_MAX_AGE = 5.0
+
+
+async def refresh_db_gauges(app) -> None:
+    """DB-derived gauges, cached METRICS_MAX_AGE seconds per replica."""
+    st = app.state
+    if time.monotonic() - st.metrics_refreshed < METRICS_MAX_AGE:
+        return
+    async with st.metrics_lock:
+        if time.monotonic() - st.metrics_refreshed < METRICS_MAX_AGE:
+            return
+        m = metrics.api_metrics()
+
+        async def query():
+            async with st.pool.acquire() as conn:
+                trials = await conn.fetch("SELECT state, count(*) AS n FROM trials GROUP BY state")
+                workers = await conn.fetch("SELECT state, count(*) AS n FROM workers GROUP BY state")
+                ledger = await conn.fetchrow(
+                    "SELECT count(*) AS n, count(*) FILTER (WHERE stale_submission) AS stale "
+                    "FROM results")
+            return trials, workers, ledger
+        try:
+            trials, workers, ledger = await asyncio.wait_for(query(), 3.0)
+        except Exception:
+            m.db_up.set(0)
+        else:
+            for state, n in ({"queued": 0, "running": 0, "completed": 0, "failed": 0}
+                             | {r["state"]: r["n"] for r in trials}).items():
+                m.queue_trials.labels(state=state).set(n)
+            for state, n in ({"alive": 0, "dead": 0, "stopped": 0}
+                             | {r["state"]: r["n"] for r in workers}).items():
+                m.workers.labels(state=state).set(n)
+            m.results_total.set(ledger["n"])
+            m.stale_submissions_total.set(ledger["stale"])
+            m.db_up.set(1)
+        st.metrics_refreshed = time.monotonic()
+
+
+# ---------------------------------------------------------------- app
 
 @contextlib.asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.pool = await db.make_pool()
-    task = asyncio.create_task(reaper_loop(app))
+    tracing.set_service_name("breakwater-api")
+    dsn = getattr(app.state, "dsn", None) or CFG.dsn
+    # min_size=0: the API comes up (and /readyz says 503) while Postgres is not
+    # reachable yet, instead of crash-looping.
+    app.state.pool = await db.make_pool(dsn, min_size=0, timeout=5)
+    app.state.metrics_lock = asyncio.Lock()
+    app.state.metrics_refreshed = float("-inf")
+    app.state.reaper = Reaper(app.state.pool, dsn)
+    task = asyncio.create_task(app.state.reaper.run())
     yield
     task.cancel()
-    await app.state.pool.close()
+    with contextlib.suppress(BaseException):
+        await task
+    await app.state.reaper.close()
+    try:
+        await asyncio.wait_for(app.state.pool.close(), 5.0)
+    except Exception:
+        app.state.pool.terminate()
+    tracing.shutdown()
 
 
 app = FastAPI(title="Breakwater control plane", lifespan=lifespan)
@@ -53,8 +207,26 @@ app = FastAPI(title="Breakwater control plane", lifespan=lifespan)
 
 @app.get("/healthz")
 async def healthz():
-    await app.state.pool.fetchval("SELECT 1")
+    """Liveness: the process serves requests. Does not touch the DB (a DB outage
+    must not restart every API replica); that is /readyz."""
     return {"ok": True}
+
+
+@app.get("/readyz")
+async def readyz(response: Response):
+    try:
+        await asyncio.wait_for(app.state.pool.fetchval("SELECT 1"), 2.0)
+    except Exception as e:
+        response.status_code = 503
+        return {"ok": False, "error": type(e).__name__}
+    return {"ok": True}
+
+
+@app.get("/metrics")
+async def prometheus_metrics():
+    await refresh_db_gauges(app)
+    body, ctype = metrics.exposition(metrics.api_metrics().registry)
+    return Response(body, media_type=ctype)
 
 
 @app.post("/experiments")
