@@ -1,0 +1,19 @@
+# The dind sidecar serves the Docker API unauthenticated on :2375 and runs privileged.
+# Nothing should ever connect to an audit pod from outside it: the main container reaches
+# the daemon over the pod's own loopback, which a NetworkPolicy does not filter. This only
+# bites on a CNI that enforces NetworkPolicy (Calico, Cilium, the VPC CNI with policy
+# enforcement); kind's default kindnet does not.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: breakwater-nightly-audit-no-ingress
+  namespace: breakwater
+  labels:
+    app.kubernetes.io/name: breakwater
+    app.kubernetes.io/component: nightly-audit
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: breakwater
+      app.kubernetes.io/component: nightly-audit
+  policyTypes: [Ingress]

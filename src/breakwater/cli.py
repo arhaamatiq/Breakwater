@@ -11,6 +11,7 @@
                                      agree with official Harbor on recorded trials?
   breakwater audit  ...              single-version falsification audit
   breakwater chaos                   fault-injection demo of the queue
+  breakwater nightly                 scheduled audit: upstream changed? did a verifier regress?
 """
 from __future__ import annotations
 
@@ -453,6 +454,8 @@ def main(argv=None):
     sub.add_parser("audit", help="single-version falsification audit (see `audit -h`)",
                    add_help=False)
     sub.add_parser("chaos", help="fault-injection demo of the queue", add_help=False)
+    from . import nightly
+    nightly.add_parser(sub)
 
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] in ("audit", "chaos"):
@@ -460,7 +463,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     return {"up": cmd_up, "doctor": cmd_doctor, "tasks": cmd_tasks, "check": cmd_check,
             "diff": cmd_diff, "replay": cmd_replay, "conform": cmd_conform,
-            "report": cmd_report}[args.cmd](args)
+            "report": cmd_report, "nightly": nightly.cmd_nightly}[args.cmd](args)
 
 
 if __name__ == "__main__":

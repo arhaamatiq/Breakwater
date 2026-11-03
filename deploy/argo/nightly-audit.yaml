@@ -1,0 +1,275 @@
+# Nightly benchmark audit: has upstream Terminal-Bench changed since the last audit,
+# and did any verifier get weaker, stricter or flakier?  See deploy/argo/README.md.
+#
+#   detect  git ls-remote + state.json; lists the changed tasks          (no Docker, no DB)
+#   audit   Trust Diff of those tasks, base SHA vs new SHA               (Docker sidecar + Postgres)
+#   report  compare with last night, upload the report, advance state    (no Docker, no DB)
+#
+# The steps hand over through the artifact store (nightly/<run-key>/...) plus Argo output
+# parameters: detect emits changed=true|false, tasks, base-sha, head-sha and run-key;
+# audit is skipped by `when` if nothing changed; report always runs after a successful
+# detect/audit and is the only step that writes nightly/state.json. A failed step fails
+# the workflow, report never runs, state.json stays put, and the next night retries.
+#
+# Apply:  kubectl apply -n breakwater -f deploy/argo/
+# Manual: argo submit --from cronwf/breakwater-nightly-audit -n breakwater
+---
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: breakwater-nightly-audit
+  namespace: breakwater
+  labels:
+    app.kubernetes.io/name: breakwater
+    app.kubernetes.io/component: nightly-audit
+spec:
+  entrypoint: nightly-audit
+  serviceAccountName: breakwater-argo
+  activeDeadlineSeconds: 21600           # 6 h for the whole run; the audit step is capped below
+  ttlStrategy:                           # manual runs; CronWorkflow history limits prune the scheduled ones
+    secondsAfterSuccess: 86400
+    secondsAfterFailure: 259200
+  podGC:
+    strategy: OnWorkflowSuccess          # keep the pods of a failed night for `argo logs` / kubectl
+  podMetadata:
+    labels:
+      app.kubernetes.io/name: breakwater
+      app.kubernetes.io/component: nightly-audit
+  arguments:
+    parameters:
+    - name: image                        # local: breakwater:dev ; AWS: <ecr>/breakwater:<git-sha>. Needs `git`.
+      value: breakwater:dev
+    - name: dind-image                   # pin by digest in production
+      value: docker:27-dind
+    - name: repo
+      value: https://github.com/harbor-framework/terminal-bench
+    - name: branch
+      value: main
+    - name: base-sha                     # empty = last audited SHA from state.json; set to backfill or recover
+      value: ""
+    - name: max-tasks                    # changed tasks audited per night (0 = no cap)
+      value: "5"
+    - name: repeats                      # verifications per bundle and version
+      value: "2"
+    - name: corpus
+      value: reference,noop,degenerate
+    - name: all-changed                  # true: also audit tasks whose tests/ and task.toml are untouched
+      value: "false"
+    - name: allow-task-failures          # true: advance state even if a task could not be diffed (unblocks a stuck night)
+      value: "false"
+    - name: fail-on-high                 # true: fail the workflow on a new CRITICAL/HIGH alert (state still advances)
+      value: "false"
+    - name: artifacts                    # BW_ARTIFACTS, s3://<bucket>
+      value: s3://breakwater-artifacts
+    - name: s3-endpoint                  # BW_S3_ENDPOINT: MinIO here; set to "" on AWS (default endpoint, IRSA)
+      value: http://breakwater-minio.breakwater.svc:9000
+
+  templates:
+  # ------------------------------------------------------------------ the pipeline
+  - name: nightly-audit
+    steps:
+    - - name: detect
+        template: detect
+    - - name: audit
+        template: audit
+        when: "'{{steps.detect.outputs.parameters.changed}}' == 'true'"
+        arguments:
+          parameters:
+          - name: run-key
+            value: "{{steps.detect.outputs.parameters.run-key}}"
+          - name: tasks
+            value: "{{steps.detect.outputs.parameters.tasks}}"
+          - name: base-sha
+            value: "{{steps.detect.outputs.parameters.base-sha}}"
+          - name: head-sha
+            value: "{{steps.detect.outputs.parameters.head-sha}}"
+    - - name: report
+        template: report
+        arguments:
+          parameters:
+          - name: run-key
+            value: "{{steps.detect.outputs.parameters.run-key}}"
+
+  # ------------------------------------------------------------------ detect
+  - name: detect
+    activeDeadlineSeconds: 900
+    retryStrategy:                       # network blips talking to GitHub or the store
+      limit: "2"
+      retryPolicy: Always
+      backoff: {duration: 30s, factor: "2"}
+    volumes:
+    - name: work
+      emptyDir: {}
+    container:
+      image: "{{workflow.parameters.image}}"
+      # Empty (not unset) BW_S3_KEY/BW_S3_SECRET mean "boto3 default credential chain"
+      # (IRSA on AWS). The breakwater-s3 Secret only exists with static (MinIO) credentials
+      # and is optional below, so default an absent Secret to empty here.
+      command: &bw-command
+      - /bin/sh
+      - -c
+      - |
+        export BW_S3_KEY="${BW_S3_KEY-}" BW_S3_SECRET="${BW_S3_SECRET-}"
+        exec breakwater "$@"
+      - breakwater
+      args:
+      - nightly
+      - --phase=detect
+      - --repo={{workflow.parameters.repo}}
+      - --branch={{workflow.parameters.branch}}
+      - --base-sha={{workflow.parameters.base-sha}}
+      - --max-tasks={{workflow.parameters.max-tasks}}
+      - --all-changed={{workflow.parameters.all-changed}}
+      - --workdir=/work/nightly
+      - --outputs-dir=/work/outputs
+      env: &store-env
+      - {name: BW_ARTIFACTS, value: "{{workflow.parameters.artifacts}}"}
+      - {name: BW_S3_ENDPOINT, value: "{{workflow.parameters.s3-endpoint}}"}
+      - name: BW_S3_KEY
+        valueFrom: {secretKeyRef: {name: breakwater-s3, key: accessKey, optional: true}}
+      - name: BW_S3_SECRET
+        valueFrom: {secretKeyRef: {name: breakwater-s3, key: secretKey, optional: true}}
+      - {name: HOME, value: /work}
+      - {name: BW_HOME, value: /work/bw}
+      resources:
+        requests: {cpu: 100m, memory: 256Mi, ephemeral-storage: 1Gi}
+        limits: {cpu: "1", memory: 1Gi, ephemeral-storage: 4Gi}
+      securityContext: &bw-security
+        runAsNonRoot: true
+        allowPrivilegeEscalation: false
+        capabilities: {drop: [ALL]}
+      volumeMounts:
+      - {name: work, mountPath: /work}
+    outputs:
+      parameters:
+      - {name: changed, valueFrom: {path: /work/outputs/changed}}     # true | false
+      - {name: tasks, valueFrom: {path: /work/outputs/tasks}}         # comma-separated, audit order
+      - {name: base-sha, valueFrom: {path: /work/outputs/base-sha}}
+      - {name: head-sha, valueFrom: {path: /work/outputs/head-sha}}
+      - {name: run-key, valueFrom: {path: /work/outputs/run-key}}     # <date>-<head12>: the store prefix
+      - {name: mode, valueFrom: {path: /work/outputs/mode}}           # audit | no_change | baseline | no_audit
+
+  # ------------------------------------------------------------------ audit
+  - name: audit
+    inputs:
+      parameters:
+      - name: run-key
+      - name: tasks
+      - name: base-sha
+      - name: head-sha
+    activeDeadlineSeconds: 18000         # 5 h
+    retryStrategy:                       # node loss / eviction only; a failed audit waits for tomorrow.
+      limit: "1"                         # Verdict cells are cached in Postgres, so a retry resumes cheaply.
+      retryPolicy: OnError
+    volumes:
+    - name: work
+      emptyDir: {}
+    - name: dind-storage                 # /var/lib/docker of the sidecar: task images and containers
+      emptyDir:
+        sizeLimit: 50Gi
+    container:
+      image: "{{workflow.parameters.image}}"
+      command: *bw-command
+      args:
+      - nightly
+      - --phase=audit
+      - --run-key={{inputs.parameters.run-key}}
+      - --expect-head={{inputs.parameters.head-sha}}
+      - --expect-base={{inputs.parameters.base-sha}}
+      - --expect-tasks={{inputs.parameters.tasks}}
+      - --repeats={{workflow.parameters.repeats}}
+      - --corpus={{workflow.parameters.corpus}}
+      - --allow-task-failures={{workflow.parameters.allow-task-failures}}
+      - --workers=2
+      - --parallel=2
+      - --wait-docker=180
+      - --workdir=/work/nightly
+      env:
+      - name: BW_DSN
+        valueFrom: {secretKeyRef: {name: breakwater-db, key: dsn}}
+      - {name: BW_ARTIFACTS, value: "{{workflow.parameters.artifacts}}"}
+      - {name: BW_S3_ENDPOINT, value: "{{workflow.parameters.s3-endpoint}}"}
+      - name: BW_S3_KEY
+        valueFrom: {secretKeyRef: {name: breakwater-s3, key: accessKey, optional: true}}
+      - name: BW_S3_SECRET
+        valueFrom: {secretKeyRef: {name: breakwater-s3, key: secretKey, optional: true}}
+      - {name: DOCKER_HOST, value: "tcp://localhost:2375"}   # the dind sidecar; Terminal-Bench tasks are containers
+      - {name: HOME, value: /work}
+      - {name: BW_HOME, value: /work/bw}
+      - {name: BW_DOCKER_CONFIG, value: /work/docker-config}
+      - name: POD_NAME
+        valueFrom: {fieldRef: {fieldPath: metadata.name}}
+      - name: NODE_NAME
+        valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+      resources:
+        requests: {cpu: "1", memory: 2Gi, ephemeral-storage: 4Gi}
+        limits: {cpu: "2", memory: 4Gi, ephemeral-storage: 10Gi}
+      securityContext: *bw-security
+      volumeMounts:
+      - {name: work, mountPath: /work}
+    sidecars:
+    - name: dind
+      image: "{{workflow.parameters.dind-image}}"
+      command: [dockerd-entrypoint.sh]          # explicit: the emissary executor must not look the image up
+      env:
+      - {name: DOCKER_TLS_CERTDIR, value: ""}   # plain tcp on :2375; only reachable in-pod (see network-policy.yaml)
+      securityContext:
+        privileged: true                        # dockerd needs it; the namespace must allow privileged pods
+      resources:
+        requests: {cpu: "1", memory: 2Gi, ephemeral-storage: 10Gi}
+        limits: {cpu: "4", memory: 8Gi, ephemeral-storage: 60Gi}
+      volumeMounts:
+      - {name: dind-storage, mountPath: /var/lib/docker}
+
+  # ------------------------------------------------------------------ report
+  - name: report
+    inputs:
+      parameters:
+      - name: run-key
+    activeDeadlineSeconds: 900
+    retryStrategy:
+      limit: "2"
+      retryPolicy: Always
+      backoff: {duration: 30s, factor: "2"}
+    volumes:
+    - name: work
+      emptyDir: {}
+    container:
+      image: "{{workflow.parameters.image}}"
+      command: *bw-command
+      args:
+      - nightly
+      - --phase=report
+      - --run-key={{inputs.parameters.run-key}}
+      - --fail-on-high={{workflow.parameters.fail-on-high}}
+      - --allow-task-failures={{workflow.parameters.allow-task-failures}}
+      - --workdir=/work/nightly
+      env: *store-env
+      resources:
+        requests: {cpu: 100m, memory: 256Mi, ephemeral-storage: 1Gi}
+        limits: {cpu: "1", memory: 1Gi, ephemeral-storage: 4Gi}
+      securityContext: *bw-security
+      volumeMounts:
+      - {name: work, mountPath: /work}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: breakwater-nightly-audit
+  namespace: breakwater
+  labels:
+    app.kubernetes.io/name: breakwater
+    app.kubernetes.io/component: nightly-audit
+spec:
+  schedule: "0 3 * * *"                  # 03:00 UTC every night
+  timezone: UTC
+  concurrencyPolicy: Forbid              # never two audits at once: they would race on state.json
+  startingDeadlineSeconds: 3600          # a controller outage under an hour still runs tonight's audit
+  successfulJobsHistoryLimit: 7
+  failedJobsHistoryLimit: 14
+  suspend: false
+  workflowSpec:
+    workflowTemplateRef:
+      name: breakwater-nightly-audit
+    serviceAccountName: breakwater-argo
+    activeDeadlineSeconds: 21600

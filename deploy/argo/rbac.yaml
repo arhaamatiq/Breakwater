@@ -1,0 +1,46 @@
+# Identity for the nightly audit pods. The Argo executor in each pod reports the step's
+# outputs by creating a WorkflowTaskResult (Argo >= 3.4); the steps themselves talk to
+# Postgres and the artifact store, never to the Kubernetes API.
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: breakwater-argo
+  namespace: breakwater
+  labels:
+    app.kubernetes.io/name: breakwater
+    app.kubernetes.io/component: nightly-audit
+  # AWS (IRSA): the artifact bucket is reached through this role.
+  # annotations:
+  #   eks.amazonaws.com/role-arn: arn:aws:iam::<account>:role/breakwater-nightly-audit
+automountServiceAccountToken: true
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: breakwater-argo-executor
+  namespace: breakwater
+  labels:
+    app.kubernetes.io/name: breakwater
+    app.kubernetes.io/component: nightly-audit
+rules:
+- apiGroups: ["argoproj.io"]
+  resources: ["workflowtaskresults"]
+  verbs: ["create", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: breakwater-argo-executor
+  namespace: breakwater
+  labels:
+    app.kubernetes.io/name: breakwater
+    app.kubernetes.io/component: nightly-audit
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: breakwater-argo-executor
+subjects:
+- kind: ServiceAccount
+  name: breakwater-argo
+  namespace: breakwater
