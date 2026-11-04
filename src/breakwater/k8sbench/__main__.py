@@ -82,7 +82,10 @@ def backend_args(ap: argparse.ArgumentParser) -> None:
     a.add_argument("--rds-instance-id", help="db_restart = aws rds reboot-db-instance")
     a.add_argument("--rds-force-failover", action="store_true")
     a.add_argument("--db-host", help="RDS endpoint for the NetworkChaos externalTargets")
-    a.add_argument("--node-loss-method", choices=("terminate", "fis"), default="terminate")
+    a.add_argument("--node-loss-method", choices=("terminate", "force-stop", "fis"),
+                   default="terminate",
+                   help="terminate: ec2 terminate-instances (graceful OS shutdown); force-stop: "
+                        "ec2 stop-instances --force (power cut, no SIGTERM); fis: FIS template")
     a.add_argument("--fis-node-template", help="FIS experiment template id (node termination)")
     a.add_argument("--fis-spot-template", help="FIS template id (aws:ec2:send-spot-instance-"
                                                "interruptions) for spot_interruption")
@@ -196,7 +199,10 @@ def main(argv: list[str] | None = None) -> int:
                    "update-nodegroup-config --cluster-name bw --nodegroup-name workers "
                    "--scaling-config minSize={n},maxSize={n},desiredSize={n}'")
     s.add_argument("--node-selector", help="label selector counting the scaled nodes")
+    s.add_argument("--workload", choices=("cpu", "io"), default="cpu",
+                   help="cpu: CPU-bound trials; io: trials that sleep --io-ms (scheduler-bound)")
     s.add_argument("--units", type=int, default=4)
+    s.add_argument("--io-ms", type=int, default=2000)
     s.add_argument("--trials-per-worker", type=int, default=16)
     s.add_argument("--min-trials", type=int, default=32)
     s.add_argument("--warmup", type=float, help="extra warm-up s (default: median claim-to-result)")
@@ -248,7 +254,8 @@ def main(argv: list[str] | None = None) -> int:
         cfg = ScaleConfig(run_id=run_id, out_dir=str(out), workers=_ints(args.worker_counts),
                           node_counts=_ints(args.node_counts) if args.node_counts else None,
                           node_scale_cmd=args.node_scale_cmd, node_selector=args.node_selector,
-                          units=args.units, trials_per_worker=args.trials_per_worker,
+                          workload=args.workload, units=args.units, io_ms=args.io_ms,
+                          trials_per_worker=args.trials_per_worker,
                           min_trials=args.min_trials, warmup_s=args.warmup, seed=args.seed,
                           timeout_s=args.timeout, tag_env=args.backend == "local", argv=sys.argv)
         rep = asyncio.run(run_scaling(cfg, backend))

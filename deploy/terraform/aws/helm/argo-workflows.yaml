@@ -1,6 +1,6 @@
 # Argo Workflows (chart 2.x = Argo Workflows 4.x), release "argo-workflows", namespace "argo".
 # up.sh adds a generated values file on top of this one with the account-specific parts:
-#   controller.workflowNamespaces, IRSA role annotations, the reports bucket and region.
+#   controller.workflowNamespaces, the workflow service account, the reports bucket and region.
 singleNamespace: false
 
 # The Prometheus Operator CRDs exist by now (kube-prometheus-stack is installed first); do not rely on
@@ -8,7 +8,7 @@ singleNamespace: false
 apiVersionOverrides:
   monitoring: monitoring.coreos.com/v1
 
-# Artifacts go to the reports bucket with the pod's IAM role (IRSA); no static keys.
+# Artifacts go to the reports bucket with the pod's IAM role (EKS Pod Identity); no static keys.
 useStaticCredentials: false
 artifactRepository:
   archiveLogs: true

@@ -279,6 +279,21 @@ def test_create_experiment_defaults(pg):
     run(pg, body)
 
 
+def test_workers_claim_only_their_own_pool(pg):
+    """The nightly audit's container trials share the queue with the cluster's
+    subprocess workers; a worker must never claim another pool's trial."""
+    async def body(pool):
+        await db.create_experiment(pool, "N", "x", {}, trials("N", 2), worker_pool="nightly")
+        await db.create_experiment(pool, "D", "x", {}, trials("D", 2))
+        assert await pool.fetchval("SELECT pool FROM experiments WHERE experiment_id='D'") == "default"
+        got = [await db.claim_trial(pool, "w1", lease_seconds=LEASE) for _ in range(3)]
+        assert [r and r["experiment_id"] for r in got] == ["D", "D", None]
+        got = [await db.claim_trial(pool, "n1", lease_seconds=LEASE, worker_pool="nightly")
+               for _ in range(3)]
+        assert [r and r["experiment_id"] for r in got] == ["N", "N", None]
+    run(pg, body)
+
+
 def test_claims_follow_insertion_order_within_an_experiment(pg):
     """Clients rely on insertion order (the Trust Diff interleaves base/head
     arms); a batch shares one transaction, so created_at must not be now()."""
@@ -403,7 +418,7 @@ def test_claim_path_is_index_driven(pg):
             await db.claim_trial(pool, "w", lease_seconds=LEASE)
         await pool.execute("ANALYZE")
 
-        plans = {"candidates": await pool.fetch("EXPLAIN " + db.CANDIDATES_SQL)}
+        plans = {"candidates": await pool.fetch("EXPLAIN " + db.CANDIDATES_SQL, "default")}
         for name, sql, args in (("fanout", db.CLAIM_SQL_FANOUT, ["w", 5.0, "B", 0, None]),
                                 ("shared", db.CLAIM_SQL_SHARED, ["w", 5.0, "B", 0])):
             plans[name] = await pool.fetch("EXPLAIN " + sql, *args)

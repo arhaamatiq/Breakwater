@@ -35,8 +35,9 @@ module "eks" {
   create_kms_key    = false
   encryption_config = null
 
-  # IRSA is the one pod-identity mechanism used throughout this stack (S3 roles, EBS CSI).
-  enable_irsa = true
+  # EKS Pod Identity (iam.tf) is the one pod-identity mechanism in this stack (S3 roles, EBS CSI). No IRSA:
+  # it needs an IAM OIDC provider, which some organization policies deny.
+  enable_irsa = false
 
   enabled_log_types                      = var.cluster_log_types
   cloudwatch_log_group_retention_in_days = var.cluster_log_retention_days
@@ -53,6 +54,10 @@ module "eks" {
       })
     }
     kube-proxy = {
+      before_compute = true
+      most_recent    = true
+    }
+    eks-pod-identity-agent = {
       before_compute = true
       most_recent    = true
     }

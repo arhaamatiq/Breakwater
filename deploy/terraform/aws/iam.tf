@@ -1,44 +1,48 @@
 ############################################
-# IRSA (IAM roles for service accounts)
+# EKS Pod Identity
 ############################################
 
-locals {
-  oidc_provider     = module.eks.oidc_provider # issuer URL without the https:// prefix
-  oidc_provider_arn = module.eks.oidc_provider_arn
+# Pods get their IAM roles from the EKS Pod Identity agent (eks.tf add-on) through the associations below.
+# No IAM OIDC provider is involved, which matters for accounts whose organization policy denies
+# iam:CreateOpenIDConnectProvider (IRSA cannot work there).
 
-  # name => who may assume it and what it may do. Policies are below.
-  irsa_subjects = {
-    ebs-csi  = ["system:serviceaccount:kube-system:ebs-csi-controller-sa"]
-    workload = ["system:serviceaccount:${var.breakwater_namespace}:${var.workload_service_account}"]
+locals {
+  # role => the service accounts associated with it. Policies are below.
+  pod_identity_subjects = {
+    ebs-csi = [{ namespace = "kube-system", service_account = "ebs-csi-controller-sa" }]
+    # The nightly-audit CronWorkflow (deploy/argo) runs as breakwater-argo and writes state and reports to the
+    # artifacts bucket, so it gets the workload role (read/write on both buckets), not the read-mostly argo role.
+    workload = [
+      { namespace = var.breakwater_namespace, service_account = var.workload_service_account },
+      { namespace = var.breakwater_namespace, service_account = "breakwater-argo" },
+    ]
     argo = concat(
-      [for ns in var.argo_workflow_namespaces : "system:serviceaccount:${ns}:${var.argo_workflow_service_account}"],
-      ["system:serviceaccount:${var.argo_namespace}:argo-workflows-server"],
+      [for ns in var.argo_workflow_namespaces : { namespace = ns, service_account = var.argo_workflow_service_account }],
+      [{ namespace = var.argo_namespace, service_account = "argo-workflows-server" }],
     )
   }
+
+  pod_identity_associations = merge([
+    for role, subjects in local.pod_identity_subjects : {
+      for s in subjects : "${role}/${s.namespace}/${s.service_account}" => merge(s, { role = role })
+    }
+  ]...)
 }
 
-data "aws_iam_policy_document" "irsa_trust" {
-  for_each = local.irsa_subjects
-
+data "aws_iam_policy_document" "pod_identity_trust" {
   statement {
     effect  = "Allow"
-    actions = ["sts:AssumeRoleWithWebIdentity"]
+    actions = ["sts:AssumeRole", "sts:TagSession"]
 
     principals {
-      type        = "Federated"
-      identifiers = [local.oidc_provider_arn]
+      type        = "Service"
+      identifiers = ["pods.eks.amazonaws.com"]
     }
 
     condition {
       test     = "StringEquals"
-      variable = "${local.oidc_provider}:aud"
-      values   = ["sts.amazonaws.com"]
-    }
-
-    condition {
-      test     = "StringEquals"
-      variable = "${local.oidc_provider}:sub"
-      values   = each.value
+      variable = "aws:SourceAccount"
+      values   = [local.account_id]
     }
   }
 }
@@ -47,7 +51,7 @@ data "aws_iam_policy_document" "irsa_trust" {
 
 resource "aws_iam_role" "ebs_csi" {
   name               = "${local.name}-ebs-csi"
-  assume_role_policy = data.aws_iam_policy_document.irsa_trust["ebs-csi"].json
+  assume_role_policy = data.aws_iam_policy_document.pod_identity_trust.json
 }
 
 resource "aws_iam_role_policy_attachment" "ebs_csi" {
@@ -113,23 +117,32 @@ data "aws_iam_policy_document" "argo" {
 }
 
 locals {
-  irsa_policies = {
+  workload_policies = {
     workload = data.aws_iam_policy_document.workload.json
     argo     = data.aws_iam_policy_document.argo.json
   }
 }
 
-resource "aws_iam_role" "irsa" {
-  for_each = local.irsa_policies
+resource "aws_iam_role" "workload" {
+  for_each = local.workload_policies
 
   name               = "${local.name}-${each.key}"
-  assume_role_policy = data.aws_iam_policy_document.irsa_trust[each.key].json
+  assume_role_policy = data.aws_iam_policy_document.pod_identity_trust.json
 }
 
-resource "aws_iam_role_policy" "irsa" {
-  for_each = local.irsa_policies
+resource "aws_iam_role_policy" "workload" {
+  for_each = local.workload_policies
 
   name   = "s3-${each.key}"
-  role   = aws_iam_role.irsa[each.key].id
+  role   = aws_iam_role.workload[each.key].id
   policy = each.value
+}
+
+resource "aws_eks_pod_identity_association" "this" {
+  for_each = local.pod_identity_associations
+
+  cluster_name    = module.eks.cluster_name
+  namespace       = each.value.namespace
+  service_account = each.value.service_account
+  role_arn        = each.value.role == "ebs-csi" ? aws_iam_role.ebs_csi.arn : aws_iam_role.workload[each.value.role].arn
 }

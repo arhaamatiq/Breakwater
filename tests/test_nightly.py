@@ -292,7 +292,22 @@ def test_task_that_could_not_be_diffed_blocks_the_advance(upstream, store, tmp_p
     cfg = cfg_for(upstream, tmp_path, allow_task_failures=True)       # explicit opt-in
     assert nightly.run(cfg, store, cfg.workdir, QUIET) == 0
     assert json.loads(state_bytes(store))["last_audited_sha"] == upstream.head
-    assert "could not be audited" in store.get(nightly.LATEST_MD).decode()
+    md = store.get(nightly.LATEST_MD).decode()
+    assert "could not be audited" in md and "Incomplete: 1 task(s)" in md and "Clean:" not in md
+
+
+def test_reference_solve_without_a_bundle_is_not_audited(upstream, store, tmp_path, monkeypatch):
+    """A task whose reference solve produced no bundle compared nothing (on EKS the
+    trials had been claimed by workers without a Docker daemon); it must block the
+    advance like a diff failure, never read as clean."""
+    seed_state(store, upstream.base)
+    before = state_bytes(store)
+    empty = canned([task_result("alpha", [], notes=["reference solve produced no bundle; corpus is empty"])])
+    monkeypatch.setattr(nightly, "run_trust_diff", lambda *a, **k: empty)
+    cfg = cfg_for(upstream, tmp_path)
+    with pytest.raises(AuditFailed, match="alpha"):
+        nightly.run(cfg, store, cfg.workdir, QUIET)
+    assert state_bytes(store) == before and not store.exists(nightly.LATEST_MD)
 
 
 def _detect_json(store):

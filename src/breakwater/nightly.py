@@ -564,10 +564,15 @@ def run_trust_diff(cfg: Config, det: Detection, clone: str, log=_log) -> dict:
     return result
 
 
+# Engine notes that mean a task produced no verdicts at all: an exception, or a
+# reference solve that yielded no bundle (e.g. no Docker daemon reached the trial).
+_NOT_AUDITED_NOTES = ("diff failed", "reference solve produced no bundle")
+
+
 def failed_tasks(result: dict) -> list[dict]:
-    """Tasks the engine could not diff (it records the exception and moves on)."""
+    """Tasks the engine could not diff (it records the problem and moves on)."""
     return [{"task": t["task"], "error": n} for t in result.get("tasks", [])
-            for n in t.get("notes", []) if str(n).startswith("diff failed")]
+            for n in t.get("notes", []) if str(n).startswith(_NOT_AUDITED_NOTES)]
 
 
 def audit(cfg: Config, det: Detection, store, workdir: str, log=_log) -> dict:
@@ -677,8 +682,9 @@ def build_report(cfg: Config, det: Detection, result: dict | None, prev_results:
                    if c.selection != "audit"]
     not_audited += (result or {}).get("nightly", {}).get("skipped", [])
     new = (cmp or {}).get("new_alerts", [])
+    failed = failed_tasks(result) if result else []
     status = {"no_change": "no_change", "baseline": "baseline", "no_audit": "no_audit"}.get(
-        det.mode, "alerts" if new else "clean")
+        det.mode, "alerts" if new else "incomplete" if failed else "clean")
     return {
         "version": REPORT_VERSION, "status": status, "mode": det.mode, "date": det.date,
         "run_key": det.run_key, "prefix": prefix, "generated_at": now.isoformat(timespec="seconds"),
@@ -687,7 +693,7 @@ def build_report(cfg: Config, det: Detection, result: dict | None, prev_results:
         "changes": [dataclasses.asdict(c) for c in det.changes],
         "tasks_audited": [t["task"] for t in (result or {}).get("tasks", [])],
         "not_audited": not_audited,
-        "failed_tasks": failed_tasks(result) if result else [],
+        "failed_tasks": failed,
         "comparison": cmp,
         "task_summary": tdreport.summarize(result) if result else [],
         "config": {"repeats": cfg.repeats, "max_repeats": cfg.max_repeats,
@@ -711,6 +717,8 @@ def render_markdown(doc: dict) -> str:
         "no_audit": "Upstream moved but no task's verifier changed; nothing needed auditing.",
         "clean": "Clean: no new false-pass, false-fail or verifier-error class since the "
                  "previous audit.",
+        "incomplete": f"Incomplete: {len(doc['failed_tasks'])} task(s) could not be audited "
+                      "(listed below). No new alert among the rest, but this night is not clean.",
         "alerts": f"ATTENTION: {len(new)} new alert(s)"
                   + (f", {len(page)} CRITICAL/HIGH" if page else "") + ".",
     }[st]

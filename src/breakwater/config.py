@@ -29,6 +29,10 @@ class Config:
     # phase; local dev) or "subprocess" (a fresh temp dir + sys.executable with
     # rlimits; for Kubernetes, where the worker pod itself is the sandbox).
     executor: str = field(default_factory=lambda: os.environ.get("BW_EXECUTOR", "docker"))
+    # Worker pool: experiments created by this process land in it, and this process's
+    # workers claim only from it. Keeps trials away from workers that cannot run them
+    # (the nightly audit's container trials vs the cluster's subprocess workers).
+    pool: str = field(default_factory=lambda: os.environ.get("BW_POOL", "default"))
     # subprocess executor: address-space cap per phase (docker: 256m RAM + 256m swap)
     subprocess_mem_mb: int = field(default_factory=lambda: int(os.environ.get("BW_SUBPROCESS_MEM_MB", "512")))
 

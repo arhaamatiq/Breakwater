@@ -915,11 +915,19 @@ class AwsBackend(KubeBackend):
                       if instance_id_from_provider(n["provider_id"]) in want)
 
     def terminate(self, node: str | None) -> dict:
+        """Take the node's EC2 instance away. `terminate` is a graceful OS shutdown, so pods get
+        SIGTERM and may finish or release their trials first; `force-stop` cuts power (no
+        shutdown, no SIGTERM), the abrupt loss a hardware or host failure causes. The node
+        group replaces either one."""
         iid = self.instance_id or (self.instance_of(node) if node else None)
         if not iid:
             raise RuntimeError(f"no EC2 instance id for node {node!r} (pass --instance-id)")
-        r = self.shell.run(self.aws("ec2", "terminate-instances", "--instance-ids", iid))
-        return {"instance_id": iid, "node": node, "command": r.summary()}
+        if self.node_loss_method == "force-stop":
+            r = self.shell.run(self.aws("ec2", "stop-instances", "--force", "--instance-ids", iid))
+        else:
+            r = self.shell.run(self.aws("ec2", "terminate-instances", "--instance-ids", iid))
+        return {"instance_id": iid, "node": node, "method": self.node_loss_method,
+                "command": r.summary()}
 
     def start_fis(self, template_id: str, tags: dict) -> dict:
         tag_arg = ",".join(f"{k}={v}" for k, v in tags.items())

@@ -1,0 +1,45 @@
+# TCP proxy in front of the private RDS endpoint, so a harness on a laptop can reach Postgres with
+# `kubectl port-forward svc/breakwater-db-proxy` (RDS is not publicly accessible). Two replicas on
+# different nodes: the harness never picks a node hosting one of these for node_loss (they count as
+# stateful, see k8sbench/backends.py), and its port-forward reconnects if one goes away anyway.
+# bench.sh fills in __DB_HOST__ and applies this.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: breakwater-db-proxy
+  namespace: breakwater
+  labels: {app.kubernetes.io/name: breakwater-db-proxy}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app.kubernetes.io/name: breakwater-db-proxy}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: breakwater-db-proxy}
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels: {app.kubernetes.io/name: breakwater-db-proxy}
+      containers:
+        - name: socat
+          image: alpine/socat:1.8.0.3
+          args: ["-d", "TCP-LISTEN:5432,fork,reuseaddr", "TCP:__DB_HOST__:5432"]
+          ports: [{containerPort: 5432, name: postgres}]
+          readinessProbe:
+            tcpSocket: {port: 5432}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {memory: 128Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: breakwater-db-proxy
+  namespace: breakwater
+spec:
+  selector: {app.kubernetes.io/name: breakwater-db-proxy}
+  ports: [{name: postgres, port: 5432, targetPort: 5432}]

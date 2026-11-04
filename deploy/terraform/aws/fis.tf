@@ -1,6 +1,8 @@
 # AWS Fault Injection Service: the failure tests start these templates with
 #   aws fis start-experiment --experiment-template-id <id>
 # Both target running nodes of this cluster only (instances carry the Cluster tag from the launch template).
+# enable_fis = false skips all of it (for accounts whose organization policy denies FIS); the harness then
+# kills nodes with ec2 terminate-instances.
 
 data "aws_iam_policy_document" "fis_trust" {
   statement {
@@ -47,20 +49,26 @@ data "aws_iam_policy_document" "fis" {
 }
 
 resource "aws_iam_role" "fis" {
+  count = var.enable_fis ? 1 : 0
+
   name               = "${local.name}-fis"
   assume_role_policy = data.aws_iam_policy_document.fis_trust.json
 }
 
 resource "aws_iam_role_policy" "fis" {
+  count = var.enable_fis ? 1 : 0
+
   name   = "fis-ec2-faults"
-  role   = aws_iam_role.fis.id
+  role   = aws_iam_role.fis[0].id
   policy = data.aws_iam_policy_document.fis.json
 }
 
 # (a) Hard-kill one random worker node. Works for ON_DEMAND and SPOT.
 resource "aws_fis_experiment_template" "terminate_node" {
+  count = var.enable_fis ? 1 : 0
+
   description = "Terminate one random ${local.name} worker node (hard node loss)"
-  role_arn    = aws_iam_role.fis.arn
+  role_arn    = aws_iam_role.fis[0].arn
 
   stop_condition {
     source = "none"
@@ -100,8 +108,10 @@ resource "aws_fis_experiment_template" "terminate_node" {
 # (b) Send a spot interruption notice (rebalance + 2-minute warning, then reclaim) to one node.
 # Only resolves a target when node_capacity_type = SPOT; on ON_DEMAND the experiment fails with "no targets".
 resource "aws_fis_experiment_template" "spot_interruption" {
+  count = var.enable_fis ? 1 : 0
+
   description = "Send a spot interruption notice to one random ${local.name} spot worker node"
-  role_arn    = aws_iam_role.fis.arn
+  role_arn    = aws_iam_role.fis[0].arn
 
   stop_condition {
     source = "none"

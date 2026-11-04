@@ -10,12 +10,12 @@ CHART_DIR="${BW_CHART_DIR:-$REPO_ROOT/deploy/helm/breakwater}"
 VALUES_DIR="$TF_DIR/helm"
 
 # Upstream chart versions (pinned; override with the environment variable if you must).
-KPS_VERSION="${BW_KPS_VERSION:-92.11.0}"       # kube-prometheus-stack
+KPS_VERSION="${BW_KPS_VERSION:-92.17.1}"       # kube-prometheus-stack
 KEDA_VERSION="${BW_KEDA_VERSION:-2.21.0}"
-CHAOS_VERSION="${BW_CHAOS_VERSION:-2.8.5}"     # chaos-mesh
+CHAOS_VERSION="${BW_CHAOS_VERSION:-2.8.7}"     # chaos-mesh
 JAEGER_VERSION="${BW_JAEGER_VERSION:-4.16.1}"
-OTEL_VERSION="${BW_OTEL_VERSION:-0.176.0}"     # opentelemetry-collector
-ARGO_VERSION="${BW_ARGO_VERSION:-2.0.13}"      # argo-workflows
+OTEL_VERSION="${BW_OTEL_VERSION:-0.178.2}"     # opentelemetry-collector
+ARGO_VERSION="${BW_ARGO_VERSION:-2.0.16}"      # argo-workflows
 
 export AWS_PAGER=""
 

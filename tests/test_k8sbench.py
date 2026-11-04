@@ -293,6 +293,17 @@ def test_cpu_task_solution_matches_expected():
     assert workload.cpu_task(3)["k8sbench"]["rounds"] == 3 * workload.ROUNDS_PER_UNIT
 
 
+def test_io_task_solution_matches_expected():
+    blob = workload.io_task(5)
+    ns: dict = {}
+    exec(blob["agent"], ns)
+    case = blob["cases"][0]
+    assert ns["solve"](case["input"]) == case["expected"]
+    trials = workload.build_trials("e", n=3, workload="io", io_ms=5)
+    assert [t["task_id"] for t in trials] == ["io-5ms"] * 3
+    assert trials[0]["spec"]["task_blob"]["k8sbench"] == {"kind": "io", "wait_ms": 5}
+
+
 def test_schedule_and_mix_parsing():
     mix = parse_mix("pod_kill=3, worker_stall=2,node_loss")
     assert mix == {"pod_kill": 3, "worker_stall": 2, "node_loss": 1}
@@ -402,6 +413,10 @@ def test_aws_commands():
     t = ab.terminate("ip-10-0-1-5")
     assert t["instance_id"] == "i-0abc123def4567890"
     assert sh.calls[-1] == ["aws", "--region", "us-west-2", "ec2", "terminate-instances",
+                            "--instance-ids", "i-0abc123def4567890", "--output", "json"]
+    ab.node_loss_method = "force-stop"
+    assert ab.terminate("ip-10-0-1-5")["method"] == "force-stop"
+    assert sh.calls[-1] == ["aws", "--region", "us-west-2", "ec2", "stop-instances", "--force",
                             "--instance-ids", "i-0abc123def4567890", "--output", "json"]
     info = ab.start_fis("EXT1", {"bw_run": "r1", "bw_fault": "spot-01"})
     assert info["experiment_id"] == "EXP123"

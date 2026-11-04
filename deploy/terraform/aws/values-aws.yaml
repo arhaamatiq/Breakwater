@@ -7,7 +7,8 @@
 # with everything that depends on the Terraform outputs of the account being deployed to:
 #
 #   image.repository / image.tag / image.id   ECR repository URL, git SHA tag, image digest
-#   serviceAccount.annotations                eks.amazonaws.com/role-arn  (IRSA role "<name>-workload")
+#   serviceAccount.name                       Terraform's workload_service_account (its IAM role "<name>-workload"
+#                                             comes from an EKS Pod Identity association, not an annotation)
 #   artifacts.url                             s3://<artifacts bucket>
 #   config.extraEnv                           AWS_REGION, AWS_DEFAULT_REGION, BW_REPORTS (s3://<reports bucket>)
 #
@@ -17,7 +18,7 @@ image:
   pullPolicy: IfNotPresent # tags are unique per build (git SHA, or SHA-dirty-<time>)
 
 # One service account for api, workers and the schema job (the chart has a single serviceAccount).
-# Its IRSA role grants read/write on the artifacts and reports buckets, nothing else. The name must
+# Its IAM role (EKS Pod Identity) grants read/write on the artifacts and reports buckets, nothing else. The name must
 # match Terraform's workload_service_account (default "breakwater").
 serviceAccount:
   create: true
@@ -40,7 +41,7 @@ db:
   secret:
     create: false
 
-# S3 through the default AWS credential chain (IRSA). Empty endpoint/keys are what the app expects on AWS.
+# S3 through the default AWS credential chain (EKS Pod Identity). Empty endpoint/keys are what the app expects on AWS.
 artifacts:
   s3:
     endpoint: ""
@@ -64,6 +65,8 @@ worker:
   # Pods tolerate node.kubernetes.io/{unreachable,not-ready}:NoExecute for 10 s (the chart renders both
   # tolerations from this value; deploy/CONTRACT.md "Failure settings").
   nodeFailureTolerationSeconds: 10
+  # Pause container as PID 1, so k8sbench worker_stall can SIGSTOP the worker via kubectl exec.
+  shareProcessNamespace: true
   # Sized for 64 workers on the default 6 x c6i.2xlarge (48 vCPU / 96 GiB): 64 x 500m = 32 vCPU requested,
   # leaving ~10 vCPU for the platform (Prometheus, KEDA, Argo, Chaos Mesh, Jaeger, OTel, system pods).
   resources:

@@ -10,6 +10,9 @@ Workloads
          compute (no sleeps, no I/O). The expected digest is computed here once
          per distinct unit count and checked by the strict verifier.
   suite  the built-in suite (benchmarks/suite.py), tasks drawn uniformly.
+  io     N identical I/O-bound trials: each sleeps `io_ms` and returns a digest of
+         (seed, io_ms), standing in for an eval trial that mostly waits on a model
+         API or a container. Measures the scheduler, not the nodes' CPUs.
   mix    each trial is a suite task with probability `suite_fraction`, else a
          CPU task whose unit count is drawn from `mix_units` with weights
          `mix_weights` (default 1,2,4,8 x base units, weights .4/.3/.2/.1: a
@@ -64,6 +67,33 @@ def cpu_task(units: int) -> dict:
     }
 
 
+IO_SOLUTION = """\
+import hashlib
+import time
+
+def solve(inp):
+    seed, wait_ms = inp
+    time.sleep(wait_ms / 1000)
+    return hashlib.sha256(f"{seed}:{wait_ms}".encode()).hexdigest()
+"""
+
+
+def io_expected(wait_ms: int, seed: str = CPU_SEED) -> str:
+    return hashlib.sha256(f"{seed}:{wait_ms}".encode()).hexdigest()
+
+
+def io_task(wait_ms: int) -> dict:
+    if wait_ms < 0:
+        raise ValueError("wait_ms must be >= 0")
+    return {
+        "cases": [{"input": [CPU_SEED, wait_ms], "expected": io_expected(wait_ms)}],
+        "verifier": STRICT_VERIFIER,
+        "agent": IO_SOLUTION,
+        "oracle": IO_SOLUTION,
+        "k8sbench": {"kind": "io", "wait_ms": wait_ms},
+    }
+
+
 def suite_task_ids() -> list[str]:
     """Built-in tasks the default split/leaky harness can execute (no custom runtime)."""
     return sorted(t for t, v in TASKS.items() if not v.get("runtime"))
@@ -78,12 +108,12 @@ def suite_task(task_id: str) -> dict:
 def build_trials(experiment_id: str, *, n: int, workload: str = "cpu", units: int = 4,
                  suite_fraction: float = 0.5, mix_units: tuple[int, ...] = (1, 2, 4, 8),
                  mix_weights: tuple[float, ...] = (0.4, 0.3, 0.2, 0.1), seed: int = 0,
-                 env: dict | None = None) -> list[dict]:
+                 io_ms: int = 2000, env: dict | None = None) -> list[dict]:
     """Trial dicts for db.create_experiment. `env` (optional) is passed to the
     trial's sandbox; the local backend uses it to tag Docker phase containers."""
     if n < 1:
         raise ValueError("n must be >= 1")
-    if workload not in ("cpu", "suite", "mix"):
+    if workload not in ("cpu", "io", "suite", "mix"):
         raise ValueError(f"unknown workload {workload!r}")
     if len(mix_units) != len(mix_weights):
         raise ValueError("mix_units and mix_weights differ in length")
@@ -93,6 +123,8 @@ def build_trials(experiment_id: str, *, n: int, workload: str = "cpu", units: in
     for i in range(n):
         if workload == "cpu":
             task_id, blob = f"cpu-u{units}", cpu_task(units)
+        elif workload == "io":
+            task_id, blob = f"io-{io_ms}ms", io_task(io_ms)
         elif workload == "suite" or rng.random() < suite_fraction:
             tid = rng.choice(suite_ids)
             task_id, blob = tid, suite_task(tid)

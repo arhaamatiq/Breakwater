@@ -33,7 +33,9 @@ class ScaleConfig:
     node_counts: list[int] | None = None
     node_scale_cmd: str | None = None
     node_selector: str | None = None
+    workload: str = "cpu"            # cpu or io
     units: int = 4
+    io_ms: int = 2000
     trials_per_worker: int = 16
     min_trials: int = 32
     warmup_s: float | None = None
@@ -66,13 +68,15 @@ async def run_point(cfg: ScaleConfig, backend: Backend, n: int, nodes: int | Non
     log(f"point workers={n} nodes={nodes or '-'}: pinning")
     names = await backend.set_workers(n)
     rundb = events.RunDb(backend.dsn, cfg.run_id, [exp_id], on_fail=backend.on_db_fail)
-    trials = workload.build_trials(exp_id, n=n_trials, workload="cpu", units=cfg.units,
-                                   seed=cfg.seed,
+    trials = workload.build_trials(exp_id, n=n_trials, workload=cfg.workload, units=cfg.units,
+                                   io_ms=cfg.io_ms, seed=cfg.seed,
                                    env=getattr(backend, "marker", None) if cfg.tag_env else None)
-    sub = CampaignConfig(run_id=cfg.run_id, out_dir=cfg.out_dir, trials=n_trials, workload="cpu",
-                         units=cfg.units, seed=cfg.seed, max_attempts=cfg.max_attempts)
+    sub = CampaignConfig(run_id=cfg.run_id, out_dir=cfg.out_dir, trials=n_trials,
+                         workload=cfg.workload, units=cfg.units, seed=cfg.seed,
+                         max_attempts=cfg.max_attempts)
     await submit_trials(sub, backend, exp_id, trials)
-    log(f"  submitted {n_trials} trials ({cfg.units} units each) as {exp_id}")
+    each = f"{cfg.units} units" if cfg.workload == "cpu" else f"{cfg.io_ms} ms wait"
+    log(f"  submitted {n_trials} {cfg.workload} trials ({each} each) as {exp_id}")
     try:
         took = await _drain(rundb, cfg.timeout_s, cfg.poll_s)
     except BaseException:
@@ -129,8 +133,11 @@ async def run_scaling(cfg: ScaleConfig, backend: Backend) -> dict:
         await backend.teardown()
     report.update({"generated_at": utcnow(), "points": points,
                    "config": {**{k: v for k, v in cfg.__dict__.items() if k != "argv"},
-                              "workload": {"kind": "cpu", "units": cfg.units,
-                                           "rounds_per_unit": workload.ROUNDS_PER_UNIT,
+                              "workload": {"kind": cfg.workload,
+                                           **({"units": cfg.units,
+                                               "rounds_per_unit": workload.ROUNDS_PER_UNIT}
+                                              if cfg.workload == "cpu" else
+                                              {"wait_ms": cfg.io_ms}),
                                            "trials_per_worker": cfg.trials_per_worker,
                                            "min_trials": cfg.min_trials}},
                    "correct": all(p["correct"] for p in points)})

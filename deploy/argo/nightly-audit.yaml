@@ -194,6 +194,9 @@ spec:
       - name: BW_S3_SECRET
         valueFrom: {secretKeyRef: {name: breakwater-s3, key: secretKey, optional: true}}
       - {name: DOCKER_HOST, value: "tcp://localhost:2375"}   # the dind sidecar; Terminal-Bench tasks are containers
+      # Own pool: the in-pod workers (--workers) are the only ones with this pod's Docker daemon.
+      # In the default pool the cluster's subprocess workers would claim these trials and fail them.
+      - {name: BW_POOL, value: nightly}
       - {name: HOME, value: /work}
       - {name: BW_HOME, value: /work/bw}
       - {name: BW_DOCKER_CONFIG, value: /work/docker-config}

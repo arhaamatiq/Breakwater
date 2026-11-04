@@ -331,6 +331,12 @@ variable "argo_workflow_service_account" {
 # FIS (fault injection)
 ############################################
 
+variable "enable_fis" {
+  description = "Create the FIS role and experiment templates. false for accounts whose organization policy denies FIS."
+  type        = bool
+  default     = true
+}
+
 variable "fis_spot_interruption_lead_time" {
   description = "ISO-8601 duration between the spot interruption notice and the actual interruption (min PT2M)."
   type        = string

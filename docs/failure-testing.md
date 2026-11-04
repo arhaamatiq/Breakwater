@@ -62,10 +62,13 @@ uv run python -m breakwater.k8sbench scale --backend kind --port-forward \
 local chart the worker runs as PID 1, so `--stall-method node` stops it from
 the kind node's PID namespace directly instead of trying `kubectl exec` first.
 
-AWS (EKS + RDS; the DSN must be reachable from where the harness runs, e.g. a
-host in the VPC or an SSM port-forward to the RDS endpoint; aws CLI credentials
-come from your normal AWS CLI configuration, `--aws-profile`/`--aws-region`
-are passed through):
+AWS (EKS + RDS): `scripts/aws/bench.sh campaign|scale [args]` fills in every
+AWS argument from the Terraform outputs (context, region, RDS instance and
+endpoint, FIS templates, node group) and reaches the private RDS instance from
+this machine through `breakwater-db-proxy` (`scripts/aws/db-proxy.yaml`, a
+socat Deployment) plus `--port-forward`. The DSN comes from the
+`breakwater-db` Secret. aws CLI credentials come from your normal AWS CLI
+configuration (`AWS_PROFILE`). By hand, the equivalent is:
 
 ```bash
 uv run python -m breakwater.k8sbench campaign --backend aws --context <eks-context> \
@@ -79,8 +82,19 @@ uv run python -m breakwater.k8sbench scale --backend aws --context <eks-context>
     --node-scale-cmd "aws eks update-nodegroup-config --cluster-name <c> --nodegroup-name workers --scaling-config minSize={n},maxSize={n},desiredSize={n}"
 ```
 
-`--node-loss-method terminate` (default) terminates the EC2 instance behind
-the chosen node (`spec.providerID`), or `--instance-id`. A schedule can also be
+`--node-loss-method` picks how an AWS node is lost:
+
+- `terminate` (default): `ec2 terminate-instances` on the instance behind the
+  chosen node (`spec.providerID`), or `--instance-id`. EC2 shuts the OS down
+  gracefully, so pods get SIGTERM; with short trials the workers finish or
+  release their work first, and nothing waits out a lease.
+- `force-stop`: `ec2 stop-instances --force`, a power cut with no OS shutdown
+  and no SIGTERM. Trials on the node wait out their lease, which is the
+  recovery path a host failure exercises. The stopped instance and its
+  NotReady Node stay until the node group terminates it (pods there show
+  `Terminating`); delete the Node or terminate the instance before a scaling run.
+- `fis`: start the FIS template (`--fis-node-template`), which terminates one
+  random node of the cluster, the same graceful terminate as above. A schedule can also be
 given explicitly: `--schedule faults.json` with
 `[{"at_s": 30, "fault": "pod_kill", "params": {}}, ...]` (seconds after
 submission).
@@ -100,6 +114,11 @@ for. Specs are byte-identical for the same arguments and `--seed`.
   CPython); no sleeps or I/O, so throughput scales only with real compute. The
   expected digest is precomputed once per unit count and checked by the strict
   verifier.
+- `io` (`scale --workload io`): identical trials that sleep `--io-ms` (2000)
+  and return a digest of (seed, wait), standing in for eval trials that mostly
+  wait on a model API or a container. Throughput then measures the scheduler
+  (claim, lease, artifact store, ledger) rather than node CPUs, which is how
+  worker counts above the cluster's vCPU count are measured.
 - `suite`: built-in suite tasks (`benchmarks/suite.py`), uniform draw.
 - `mix` (campaign default): a suite task with probability `--suite-fraction`
   (0.5), else a CPU task of `--units` x {1,2,4,8} units with weights
@@ -240,14 +259,18 @@ is the harness checkout; the workers run the image named in the environment.
 
 ## Caveats
 
-- kind: every fault type has run against the live cluster
-  (`reports/k8s/campaign-kind-*`, `reports/k8s/scale-kind-*`). AWS: covered by
-  unit tests only (command construction, manifests, provider-id and FIS-target
-  parsing); no AWS run yet.
+- Every fault type except `spot_interruption` has run on both kind and EKS
+  (`reports/k8s/`, summarized in its README). `spot_interruption` is covered by
+  unit tests only: the AWS account used denies spot instances.
 - `worker_stall` needs a non-PID-1 worker for `kubectl exec`; on kind the
-  node-namespace fallback handles PID 1, on EKS it does not. A liveness probe
-  may restart a stalled container before SIGCONT; the report then shows the
-  clear error.
+  node-namespace fallback handles PID 1, on EKS it does not, so the AWS values
+  set `worker.shareProcessNamespace: true` (the pause container is PID 1). A
+  liveness probe may restart a stalled container before SIGCONT; the report
+  then shows the clear error.
+- Recovery is measured from the `fault_injected` event, written before the
+  injecting command runs, so it includes that command's latency: about 2 s for
+  an RDS reboot, about 3.5 s for an EC2 stop, about 5.5 s for Chaos Mesh to
+  apply a partition (the report's `command s` column).
 - kind node loss: a restarted node container can come back with a new IP.
   Worker nodes usually re-register; the control plane is never targeted.
 - A partition drops packets, it does not reset connections: in-flight

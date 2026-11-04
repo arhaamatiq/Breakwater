@@ -42,6 +42,9 @@ spec:
       # SIGTERM: stop claiming, release in-flight trials (requeue with
       # last_error='worker shutdown'), exit within this grace period.
       terminationGracePeriodSeconds: {{ .Values.worker.terminationGracePeriodSeconds }}
+      {{- if .Values.worker.shareProcessNamespace }}
+      shareProcessNamespace: true
+      {{- end }}
       {{- if .Values.waitForSchema.enabled }}
       initContainers:
         {{- include "bw.waitForSchema" (dict "ctx" .) | nindent 8 }}

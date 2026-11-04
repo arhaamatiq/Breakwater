@@ -131,7 +131,7 @@ locals {
       configuration_values = null
     }
     aws-ebs-csi-driver = {
-      role_arn = aws_iam_role.ebs_csi.arn
+      role_arn = null # credentials come from the Pod Identity association (iam.tf)
       # Dynamically provisioned volumes (Prometheus) carry the stack tags, so down.sh can prove none are left.
       configuration_values = jsonencode({
         controller = {
@@ -165,5 +165,6 @@ resource "aws_eks_addon" "compute" {
   depends_on = [
     aws_eks_node_group.workers,
     aws_iam_role_policy_attachment.ebs_csi,
+    aws_eks_pod_identity_association.this, # must exist before the controller pods start
   ]
 }

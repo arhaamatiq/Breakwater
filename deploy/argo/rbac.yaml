@@ -10,9 +10,8 @@ metadata:
   labels:
     app.kubernetes.io/name: breakwater
     app.kubernetes.io/component: nightly-audit
-  # AWS (IRSA): the artifact bucket is reached through this role.
-  # annotations:
-  #   eks.amazonaws.com/role-arn: arn:aws:iam::<account>:role/breakwater-nightly-audit
+  # AWS: the artifact bucket is reached through an EKS Pod Identity association (deploy/terraform/aws/iam.tf);
+  # on clusters that use IRSA instead, annotate eks.amazonaws.com/role-arn here.
 automountServiceAccountToken: true
 ---
 apiVersion: rbac.authorization.k8s.io/v1

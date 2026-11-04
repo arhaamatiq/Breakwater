@@ -105,7 +105,7 @@ name, so install one release per namespace.
 | Job `breakwater-schema` | `python -m breakwater.setup` as a Helm hook (`post-install,pre-upgrade`). It applies `schema.sql` (idempotent) and creates the bucket. |
 | init container `wait-for-schema` | api/worker pods wait in `Init` until the tables exist, instead of crash-looping before the hook has run. |
 | Secret `breakwater-db` (`dsn`) | Created when `db.dsn` is set or the bundled Postgres is enabled. Otherwise the chart expects an existing Secret with that name (e.g. from Terraform). |
-| Secret `breakwater-s3` (`accessKey`, `secretKey`) | Created for MinIO or explicit keys. Absent on AWS (IRSA). There, `BW_S3_KEY`/`BW_S3_SECRET`/`BW_S3_ENDPOINT` are set to empty strings so boto3 uses its default chain and endpoint. |
+| Secret `breakwater-s3` (`accessKey`, `secretKey`) | Created for MinIO or explicit keys. Absent on AWS (EKS Pod Identity). There, `BW_S3_KEY`/`BW_S3_SECRET`/`BW_S3_ENDPOINT` are set to empty strings so boto3 uses its default chain and endpoint. |
 | TriggerAuthentication + ScaledObject `breakwater-worker` | `postgresql` trigger with the contract query. `targetQueryValue = config.workerConcurrency`, polling 5 s, cooldown 60 s, min 1, max `keda.maxReplicas`. The DSN comes from `breakwater-db`. |
 | ServiceMonitor `breakwater-api`, PodMonitor `breakwater-worker` | 5 s scrape of `/metrics`. Relabelling adds `node` (from service discovery) and `component`. |
 | PrometheusRule `breakwater` | Alerts listed below. |
@@ -209,7 +209,8 @@ the registry if that also fails.
 The defaults in `values.yaml` describe a cloud install. Set `image.repository`
 to the ECR repo and `image.tag` to the git SHA. Leave `postgres`/`minio`
 disabled. Provide the DSN, either as `db.dsn` (with `sslmode=require`) or as an
-existing Secret `breakwater-db`. Set `artifacts.url: s3://<bucket>` and put the
-IRSA role on `serviceAccount.annotations`. KEDA and kube-prometheus-stack must
+existing Secret `breakwater-db`. Set `artifacts.url: s3://<bucket>` and give
+the service account an S3 role (Terraform creates an EKS Pod Identity
+association; IRSA via `serviceAccount.annotations` also works). KEDA and kube-prometheus-stack must
 already be installed. If your Prometheus selects ServiceMonitors by label, set
 `monitoring.labels` to match.

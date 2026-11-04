@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS experiments (
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
     priority        INT NOT NULL DEFAULT 0,      -- higher is claimed first
     max_attempts    INT,                         -- as requested at creation (copied to trials)
-    last_claimed_at TIMESTAMPTZ                  -- round-robin tiebreak for the fair claim
+    last_claimed_at TIMESTAMPTZ,                 -- round-robin tiebreak for the fair claim
+    pool            TEXT NOT NULL DEFAULT 'default' -- only workers of this pool claim its trials
 );
 
 CREATE TABLE IF NOT EXISTS trials (
@@ -88,6 +89,7 @@ CREATE TABLE IF NOT EXISTS workers (
 ALTER TABLE experiments ADD COLUMN IF NOT EXISTS priority        INT NOT NULL DEFAULT 0;
 ALTER TABLE experiments ADD COLUMN IF NOT EXISTS max_attempts    INT;
 ALTER TABLE experiments ADD COLUMN IF NOT EXISTS last_claimed_at TIMESTAMPTZ;
+ALTER TABLE experiments ADD COLUMN IF NOT EXISTS pool            TEXT NOT NULL DEFAULT 'default';
 
 ALTER TABLE trials ADD COLUMN IF NOT EXISTS priority    INT NOT NULL DEFAULT 0;
 ALTER TABLE trials ADD COLUMN IF NOT EXISTS lease_epoch BIGINT NOT NULL DEFAULT 0;

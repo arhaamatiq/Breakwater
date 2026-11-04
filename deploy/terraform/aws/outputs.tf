@@ -73,8 +73,8 @@ output "reports_bucket" {
 }
 
 output "workload_role_arn" {
-  description = "IAM role (IRSA) for the Breakwater service account: annotated onto serviceAccount by up.sh."
-  value       = aws_iam_role.irsa["workload"].arn
+  description = "IAM role for the Breakwater service account (EKS Pod Identity association; no annotation needed)."
+  value       = aws_iam_role.workload["workload"].arn
 }
 
 output "workload_service_account" {
@@ -82,8 +82,8 @@ output "workload_service_account" {
 }
 
 output "argo_role_arn" {
-  description = "IAM role (IRSA) for Argo workflow pods and the Argo server."
-  value       = aws_iam_role.irsa["argo"].arn
+  description = "IAM role for Argo workflow pods and the Argo server (EKS Pod Identity associations)."
+  value       = aws_iam_role.workload["argo"].arn
 }
 
 output "argo_workflow_namespaces" {
@@ -115,15 +115,15 @@ output "db_dsn" {
 }
 
 output "fis_role_arn" {
-  value = aws_iam_role.fis.arn
+  value = try(aws_iam_role.fis[0].arn, "")
 }
 
 output "fis_terminate_node_template_id" {
   description = "aws fis start-experiment --experiment-template-id <this>: kill one random worker node."
-  value       = aws_fis_experiment_template.terminate_node.id
+  value       = try(aws_fis_experiment_template.terminate_node[0].id, "")
 }
 
 output "fis_spot_interruption_template_id" {
   description = "Spot interruption notice to one random worker node (needs node_capacity_type = SPOT)."
-  value       = aws_fis_experiment_template.spot_interruption.id
+  value       = try(aws_fis_experiment_template.spot_interruption[0].id, "")
 }

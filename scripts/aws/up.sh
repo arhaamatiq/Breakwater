@@ -241,15 +241,11 @@ install_platform() {
     echo "  workflowNamespaces:"
     # shellcheck disable=SC2086  # intentional word splitting of the comma-separated namespace list
     for ns in ${ARGO_NAMESPACES//,/ }; do echo "    - $ns"; done
+    # No eks.amazonaws.com/role-arn annotations: the IAM role ($ARGO_ROLE) reaches these service accounts
+    # through EKS Pod Identity associations (iam.tf); an IRSA annotation would override them and fail.
     echo "workflow:"
     echo "  serviceAccount:"
     echo "    name: $ARGO_WF_SA"
-    echo "    annotations:"
-    echo "      eks.amazonaws.com/role-arn: $ARGO_ROLE"
-    echo "server:"
-    echo "  serviceAccount:"
-    echo "    annotations:"
-    echo "      eks.amazonaws.com/role-arn: $ARGO_ROLE"
     echo "artifactRepository:"
     echo "  s3:"
     echo "    bucket: $REPORTS_BUCKET"
@@ -271,9 +267,7 @@ image:
   id: "${IMAGE_DIGEST}"
   pullPolicy: ${pull_policy}
 serviceAccount:
-  name: ${WORKLOAD_SA}
-  annotations:
-    eks.amazonaws.com/role-arn: ${WORKLOAD_ROLE}
+  name: ${WORKLOAD_SA}  # IAM role ${WORKLOAD_ROLE} via an EKS Pod Identity association (iam.tf)
 artifacts:
   url: s3://${ARTIFACTS_BUCKET}
 config:
@@ -296,15 +290,34 @@ wait_ready() {
   kc -n breakwater rollout status deployment/breakwater-worker --timeout=10m
   kc -n breakwater wait --for=condition=Ready scaledobject/breakwater-worker --timeout=5m ||
     warn "KEDA ScaledObject breakwater-worker is not Ready yet: kubectl --context $KCTX -n breakwater describe scaledobject breakwater-worker"
-  until kc get --raw "/api/v1/namespaces/breakwater/services/breakwater-api:8400/proxy/readyz" >/dev/null 2>&1; do
+  # Through the Service, from inside the cluster: the EKS control plane cannot reach pod port 8400 (the node
+  # security group only admits it on webhook/kubelet ports), so an API-server proxy request would hang.
+  until kc -n breakwater exec deploy/breakwater-api -- python -c \
+    "import urllib.request; urllib.request.urlopen('http://breakwater-api.breakwater.svc:8400/readyz', timeout=5)" \
+    >/dev/null 2>&1; do
     i=$((i + 1))
     if [ "$i" -ge 30 ]; then
-      warn "breakwater-api /readyz did not answer through the API server proxy within 2 minutes"
+      warn "breakwater-api /readyz did not answer through its Service within 2 minutes"
       return 0
     fi
     sleep 4
   done
   log "breakwater-api /readyz OK"
+}
+
+# Nightly upstream audit (deploy/argo): RBAC, NetworkPolicy and the CronWorkflow, with the image and artifact
+# parameters pointed at this stack (the files' defaults are for kind + MinIO). The audit step runs a privileged
+# docker:dind sidecar, so the namespace must admit privileged pods.
+install_nightly() {
+  log "Argo: nightly audit CronWorkflow (deploy/argo)"
+  kc label namespace breakwater pod-security.kubernetes.io/enforce=privileged --overwrite >/dev/null
+  kc apply -n breakwater -f "$REPO_ROOT/deploy/argo/rbac.yaml" -f "$REPO_ROOT/deploy/argo/network-policy.yaml" >/dev/null
+  sed -e "s|^      value: breakwater:dev\$|      value: \"$ECR_URL:$IMAGE_TAG\"|" \
+    -e "s|^      value: s3://breakwater-artifacts\$|      value: s3://$ARTIFACTS_BUCKET|" \
+    -e "s|^      value: http://breakwater-minio.breakwater.svc:9000\$|      value: \"\"|" \
+    "$REPO_ROOT/deploy/argo/nightly-audit.yaml" >"$GEN_DIR/nightly-audit.yaml"
+  grep -q "$ECR_URL:$IMAGE_TAG" "$GEN_DIR/nightly-audit.yaml" || die "could not set the nightly-audit image parameter"
+  kc apply -n breakwater -f "$GEN_DIR/nightly-audit.yaml" >/dev/null
 }
 
 print_summary() {
@@ -423,4 +436,5 @@ bootstrap_cluster
 install_platform
 install_breakwater
 wait_ready
+install_nightly
 print_summary

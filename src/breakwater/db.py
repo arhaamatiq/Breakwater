@@ -63,20 +63,23 @@ async def apply_schema(conn: asyncpg.Connection) -> None:
 # ---------------------------------------------------------------- experiments
 
 async def create_experiment(pool, experiment_id: str, name: str, spec: dict, trials: list[dict],
-                            priority: int = 0, max_attempts: int | None = None) -> int:
+                            priority: int = 0, max_attempts: int | None = None,
+                            worker_pool: str | None = None) -> int:
     """Insert experiment + its trials atomically. trial dicts: {trial_id, task_id, replicate, spec}
     (+ optional trace_context). priority: higher is served first (strict). max_attempts:
-    claims before a trial is marked failed; defaults to BW_MAX_ATTEMPTS. With tracing on
+    claims before a trial is marked failed; defaults to BW_MAX_ATTEMPTS. worker_pool: only
+    workers of this pool claim the trials; defaults to BW_POOL. With tracing on
     (BW_TRACING=1) each trial gets a `trial.enqueue` span, the root of its trace; its
     traceparent is stored in trials.trace_context for workers to continue."""
     max_attempts = max_attempts or CFG.max_attempts
+    worker_pool = worker_pool or CFG.pool
     with tracing.enqueue_spans(experiment_id, trials) as tps:
         async with pool.acquire() as conn:
             async with conn.transaction():
                 await conn.execute(
-                    """INSERT INTO experiments (experiment_id, name, spec, priority, max_attempts)
-                       VALUES ($1,$2,$3,$4,$5)""",
-                    experiment_id, name, spec, priority, max_attempts)
+                    """INSERT INTO experiments (experiment_id, name, spec, priority, max_attempts, pool)
+                       VALUES ($1,$2,$3,$4,$5,$6)""",
+                    experiment_id, name, spec, priority, max_attempts, worker_pool)
                 await conn.executemany(
                     """INSERT INTO trials (trial_id, experiment_id, task_id, replicate, spec,
                                            max_attempts, priority, trace_context)
@@ -86,7 +89,7 @@ async def create_experiment(pool, experiment_id: str, name: str, spec: dict, tri
                      for t, tp in zip(trials, tps)])
                 await record_event(conn, "experiment_created", experiment_id=experiment_id,
                                    payload={"n_trials": len(trials), "priority": priority,
-                                            "max_attempts": max_attempts})
+                                            "max_attempts": max_attempts, "pool": worker_pool})
     return len(trials)
 
 
@@ -99,6 +102,7 @@ async def create_experiment(pool, experiment_id: str, name: str, spec: dict, tri
 #      end up holding every worker (each claim pins a worker for its duration);
 #      ordering by running count hands each freed worker to whoever has least.
 #   3. least recently claimed (round-robin tiebreak; never-claimed first)
+# Only experiments of the claiming worker's pool ($1) are candidates.
 # The recursive CTE is a loose index scan over idx_trials_fair: one index probe
 # per distinct (priority, experiment) with queued work, never a scan of the
 # queue. Everything else is a per-candidate probe: Postgres estimates a
@@ -120,7 +124,7 @@ SELECT a.priority, a.experiment_id, e.last_claimed_at,
         WHERE r.state = 'running' AND r.experiment_id = a.experiment_id) AS running
 FROM active a CROSS JOIN LATERAL (
     SELECT last_claimed_at, created_at FROM experiments x
-    WHERE x.experiment_id = a.experiment_id LIMIT 1) e
+    WHERE x.experiment_id = a.experiment_id AND x.pool = $1 LIMIT 1) e
 ORDER BY a.priority DESC, running, e.last_claimed_at NULLS FIRST, e.created_at, a.experiment_id
 """
 
@@ -176,8 +180,9 @@ CLAIM_SQL_SHARED = _CLAIM_TEMPLATE.format(exp_lock="""WHERE experiment_id = $3
 
 
 async def claim_trial(pool, worker_id: str, lease_seconds: float | None = None, *,
-                      node_name: str | None = None):
-    """Claim the next trial under the fair policy. Returns the trial row (including
+                      node_name: str | None = None, worker_pool: str | None = None):
+    """Claim the next trial of `worker_pool` (default BW_POOL) under the fair policy.
+    Returns the trial row (including
     the `lease_epoch` fencing token the caller must present later) or None.
     The row also carries created_at, claimed_at (database clock), trace_context and
     requeued_at: when reap/release last requeued it (NULL on a first claim); the
@@ -185,7 +190,7 @@ async def claim_trial(pool, worker_id: str, lease_seconds: float | None = None, 
     lease = CFG.lease_seconds if lease_seconds is None else lease_seconds
     claimed_payload = {"node_name": node_name} if node_name else {}
     async with pool.acquire() as conn:
-        candidates = await conn.fetch(CANDIDATES_SQL)
+        candidates = await conn.fetch(CANDIDATES_SQL, worker_pool or CFG.pool)
         for sql in (CLAIM_SQL_FANOUT, CLAIM_SQL_SHARED):
             for c in candidates:
                 args = [worker_id, lease, c["experiment_id"], c["priority"]]

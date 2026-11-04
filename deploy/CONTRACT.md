@@ -23,9 +23,10 @@ The API runs 2+ replicas; exactly one reaper is active at a time
 |---|---|---|
 | `BW_DSN` | from Secret `breakwater-db` key `dsn` | Postgres DSN |
 | `BW_ARTIFACTS` | `s3://<bucket>` | artifact store |
-| `BW_S3_ENDPOINT` | MinIO URL locally; empty on AWS (default endpoint, IRSA creds) | |
+| `BW_S3_ENDPOINT` | MinIO URL locally; empty on AWS (default endpoint, EKS Pod Identity creds) | |
 | `BW_S3_KEY` / `BW_S3_SECRET` | MinIO creds locally; empty on AWS | empty = boto3 default chain |
 | `BW_EXECUTOR` | `subprocess` | `docker` (default, local dev) or `subprocess` (pod is the sandbox) |
+| `BW_POOL` | `default` | worker pool: experiments a process creates land in it, its workers claim only from it (the nightly audit runs its container trials in pool `nightly`) |
 | `BW_WORKER_CONCURRENCY` | `1` | trial slots per worker pod; 1 pod = 1 worker |
 | `BW_LEASE_SECONDS` / `BW_HEARTBEAT_SECONDS` / `BW_REAPER_INTERVAL` | `6` / `2` / `1` | failure-test settings |
 | `BW_METRICS_PORT` | `9100` | worker metrics port |
@@ -89,7 +90,8 @@ Labels: `app.kubernetes.io/name=breakwater`, `app.kubernetes.io/component=api|wo
 ## Autoscaling (KEDA)
 
 ScaledObject on `breakwater-worker`, `postgresql` trigger,
-query `SELECT count(*) FROM trials WHERE state IN ('queued','running')`,
+query `SELECT count(*) FROM trials t JOIN experiments e USING (experiment_id) WHERE t.state IN ('queued','running') AND e.pool = 'default'`
+(the fleet's own pool only, see `BW_POOL`),
 `targetQueryValue` = `BW_WORKER_CONCURRENCY`, min 1, max from values (64 local cap 12),
 `pollingInterval` 5 s, `cooldownPeriod` 60 s. DSN via TriggerAuthentication from
 Secret `breakwater-db`.
