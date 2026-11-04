@@ -1,0 +1,83 @@
+{
+  "run_id": "td-20261104-134818-400e",
+  "generated_at": "2026-11-04T13:50:27+0000",
+  "base": {
+    "label": "base",
+    "ref": "739cdddc29b94c4fd082cfb62218c34a48a3a174",
+    "commit": "739cdddc29b94c4fd082cfb62218c34a48a3a174",
+    "repo": "https://github.com/harbor-framework/terminal-bench",
+    "tasks_dir": null
+  },
+  "head": {
+    "label": "head",
+    "ref": "73d6279f91eb773bd51af2e2572a6fa044342e7a",
+    "commit": "73d6279f91eb773bd51af2e2572a6fa044342e7a",
+    "repo": "https://github.com/harbor-framework/terminal-bench",
+    "tasks_dir": null
+  },
+  "config": {
+    "repeats": 1,
+    "max_repeats": 5,
+    "corpus": [
+      "reference",
+      "noop",
+      "degenerate"
+    ],
+    "max_files": 8,
+    "max_ast_per_file": 6,
+    "max_ast_files": 3,
+    "metrics": {},
+    "network": null,
+    "solve_from": "base",
+    "solve_timeout_cap": null,
+    "trial_timeout": 21600,
+    "priority": 0,
+    "prune_images": true,
+    "fixtures": [],
+    "solution_fixtures": [],
+    "imports": [],
+    "bundles": [],
+    "epoch": null,
+    "id_scheme": "v2",
+    "platform": null
+  },
+  "tasks": [
+    {
+      "task": "distributed-dedup",
+      "base": {
+        "label": "base",
+        "commit": "739cdddc29b94c4fd082cfb62218c34a48a3a174",
+        "repo": "https://github.com/harbor-framework/terminal-bench",
+        "path": "/work/bw/tasks/739cdddc29b94c4f/distributed-dedup",
+        "task_version": "2.3.0",
+        "verifier_digest": "f87e524e8500f8aa0ff85b2fae9931101b679063a167aebc38a1c83860749909"
+      },
+      "head": {
+        "label": "head",
+        "commit": "73d6279f91eb773bd51af2e2572a6fa044342e7a",
+        "repo": "https://github.com/harbor-framework/terminal-bench",
+        "path": "/work/bw/tasks/73d6279f91eb773b/distributed-dedup",
+        "task_version": "2.4.0",
+        "verifier_digest": "f0670d4cdd10b6f17bdacfa6be45d8352022b7bfac66085d2a874199d292291c"
+      },
+      "verifier_changed": true,
+      "artifact_contract_changed": false,
+      "check_inventory": {
+        "base": 13,
+        "head": 13,
+        "removed": [],
+        "added": []
+      },
+      "notes": [
+        "reference solve produced no bundle; corpus is empty"
+      ],
+      "bundles": []
+    }
+  ],
+  "nightly": {
+    "requested": [
+      "distributed-dedup"
+    ],
+    "skipped": []
+  }
+}

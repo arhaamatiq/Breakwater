@@ -1,0 +1,48 @@
+{
+  "all_changed": false,
+  "base_sha": "739cdddc29b94c4fd082cfb62218c34a48a3a174",
+  "branch": "main",
+  "changed": true,
+  "changes": [
+    {
+      "files": 8,
+      "selection": "audit",
+      "status": "modified",
+      "task": "distributed-dedup",
+      "verifier_touched": true
+    },
+    {
+      "files": 3,
+      "selection": "over the --max-tasks cap (1)",
+      "status": "modified",
+      "task": "freecad-platform-drawing",
+      "verifier_touched": true
+    },
+    {
+      "files": 3,
+      "selection": "over the --max-tasks cap (1)",
+      "status": "modified",
+      "task": "music-harmony",
+      "verifier_touched": true
+    },
+    {
+      "files": 9,
+      "selection": "over the --max-tasks cap (1)",
+      "status": "modified",
+      "task": "vba-userform-port",
+      "verifier_touched": true
+    }
+  ],
+  "date": "2026-11-04",
+  "head_sha": "73d6279f91eb773bd51af2e2572a6fa044342e7a",
+  "max_tasks": 1,
+  "mode": "audit",
+  "notes": [],
+  "repo": "https://github.com/harbor-framework/terminal-bench",
+  "run_key": "2026-11-04-73d6279f91eb",
+  "state_sha": "73d6279f91eb773bd51af2e2572a6fa044342e7a",
+  "tasks": [
+    "distributed-dedup"
+  ],
+  "version": 1
+}
