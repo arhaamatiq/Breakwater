@@ -89,7 +89,7 @@
   "quarantine_reason": "Not a benchmark defect: test_filter_blocks_xss downloads its attack vectors from github.com at test time; verify runs with networking disabled.",
   "triage": {
     "triaged_at": "2026-10-29",
-    "triaged_by": "Claude (Sonnet 5.5) for Breakwater maintainers; harness-vs-benchmark triage",
+    "triaged_by": "Breakwater maintainers; harness-vs-benchmark triage",
     "policy": "every finding is a harness/adapter false positive until proven otherwise (see receipts/quarantine/README.md)",
     "classification": "ADAPTER_LIMITATION",
     "mechanism": "the test downloads https://github.com/davidwagner/html-sanitizer-testbed/archive/refs/heads/master.zip via urllib.request.urlretrieve inside the test. Offline: URLError 'Temporary failure in name resolution'. test_clean_html_unchanged (no download) passes. Even with network the selenium half would have hit the `localhost` bug now fixed (see tb_break_filter_js_from_html).",

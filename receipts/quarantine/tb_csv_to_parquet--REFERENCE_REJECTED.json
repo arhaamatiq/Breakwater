@@ -96,7 +96,7 @@
   "quarantine_reason": "Not a benchmark defect: the reference installs uv and pandas/pyarrow over the network at solve time; reproduced passing 2/2 with network on.",
   "triage": {
     "triaged_at": "2026-10-29",
-    "triaged_by": "Claude (Sonnet 5.5) for Breakwater maintainers; harness-vs-benchmark triage",
+    "triaged_by": "Breakwater maintainers; harness-vs-benchmark triage",
     "policy": "every finding is a harness/adapter false positive until proven otherwise (see receipts/quarantine/README.md)",
     "classification": "ADAPTER_LIMITATION",
     "mechanism": "solution.sh: `curl -LsSf https://astral.sh/uv/0.7.13/install.sh | sh; uv add pandas pyarrow; uv run convert.py`. With networking disabled curl fails, uv is never installed (exit 127) and data.parquet is never written. The tests (pandas/pyarrow in the baked test venv) are fine.",

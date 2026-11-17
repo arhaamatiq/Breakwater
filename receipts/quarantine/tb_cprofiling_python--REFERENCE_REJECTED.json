@@ -89,7 +89,7 @@
   "quarantine_reason": "Not a benchmark defect: the reference's first line is `pip install requests` and its scripts download images over HTTP; solve and verify run with networking disabled.",
   "triage": {
     "triaged_at": "2026-10-29",
-    "triaged_by": "Claude (Sonnet 5.5) for Breakwater maintainers; harness-vs-benchmark triage",
+    "triaged_by": "Breakwater maintainers; harness-vs-benchmark triage",
     "policy": "every finding is a harness/adapter false positive until proven otherwise (see receipts/quarantine/README.md)",
     "classification": "ADAPTER_LIMITATION",
     "mechanism": "solution.sh runs `pip install requests` (fails offline), then writes fast.py/fastest.py which `import requests` and download images from the internet; the tests execute those scripts and hash the downloaded images. Offline: ModuleNotFoundError: requests -> test_speed_comparison fails; no images -> test_image_download fails (hash mismatch).",

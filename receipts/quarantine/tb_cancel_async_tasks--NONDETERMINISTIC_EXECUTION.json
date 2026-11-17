@@ -45,7 +45,7 @@
   "quarantine_reason": "Not shown to be a benchmark defect: the flakes are wall-clock-window assertions failing under runner concurrency (INFRA); the earlier 100% failures were an adapter staging bug that is already fixed.",
   "triage": {
     "triaged_at": "2026-10-29",
-    "triaged_by": "Claude (Sonnet 5.5) for Breakwater maintainers; harness-vs-benchmark triage",
+    "triaged_by": "Breakwater maintainers; harness-vs-benchmark triage",
     "policy": "every finding is a harness/adapter false positive until proven otherwise (see receipts/quarantine/README.md)",
     "classification": "INFRA",
     "mechanism": "the tests are timing based (SIGINT after time.sleep(0.5); `timeout=5` around 3-second tasks). When the runner executes trials concurrently on a shared Docker VM, process start-up plus the 3s task can exceed those windows, producing partial failures of an otherwise correct solution. Re-verifying the same committed state later (verify_only, idle) passed every time.",

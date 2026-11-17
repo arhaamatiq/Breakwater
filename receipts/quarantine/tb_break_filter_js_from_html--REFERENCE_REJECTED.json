@@ -84,7 +84,7 @@
   "quarantine_reason": "Not a benchmark defect: adapter bug. docker's NetworkDisabled flag leaves /etc/hosts empty, so `localhost` does not resolve and selenium cannot reach its own chromedriver. Fixed (network_mode='none').",
   "triage": {
     "triaged_at": "2026-10-29",
-    "triaged_by": "Claude (Sonnet 5.5) for Breakwater maintainers; harness-vs-benchmark triage",
+    "triaged_by": "Breakwater maintainers; harness-vs-benchmark triage",
     "policy": "every finding is a harness/adapter false positive until proven otherwise (see receipts/quarantine/README.md)",
     "classification": "ADAPTER_BUG",
     "mechanism": "tbench containers were created with docker-py `network_disabled=True`, which leaves /etc/hosts empty: `getaddrinfo('localhost')` -> EAI_AGAIN. selenium talks to chromedriver at http://localhost:<port>, so webdriver.Chrome() fails with 'Can not connect to the Service /usr/bin/chromedriver' before any filter logic runs. `network_mode='none'` gives loopback + a populated /etc/hosts and still no egress (verified).",

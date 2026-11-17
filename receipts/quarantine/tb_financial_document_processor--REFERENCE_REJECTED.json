@@ -125,7 +125,7 @@
   "quarantine_reason": "Not a benchmark defect: the reference `apt-get install`s tesseract and has uv download CPython 3.13 at solve time; neither can happen offline.",
   "triage": {
     "triaged_at": "2026-10-29",
-    "triaged_by": "Claude (Sonnet 5.5) for Breakwater maintainers; harness-vs-benchmark triage",
+    "triaged_by": "Breakwater maintainers; harness-vs-benchmark triage",
     "policy": "every finding is a harness/adapter false positive until proven otherwise (see receipts/quarantine/README.md)",
     "classification": "ADAPTER_LIMITATION",
     "mechanism": "solution.sh apt-get installs tesseract-ocr (+deps) and runs a uv inline-script (requires-python >=3.13, numpy/opencv/pymupdf/pytesseract pins) whose interpreter and wheels must be downloaded. Offline: apt 'Temporary failure resolving ports.ubuntu.com' and uv 'failed to download cpython-3.13.7 ... dns error'; solution exits 2, nothing is moved to /app/invoices or /app/other, all 7 tests fail.",

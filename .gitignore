@@ -3,7 +3,6 @@ __pycache__/
 *.pyc
 logs/
 external/
-.claude/
 dist/
 *.egg-info/
 reports/conformance/harbor-jobs/

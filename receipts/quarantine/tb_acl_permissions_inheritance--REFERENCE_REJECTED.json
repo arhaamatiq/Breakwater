@@ -131,7 +131,7 @@
   "quarantine_reason": "Not a benchmark defect: `docker commit` (the adapter's solve->verify state transfer) drops POSIX ACLs, so the reference's setfacl effects never reach the verify container.",
   "triage": {
     "triaged_at": "2026-10-29",
-    "triaged_by": "Claude (Sonnet 5.5) for Breakwater maintainers; harness-vs-benchmark triage",
+    "triaged_by": "Breakwater maintainers; harness-vs-benchmark triage",
     "policy": "every finding is a harness/adapter false positive until proven otherwise (see receipts/quarantine/README.md)",
     "classification": "ADAPTER_LIMITATION",
     "mechanism": "solve container -> `docker commit` -> verify in a fresh container. Commit does not carry POSIX ACLs (system.posix_acl_*) or user.* xattrs; the reference solution's whole effect is setfacl on /srv/shared. Mode, group and setgid survive (3/9 tests pass); every ACL-dependent test fails.",

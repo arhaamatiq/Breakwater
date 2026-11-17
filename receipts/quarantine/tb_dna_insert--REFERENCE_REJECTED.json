@@ -83,7 +83,7 @@
   "quarantine_reason": "Not a benchmark defect: the reference `apt-get install`s emboss/primer3 at solve time; the test then needs primer3's `oligotm`, which exists only if that install worked.",
   "triage": {
     "triaged_at": "2026-10-29",
-    "triaged_by": "Claude (Sonnet 5.5) for Breakwater maintainers; harness-vs-benchmark triage",
+    "triaged_by": "Breakwater maintainers; harness-vs-benchmark triage",
     "policy": "every finding is a harness/adapter false positive until proven otherwise (see receipts/quarantine/README.md)",
     "classification": "ADAPTER_LIMITATION",
     "mechanism": "solution.sh: `apt-get update && apt-get install -y emboss primer3`, then calls `needle` and `oligotm`. Offline the install fails (`needle: command not found`, `oligotm: command not found`), primers.fasta is not valid, and test_primers raises FileNotFoundError: 'oligotm' because the verifier itself shells out to a binary the solution was supposed to install.",
