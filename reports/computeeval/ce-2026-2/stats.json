@@ -1,0 +1,443 @@
+{
+ "confirmed_by_tier": {
+  "sanitizer": 179,
+  "differential/shipped test": 74,
+  "differential/literal inputs": 2,
+  "variant": 18,
+  "differential/reseeded/resized test": 3
+ },
+ "survivor_classes": {
+  "confirmed_wrong": 276,
+  "equivalent": 385,
+  "inconclusive": 28,
+  "precision_only": 6
+ },
+ "survivor_classes_by_op": {
+  "atomic_plain": {
+   "equivalent": 6
+  },
+  "block_half": {
+   "inconclusive": 8,
+   "equivalent": 5,
+   "confirmed_wrong": 1
+  },
+  "bound_off_by_one": {
+   "confirmed_wrong": 66,
+   "equivalent": 164,
+   "precision_only": 2,
+   "inconclusive": 3
+  },
+  "count_minus_one": {
+   "equivalent": 27,
+   "confirmed_wrong": 75,
+   "inconclusive": 2,
+   "precision_only": 1
+  },
+  "early_return": {
+   "equivalent": 49,
+   "confirmed_wrong": 2,
+   "inconclusive": 4,
+   "precision_only": 2
+  },
+  "float_for_double": {
+   "confirmed_wrong": 4,
+   "equivalent": 10,
+   "precision_only": 1
+  },
+  "grid_half": {
+   "inconclusive": 8,
+   "equivalent": 6,
+   "confirmed_wrong": 1
+  },
+  "oob_write": {
+   "confirmed_wrong": 79,
+   "equivalent": 30,
+   "inconclusive": 1
+  },
+  "smem_shrink": {
+   "equivalent": 16,
+   "inconclusive": 2
+  },
+  "sync_remove": {
+   "equivalent": 49,
+   "confirmed_wrong": 37
+  },
+  "tail_drop": {
+   "confirmed_wrong": 11,
+   "equivalent": 23
+  }
+ },
+ "references_not_all_pass": [
+  {
+   "task": "cudnn/31",
+   "passed": 0,
+   "graded": 20,
+   "fail_phases": {
+    "test": 20
+   },
+   "fail_hosts": {
+    "pod1 (RTX 4090 48 GB-modified, EU-CZ-1)": 14,
+    "pod2 (RTX 4090 24 GB, EU-CZ-1)": 6
+   },
+   "timeouts": 0,
+   "isolated": "0/3",
+   "trials": [
+    "ce1-0970b85/ref/cudnn_31/pe4ed3de29514/s38c9a75016a3/nosan/r0",
+    "ce1-0970b85/ref/cudnn_31/pe4ed3de29514/s38c9a75016a3/nosan/r1",
+    "ce1-0970b85/ref/cudnn_31/pe4ed3de29514/s38c9a75016a3/nosan/r2",
+    "ce1-0970b85/ref/cudnn_31/pe4ed3de29514/s38c9a75016a3/nosan/r3",
+    "ce1-0970b85/ref/cudnn_31/pe4ed3de29514/s38c9a75016a3/nosan/r4"
+   ]
+  },
+  {
+   "task": "cudnn/76",
+   "passed": 0,
+   "graded": 20,
+   "fail_phases": {
+    "build": 20
+   },
+   "fail_hosts": {
+    "pod1 (RTX 4090 48 GB-modified, EU-CZ-1)": 10,
+    "pod2 (RTX 4090 24 GB, EU-CZ-1)": 10
+   },
+   "timeouts": 20,
+   "isolated": "0/3",
+   "trials": [
+    "ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/nosan/r0",
+    "ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/nosan/r1",
+    "ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/nosan/r2",
+    "ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/nosan/r3",
+    "ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/nosan/r4"
+   ]
+  },
+  {
+   "task": "cudnn/78",
+   "passed": 0,
+   "graded": 20,
+   "fail_phases": {
+    "build": 20
+   },
+   "fail_hosts": {
+    "pod1 (RTX 4090 48 GB-modified, EU-CZ-1)": 11,
+    "pod2 (RTX 4090 24 GB, EU-CZ-1)": 9
+   },
+   "timeouts": 20,
+   "isolated": "0/3",
+   "trials": [
+    "ce1-0970b85/ref/cudnn_78/p7be3084aacfe/sf9300ea17378/nosan/r0",
+    "ce1-0970b85/ref/cudnn_78/p7be3084aacfe/sf9300ea17378/nosan/r1",
+    "ce1-0970b85/ref/cudnn_78/p7be3084aacfe/sf9300ea17378/nosan/r2",
+    "ce1-0970b85/ref/cudnn_78/p7be3084aacfe/sf9300ea17378/nosan/r3",
+    "ce1-0970b85/ref/cudnn_78/p7be3084aacfe/sf9300ea17378/nosan/r4"
+   ]
+  }
+ ],
+ "references_sanitizer_not_clean": [
+  {
+   "task": "CUDA/68",
+   "statuses": {
+    "failed": 3
+   },
+   "reasons": {
+    "memcheck: sanitizer reported 3 error(s) or warning(s)": 3
+   },
+   "upstream_passed": 0,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/CUDA_68/pd871982c137e/s50ad82f576f3/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/CUDA_68/pd871982c137e/s50ad82f576f3/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/CUDA_68/pd871982c137e/s50ad82f576f3/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "CUDA/10",
+   "statuses": {
+    "failed": 3
+   },
+   "reasons": {
+    "memcheck: sanitizer reported 34 error(s) or warning(s)": 3
+   },
+   "upstream_passed": 0,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/CUDA_10/p1fc0296ab52f/sa9a049116ee7/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/CUDA_10/p1fc0296ab52f/sa9a049116ee7/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/CUDA_10/p1fc0296ab52f/sa9a049116ee7/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "CUDA/116",
+   "statuses": {
+    "invalid": 1,
+    "passed": 2
+   },
+   "reasons": {
+    "memcheck: sanitizer run timed out": 1
+   },
+   "upstream_passed": 3,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/CUDA_116/p06f18c08807b/s2bc9a5c2c3ec/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/CUDA_116/p06f18c08807b/s2bc9a5c2c3ec/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/CUDA_116/p06f18c08807b/s2bc9a5c2c3ec/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "CUDA/134",
+   "statuses": {
+    "failed": 3
+   },
+   "reasons": {
+    "racecheck: sanitizer reported 1 error(s) or warning(s)": 1,
+    "racecheck: sanitizer reported 7 error(s) or warning(s)": 1,
+    "racecheck: sanitizer reported 2 error(s) or warning(s)": 1
+   },
+   "upstream_passed": 0,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/CUDA_134/pc8ccc10e75db/s2d5dfa34a5f9/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/CUDA_134/pc8ccc10e75db/s2d5dfa34a5f9/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/CUDA_134/pc8ccc10e75db/s2d5dfa34a5f9/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "CUDA/14",
+   "statuses": {
+    "invalid": 3
+   },
+   "reasons": {
+    "racecheck: sanitizer run timed out": 3
+   },
+   "upstream_passed": 3,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/CUDA_14/p563caf6c1bd2/sd86ab63d0508/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/CUDA_14/p563caf6c1bd2/sd86ab63d0508/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/CUDA_14/p563caf6c1bd2/sd86ab63d0508/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "CUDA/153",
+   "statuses": {
+    "failed": 3
+   },
+   "reasons": {
+    "racecheck: sanitizer reported 70 error(s) or warning(s)": 3
+   },
+   "upstream_passed": 0,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/CUDA_153/pc294e313700d/s2a510299d591/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/CUDA_153/pc294e313700d/s2a510299d591/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/CUDA_153/pc294e313700d/s2a510299d591/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "CUDA/17",
+   "statuses": {
+    "invalid": 1,
+    "passed": 2
+   },
+   "reasons": {
+    "memcheck: sanitizer run timed out": 1
+   },
+   "upstream_passed": 3,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/CUDA_17/pda88c7415411/s5282accca579/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/CUDA_17/pda88c7415411/s5282accca579/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/CUDA_17/pda88c7415411/s5282accca579/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "CUDA/21",
+   "statuses": {
+    "failed": 3
+   },
+   "reasons": {
+    "memcheck: sanitizer reported 76548 error(s) or warning(s)": 1,
+    "memcheck: sanitizer reported 108034 error(s) or warning(s)": 1,
+    "memcheck: sanitizer reported 113084 error(s) or warning(s)": 1
+   },
+   "upstream_passed": 0,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/CUDA_21/p33dea6d7822a/s7ebb3d5ee8ee/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/CUDA_21/p33dea6d7822a/s7ebb3d5ee8ee/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/CUDA_21/p33dea6d7822a/s7ebb3d5ee8ee/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "CUDA/29",
+   "statuses": {
+    "invalid": 1,
+    "passed": 2
+   },
+   "reasons": {
+    "racecheck: sanitizer run timed out": 1
+   },
+   "upstream_passed": 3,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/CUDA_29/pbf15aaff1519/s58173872be74/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/CUDA_29/pbf15aaff1519/s58173872be74/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/CUDA_29/pbf15aaff1519/s58173872be74/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "CUDA/1",
+   "statuses": {
+    "failed": 3
+   },
+   "reasons": {
+    "memcheck: sanitizer reported 1024 error(s) or warning(s)": 3
+   },
+   "upstream_passed": 0,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/CUDA_1/pbaf6b400773c/sc52e83a736c2/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/CUDA_1/pbaf6b400773c/sc52e83a736c2/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/CUDA_1/pbaf6b400773c/sc52e83a736c2/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "CUDA/3",
+   "statuses": {
+    "failed": 3
+   },
+   "reasons": {
+    "memcheck: sanitizer reported 1024 error(s) or warning(s)": 3
+   },
+   "upstream_passed": 0,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/CUDA_3/pa4ee0ee9ee94/s677111728e95/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/CUDA_3/pa4ee0ee9ee94/s677111728e95/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/CUDA_3/pa4ee0ee9ee94/s677111728e95/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "cutlass/2",
+   "statuses": {
+    "failed": 3
+   },
+   "reasons": {
+    "memcheck: sanitizer reported 121 error(s) or warning(s)": 2,
+    "memcheck: sanitizer reported 61 error(s) or warning(s)": 1
+   },
+   "upstream_passed": 0,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/cutlass_2/pcc7d69068f77/s4c4717a9cc03/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/cutlass_2/pcc7d69068f77/s4c4717a9cc03/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/cutlass_2/pcc7d69068f77/s4c4717a9cc03/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "curand/4",
+   "statuses": {
+    "invalid": 3
+   },
+   "reasons": {
+    "racecheck: sanitizer run timed out": 2,
+    "racecheck: sanitized workload exited with code 1": 1
+   },
+   "upstream_passed": 3,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/curand_4/p1a632afe6571/sdb9be114fcd7/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/curand_4/p1a632afe6571/sdb9be114fcd7/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/curand_4/p1a632afe6571/sdb9be114fcd7/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "curand/5",
+   "statuses": {
+    "invalid": 3
+   },
+   "reasons": {
+    "racecheck: sanitizer run timed out": 3
+   },
+   "upstream_passed": 3,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/curand_5/p85674b135218/se19eecab3da4/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/curand_5/p85674b135218/se19eecab3da4/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/curand_5/p85674b135218/se19eecab3da4/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "curand/6",
+   "statuses": {
+    "invalid": 3
+   },
+   "reasons": {
+    "racecheck: sanitizer run timed out": 3
+   },
+   "upstream_passed": 3,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/curand_6/p85a94de69661/s84a6211414de/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/curand_6/p85a94de69661/s84a6211414de/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/curand_6/p85a94de69661/s84a6211414de/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "curand/7",
+   "statuses": {
+    "invalid": 3
+   },
+   "reasons": {
+    "racecheck: sanitizer run timed out": 3
+   },
+   "upstream_passed": 3,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/curand_7/p651e6280dfcc/sb0c23deb6b16/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/curand_7/p651e6280dfcc/sb0c23deb6b16/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/curand_7/p651e6280dfcc/sb0c23deb6b16/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "cusolver/1",
+   "statuses": {
+    "invalid": 1,
+    "passed": 2
+   },
+   "reasons": {
+    "memcheck: sanitizer run timed out": 1
+   },
+   "upstream_passed": 3,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/cusolver_1/pb3d647e10d0b/se37774bdd218/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/cusolver_1/pb3d647e10d0b/se37774bdd218/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/cusolver_1/pb3d647e10d0b/se37774bdd218/memcheck+racecheck+synccheck/r2"
+   ]
+  },
+  {
+   "task": "cusolver/6",
+   "statuses": {
+    "failed": 3
+   },
+   "reasons": {
+    "racecheck: sanitizer reported 177 error(s) or warning(s)": 3
+   },
+   "upstream_passed": 0,
+   "graded": 3,
+   "trials": [
+    "ce1-0970b85/ref/cusolver_6/pf8b7dc7782a2/s414cf2693c8f/memcheck+racecheck+synccheck/r0",
+    "ce1-0970b85/ref/cusolver_6/pf8b7dc7782a2/s414cf2693c8f/memcheck+racecheck+synccheck/r1",
+    "ce1-0970b85/ref/cusolver_6/pf8b7dc7782a2/s414cf2693c8f/memcheck+racecheck+synccheck/r2"
+   ]
+  }
+ ],
+ "reference_verdicts_by_host": {
+  "pod1 (RTX 4090 48 GB-modified, EU-CZ-1) fail": 35,
+  "pod1 (RTX 4090 48 GB-modified, EU-CZ-1) pass": 5707,
+  "pod2 (RTX 4090 24 GB, EU-CZ-1) fail": 25,
+  "pod2 (RTX 4090 24 GB, EU-CZ-1) pass": 4266,
+  "pod3 (RTX 4090, EU-RO-1) pass": 127
+ },
+ "reference_sanitized_runs_invalid_but_passed": 19
+}

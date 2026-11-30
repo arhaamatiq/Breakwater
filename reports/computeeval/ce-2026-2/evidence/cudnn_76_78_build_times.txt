@@ -1,0 +1,3 @@
+graders running: 1 nproc=4
+cudnn_76 build exit=0 ms=121370
+cudnn_78 build exit=0 ms=124452

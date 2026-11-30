@@ -1,0 +1,41 @@
+172 solutions, 6 groups
+    "cccl",
+    "cublas",
+    "cuda-kernels",
+    "cuda-runtime",
+    "cudnn",
+    "mathlibs"
+  ],
+  "metrics_by_group": {
+    "cublas": {
+      "skipped": 0.0,
+      "evaluated_problem_count": 46,
+      "pass@1": 1.0
+    },
+    "cccl": {
+      "skipped": 0.0,
+      "evaluated_problem_count": 7,
+      "pass@1": 1.0
+    },
+    "cuda-kernels": {
+      "skipped": 0.0,
+      "evaluated_problem_count": 80,
+      "pass@1": 0.9875
+    },
+    "cuda-runtime": {
+      "skipped": 0.0,
+      "evaluated_problem_count": 13,
+      "pass@1": 1.0
+    },
+    "cudnn": {
+      "skipped": 0.0,
+      "evaluated_problem_count": 2,
+      "pass@1": 1.0
+    },
+    "mathlibs": {
+      "skipped": 0.0,
+      "evaluated_problem_count": 24,
+      "pass@1": 1.0
+    }
+  }
+}

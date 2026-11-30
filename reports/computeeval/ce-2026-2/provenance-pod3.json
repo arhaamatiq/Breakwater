@@ -1,0 +1,17 @@
+{
+ "nvidia_smi": "NVIDIA GeForce RTX 4090, 8.9, 595.112.07, 24564 MiB, 00000000:01:00.0",
+ "cuda_driver_version": "CUDA Version: 13.2",
+ "nvcc": "Cuda compilation tools, release 13.1, V13.1.80\nBuild cuda_13.1.r13.1/compiler.36836380_0",
+ "cudnn": "libcudnn9=\nlibcudnn9-cuda-13=9.20.0.48-1\nlibcudnn9-dev=\nlibcudnn9-dev-cuda-12=\nlibcudnn9-dev-cuda-13=9.20.0.48-1\nlibcudnn9-headers=\nlibcudnn9-headers-cuda-13=9.20.0.48-1\nlibcudnn9-jit=\nlibcudnn9-jit-dev=\nlibcudnn9-jit-static=",
+ "cudnn_frontend": "fb682ce761a2705e40f9b5d528737a3e0eb33cec",
+ "cutlass": "e05f953a5b3d38adc240df2ff928e0421c2abba3",
+ "uv": "uv 0.9.5",
+ "compute_eval_sha": "0970b85c86b5415f9571b69e3b0c92a877b0436a",
+ "grader_venv": "annotated-types==0.8.0\nanyio==4.16.0\nclick==8.5.1\nfilelock==4.3.2\nfire==0.7.1\nfsspec==2026.9.0\nh11==0.16.0\nhf-xet==1.8.0\nhttpcore2==2.16.2\nhttpx2==2.16.2\nhuggingface-hub==2.5.0\nidna==3.20\nnumpy==2.1.3\nnvidia-compute-eval @ file:///opt/compute-eval-src\npackaging==26.4\npydantic==2.14.4\npydantic-core==2.50.5\npyyaml==6.0.4\ntermcolor==3.3.0\ntqdm==4.70.1\ntree-sitter==0.27.0\ntree-sitter-language-pack==1.28.0\ntruststore==0.10.5\ntyping-extensions==4.16.0\ntyping-inspection==0.4.5",
+ "python": "Python 3.12.3",
+ "os": "Ubuntu 24.04.3 LTS",
+ "kernel": "6.8.0-138-generic",
+ "cpu": "4 vCPU, AMD EPYC 7352 24-Core Processor",
+ "mem": "251 GiB",
+ "image_hint": "13.1.0-1 cuda>=13.1 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=570,driver<571 brand=grid,driver>=570,driver<571 brand=tesla,driver>=570,driver<571 brand=nvidia,driver>=570,driver<571 brand=quadro,driver>=570,driver<571 brand=quadrortx,driver>=570,driver<571 brand=nvidiartx,driver>=570,driver<571 brand=vapps,driver>=570,driver<571 brand=vpc,driver>=570,driver<571 brand=vcs,driver>=570,driver<571 brand=vws,driver>=570,driver<571 brand=cloudgaming,driver>=570,driver<571 brand=unknown,driver>=575,driver<576 brand=grid,driver>=575,driver<576 brand=tesla,driver>=575,driver<576 brand=nvidia,driver>=575,driver<576 brand=quadro,driver>=575,driver<576 brand=quadrortx,driver>=575,driver<576 brand=nvidiartx,driver>=575,driver<576 brand=vapps,driver>=575,driver<576 brand=vpc,driver>=575,driver<576 brand=vcs,driver>=575,driver<576 brand=vws,driver>=575,driver<576 brand=cloudgaming,driver>=575,driver<576 brand=unknown,driver>=580,driver<581 brand=grid,driver>=580,driver<581 brand=tesla,driver>=580,driver<581 brand=nvidia,driver>=580,driver<581 brand=quadro,driver>=580,driver<581 brand=quadrortx,driver>=580,driver<581 brand=nvidiartx,driver>=580,driver<581 brand=vapps,driver>=580,driver<581 brand=vpc,driver>=580,driver<581 brand=vcs,driver>=580,driver<581 brand=vws,driver>=580,driver<581 brand=cloudgaming,driver>=580,driver<581"
+}

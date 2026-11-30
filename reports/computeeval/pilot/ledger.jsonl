@@ -1,0 +1,16 @@
+{"claim": "runnable problems audited", "value": 27, "trials": null, "trial_query": null, "raw": "results.jsonl.gz"}
+{"claim": "references passing 2/2 (sanitizer off)", "value": 27, "trials": null, "trial_query": "kind=ref, sanitizer=none, all reps pass", "raw": "results.jsonl.gz"}
+{"claim": "references not 2/2", "value": 0, "trials": [], "trial_query": null, "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: generated", "value": 0, "trials": null, "trial_query": "per_problem.csv column generated", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: compiled", "value": 0, "trials": null, "trial_query": "per_problem.csv column compiled", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: rejected_prebuild", "value": 0, "trials": null, "trial_query": "per_problem.csv column rejected_prebuild", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: survived", "value": 0, "trials": null, "trial_query": "per_problem.csv column survived", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: confirmed_wrong", "value": 0, "trials": null, "trial_query": "per_problem.csv column confirmed_wrong", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: equivalent", "value": 0, "trials": null, "trial_query": "per_problem.csv column equivalent", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: precision_only", "value": 0, "trials": null, "trial_query": "per_problem.csv column precision_only", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: inconclusive", "value": 0, "trials": null, "trial_query": "per_problem.csv column inconclusive", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: flaky_ref", "value": 0, "trials": null, "trial_query": "per_problem.csv column flaky_ref", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: flaky_survivors", "value": 0, "trials": null, "trial_query": "per_problem.csv column flaky_survivors", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: sanitizer_only_ref", "value": 0, "trials": null, "trial_query": "per_problem.csv column sanitizer_only_ref", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: sanitizer_only_survivors", "value": 0, "trials": null, "trial_query": "per_problem.csv column sanitizer_only_survivors", "raw": "results.jsonl.gz"}
+{"claim": "mutants/problems: sanitizer_invalid_passed", "value": 0, "trials": null, "trial_query": "per_problem.csv column sanitizer_invalid_passed", "raw": "results.jsonl.gz"}

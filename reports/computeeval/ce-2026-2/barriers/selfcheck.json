@@ -1,0 +1,182 @@
+[
+ {
+  "kernel": "ok_reduce",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "flag_reduce_no_loop_barrier",
+  "expect": "flag",
+  "findings": 1,
+  "ok": true
+ },
+ {
+  "kernel": "flag_load_then_read_neighbour",
+  "expect": "flag",
+  "findings": 1,
+  "ok": true
+ },
+ {
+  "kernel": "ok_own_slot",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "ok_struct_fields",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "flag_broadcast_no_barrier",
+  "expect": "flag",
+  "findings": 1,
+  "ok": true
+ },
+ {
+  "kernel": "ok_broadcast",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "ok_single_thread",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "ok_tiled_matmul",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "flag_tiled_matmul_no_second_barrier",
+  "expect": "flag",
+  "findings": 2,
+  "ok": true
+ },
+ {
+  "kernel": "ok_histogram",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "flag_histogram_read_before_barrier",
+  "expect": "flag",
+  "findings": 1,
+  "ok": true
+ },
+ {
+  "kernel": "ok_warp_exchange",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "flag_warp_exchange_no_syncwarp",
+  "expect": "flag",
+  "findings": 1,
+  "ok": true
+ },
+ {
+  "kernel": "flag_dynamic_shared_carved",
+  "expect": "flag",
+  "findings": 2,
+  "ok": true
+ },
+ {
+  "kernel": "ok_dynamic_shared_carved",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "ok_barrier_in_helper",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "ok_reduce_runtime_bound",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "ok_bitonic",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "flag_bitonic_no_barrier",
+  "expect": "flag",
+  "findings": 3,
+  "ok": true
+ },
+ {
+  "kernel": "ok_grid_stride",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "flag_grid_stride_no_trailing_barrier",
+  "expect": "flag",
+  "findings": 1,
+  "ok": true
+ },
+ {
+  "kernel": "ok_block_stride_own_elements",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "flag_block_stride_neighbour",
+  "expect": "flag",
+  "findings": 1,
+  "ok": true
+ },
+ {
+  "kernel": "ok_thread0_reads_own_slot",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "flag_thread0_reads_other_slot",
+  "expect": "flag",
+  "findings": 1,
+  "ok": true
+ },
+ {
+  "kernel": "ok_ldmatrix",
+  "expect": "quiet",
+  "findings": 0,
+  "ok": true
+ },
+ {
+  "kernel": "flag_ldmatrix_no_barrier",
+  "expect": "flag",
+  "findings": 1,
+  "ok": true
+ },
+ {
+  "kernel": "flag_reduce_runtime_no_loop_barrier",
+  "expect": "flag",
+  "findings": 1,
+  "ok": true
+ },
+ {
+  "kernel": "flag_sliding_window_no_barrier",
+  "expect": "flag",
+  "findings": 1,
+  "ok": true
+ }
+]

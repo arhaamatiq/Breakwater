@@ -1,0 +1,1019 @@
+[07:27:40] runpod-ssv2x1kvklqulv-san: started (concurrency=8, executor=subprocess, lease=120.0s, heartbeat=10.0s)
+[07:27:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_90/p99e171458532/sc4851c13d6f0/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:27:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_90/p99e171458532/s89b3553013a9/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:27:46] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_91/p68f536d954be/sfb33b4719b3c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:27:47] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_91/p68f536d954be/s53ad9f21cbe3/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:27:48] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_91/p68f536d954be/se7dff53c7f45/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:27:49] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_91/p68f536d954be/sd7d65da610c7/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:27:50] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_92/p31ad6867ab9e/s97e3f3c13fee/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:27:51] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_95/p5145c57551c7/s2d2e0304b36f/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:31:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_91/p68f536d954be/sfb33b4719b3c/memcheck+racecheck+synccheck/r0: fail
+[07:31:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_90/p99e171458532/s89b3553013a9/memcheck+racecheck+synccheck/r0: fail
+[07:31:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_91/p68f536d954be/s53ad9f21cbe3/memcheck+racecheck+synccheck/r0: fail
+[07:31:43] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_92/p31ad6867ab9e/s97e3f3c13fee/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[07:31:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_92/p31ad6867ab9e/s97e3f3c13fee/memcheck+racecheck+synccheck/r0: fail
+[07:31:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_95/p5145c57551c7/s2d2e0304b36f/memcheck+racecheck+synccheck/r0: fail
+[07:31:44] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_91/p68f536d954be/sd7d65da610c7/memcheck+racecheck+synccheck/r0: pass
+[07:31:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_217/p487e6bee547c/sbc54fb49cd5d/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:31:45] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_90/p99e171458532/sc4851c13d6f0/memcheck+racecheck+synccheck/r0: pass
+[07:31:45] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_91/p68f536d954be/se7dff53c7f45/memcheck+racecheck+synccheck/r0: pass
+[07:31:46] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_217/p487e6bee547c/s8c997a81e6ec/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:31:46] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_217/p487e6bee547c/s768528973e14/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:31:47] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_217/p487e6bee547c/s4654bc693b2b/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:31:47] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_218/pba4a2df2dd04/sc638ca91d9ee/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:31:48] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_218/pba4a2df2dd04/sc23cf5e95db2/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:31:48] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_219/pc462438cded9/s4e5530567f40/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:31:49] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_219/pc462438cded9/sc1b3726500ff/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:01] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_217/p487e6bee547c/sbc54fb49cd5d/memcheck+racecheck+synccheck/r0: pass
+[07:32:02] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_220/p8f3fec44ffe3/s78ee0eb31b2e/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:03] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_217/p487e6bee547c/s8c997a81e6ec/memcheck+racecheck+synccheck/r0: pass
+[07:32:04] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_217/p487e6bee547c/s768528973e14/memcheck+racecheck+synccheck/r0: pass
+[07:32:04] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_220/p8f3fec44ffe3/s07feb9012cf5/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:05] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_220/p8f3fec44ffe3/se70250187989/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:05] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_217/p487e6bee547c/s4654bc693b2b/memcheck+racecheck+synccheck/r0: fail
+[07:32:07] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_220/p8f3fec44ffe3/se2efdc3a54ee/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_218/pba4a2df2dd04/sc23cf5e95db2/memcheck+racecheck+synccheck/r0: fail
+[07:32:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_219/pc462438cded9/s4e5530567f40/memcheck+racecheck+synccheck/r0: pass
+[07:32:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_219/pc462438cded9/sc1b3726500ff/memcheck+racecheck+synccheck/r0: fail
+[07:32:09] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_221/p2d3ba7465889/sf3f47bce75bc/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:09] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_218/pba4a2df2dd04/sc638ca91d9ee/memcheck+racecheck+synccheck/r0: pass
+[07:32:10] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_221/p2d3ba7465889/s49005f59735e/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:10] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_220/p8f3fec44ffe3/s78ee0eb31b2e/memcheck+racecheck+synccheck/r0: fail
+[07:32:10] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_222/p7df6f5678ad3/s8b506fa01d33/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_229/p2a560ad049b5/sd1c288d314ab/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:12] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_25/p27198841fc16/s1b31b1bfecf3/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:14] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_220/p8f3fec44ffe3/s07feb9012cf5/memcheck+racecheck+synccheck/r0: fail
+[07:32:15] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_90/p99e171458532/s6ef4a4460b71/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:17] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_220/p8f3fec44ffe3/se70250187989/memcheck+racecheck+synccheck/r0 epoch 2 (will rely on ledger arbitration)
+[07:32:17] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_220/p8f3fec44ffe3/se70250187989/memcheck+racecheck+synccheck/r0: pass
+[07:32:18] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_90/p99e171458532/s82471d8ad15f/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:20] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_220/p8f3fec44ffe3/se2efdc3a54ee/memcheck+racecheck+synccheck/r0: pass
+[07:32:21] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_221/p2d3ba7465889/sf3f47bce75bc/memcheck+racecheck+synccheck/r0: fail
+[07:32:22] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_90/p99e171458532/s618411e12da1/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 2)
+[07:32:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_221/p2d3ba7465889/s49005f59735e/memcheck+racecheck+synccheck/r0: pass
+[07:32:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_229/p2a560ad049b5/sd1c288d314ab/memcheck+racecheck+synccheck/r0: fail
+[07:32:23] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_2/pff7596a3d647/s2989cf76921f/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:24] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_222/p7df6f5678ad3/s8b506fa01d33/memcheck+racecheck+synccheck/r0: pass
+[07:32:25] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_2/pff7596a3d647/s602f297b2c14/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:26] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_25/p27198841fc16/s1b31b1bfecf3/memcheck+racecheck+synccheck/r0: fail
+[07:32:26] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_202/pbaf871fc4266/s267943266a86/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:26] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_90/p99e171458532/s6ef4a4460b71/memcheck+racecheck+synccheck/r0: fail
+[07:32:26] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_202/pbaf871fc4266/s5b63cf3ab8a3/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:27] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_90/p99e171458532/s82471d8ad15f/memcheck+racecheck+synccheck/r0: fail
+[07:32:27] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_202/pbaf871fc4266/s85da54ea372e/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:28] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_202/pbaf871fc4266/s001a6cd0786b/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:29] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/sdc05f072ba98/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:30] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_90/p99e171458532/s618411e12da1/memcheck+racecheck+synccheck/r0: pass
+[07:32:32] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/s3cdde78f6018/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:33] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_2/pff7596a3d647/s2989cf76921f/memcheck+racecheck+synccheck/r0: pass
+[07:32:34] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_2/pff7596a3d647/s602f297b2c14/memcheck+racecheck+synccheck/r0: pass
+[07:32:35] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/s1020108b9f85/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:37] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/s667e08d2173c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:40] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_202/pbaf871fc4266/s267943266a86/memcheck+racecheck+synccheck/r0: pass
+[07:32:41] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_202/pbaf871fc4266/s5b63cf3ab8a3/memcheck+racecheck+synccheck/r0: pass
+[07:32:41] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/sdc05f072ba98/memcheck+racecheck+synccheck/r0: pass
+[07:32:41] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/s600b29f80ca2/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_202/pbaf871fc4266/s85da54ea372e/memcheck+racecheck+synccheck/r0: pass
+[07:32:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_208/p822e0a47c6cd/sf120d33dae62/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_208/p822e0a47c6cd/s92adfe94c7e9/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:44] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_202/pbaf871fc4266/s001a6cd0786b/memcheck+racecheck+synccheck/r0: pass
+[07:32:44] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/s3cdde78f6018/memcheck+racecheck+synccheck/r0: fail
+[07:32:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_213/pef0779d117d2/sbb9525ca54b5/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:46] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/s1020108b9f85/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[07:32:46] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/s1020108b9f85/memcheck+racecheck+synccheck/r0: pass
+[07:32:47] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_213/pef0779d117d2/s016bab85d49b/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:48] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_214/pa07ac5b41003/s869b88b90db5/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:48] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/s667e08d2173c/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[07:32:49] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/s667e08d2173c/memcheck+racecheck+synccheck/r0: pass
+[07:32:50] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_214/pa07ac5b41003/s6efb716935bf/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:52] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_214/pa07ac5b41003/sdfe2d6d39cef/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:52] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/s600b29f80ca2/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[07:32:52] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/s600b29f80ca2/memcheck+racecheck+synccheck/r0: fail
+[07:32:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_23/p22ead8b60387/s2cba7760242f/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:55] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_208/p822e0a47c6cd/s92adfe94c7e9/memcheck+racecheck+synccheck/r0: pass
+[07:32:55] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_208/p822e0a47c6cd/sf120d33dae62/memcheck+racecheck+synccheck/r0: pass
+[07:32:56] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_23/p22ead8b60387/s257b98dab4a8/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:58] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_23/p22ead8b60387/sdc32ec650338/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:32:58] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_214/pa07ac5b41003/s869b88b90db5/memcheck+racecheck+synccheck/r0: pass
+[07:32:58] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_213/pef0779d117d2/sbb9525ca54b5/memcheck+racecheck+synccheck/r0: fail
+[07:32:59] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_24/p132a18934122/s22334cc16a75/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:00] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_214/pa07ac5b41003/s6efb716935bf/memcheck+racecheck+synccheck/r0: pass
+[07:33:00] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_213/pef0779d117d2/s016bab85d49b/memcheck+racecheck+synccheck/r0: fail
+[07:33:01] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_24/p132a18934122/s0039ec64e18d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:02] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_214/pa07ac5b41003/sdfe2d6d39cef/memcheck+racecheck+synccheck/r0: pass
+[07:33:02] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_24/p132a18934122/s11e481519354/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:03] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_23/p22ead8b60387/s2cba7760242f/memcheck+racecheck+synccheck/r0: pass
+[07:33:03] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_5/p10b6bf774294/s4696e6295ebe/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:04] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_8/pbd1fdc171f86/s0c22d5866c63/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:05] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_94/p872b4054b4cd/se040d7b07598/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:06] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_23/p22ead8b60387/s257b98dab4a8/memcheck+racecheck+synccheck/r0: pass
+[07:33:07] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_94/p872b4054b4cd/sc57bd5f63ca8/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_23/p22ead8b60387/sdc32ec650338/memcheck+racecheck+synccheck/r0: pass
+[07:33:09] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_39/pa1185cd10259/s664e41c6e7c9/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:10] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_24/p132a18934122/s22334cc16a75/memcheck+racecheck+synccheck/r0: fail
+[07:33:11] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_24/p132a18934122/s0039ec64e18d/memcheck+racecheck+synccheck/r0: pass
+[07:33:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_39/pa1185cd10259/s0abad4bed0e1/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:12] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_39/pa1185cd10259/se27fada258f0/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:13] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_24/p132a18934122/s11e481519354/memcheck+racecheck+synccheck/r0: fail
+[07:33:15] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_44/p571c54b9d8db/sb046d2008ea6/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:15] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_5/p10b6bf774294/s4696e6295ebe/memcheck+racecheck+synccheck/r0: fail
+[07:33:17] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_44/p571c54b9d8db/sd7852132b9b1/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_94/p872b4054b4cd/se040d7b07598/memcheck+racecheck+synccheck/r0: fail
+[07:33:25] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_59/p0f189b5361b6/sbbec461a58ad/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:25] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_94/p872b4054b4cd/sc57bd5f63ca8/memcheck+racecheck+synccheck/r0: fail
+[07:33:27] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_59/p0f189b5361b6/s29e36ae95463/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:28] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_8/pbd1fdc171f86/s0c22d5866c63/memcheck+racecheck+synccheck/r0: pass
+[07:33:29] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_59/p0f189b5361b6/s0b28258a56e5/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:31] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_39/pa1185cd10259/s664e41c6e7c9/memcheck+racecheck+synccheck/r0: pass
+[07:33:31] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_39/pa1185cd10259/se27fada258f0/memcheck+racecheck+synccheck/r0: fail
+[07:33:32] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_39/pa1185cd10259/s0abad4bed0e1/memcheck+racecheck+synccheck/r0: pass
+[07:33:32] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_65/pc1483b2cd6e9/sefa112b5ce95/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:33] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_44/p571c54b9d8db/sb046d2008ea6/memcheck+racecheck+synccheck/r0: pass
+[07:33:33] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_44/p571c54b9d8db/sd7852132b9b1/memcheck+racecheck+synccheck/r0: pass
+[07:33:33] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_65/pc1483b2cd6e9/s1ee9fc6a204b/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:34] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_65/pc1483b2cd6e9/sc977024155bc/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:35] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_65/pc1483b2cd6e9/s30f8eeb7574c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:35] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_92/p3a7988bf1561/s400fd19a2387/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:36] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_59/p0f189b5361b6/sbbec461a58ad/memcheck+racecheck+synccheck/r0: pass
+[07:33:38] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/cudnn_59/p0f189b5361b6/s29e36ae95463/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[07:33:38] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_59/p0f189b5361b6/s29e36ae95463/memcheck+racecheck+synccheck/r0: pass
+[07:33:38] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_0/p7cd153fca445/sd7717e914d40/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:39] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_59/p0f189b5361b6/s0b28258a56e5/memcheck+racecheck+synccheck/r0: pass
+[07:33:40] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_0/p7cd153fca445/s239eaf66a3fd/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:41] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_0/p7cd153fca445/s35497a8feb66/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_65/pc1483b2cd6e9/sefa112b5ce95/memcheck+racecheck+synccheck/r0: pass
+[07:33:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_65/pc1483b2cd6e9/s1ee9fc6a204b/memcheck+racecheck+synccheck/r0: pass
+[07:33:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_0/p7cd153fca445/s3602027c2145/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:45] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/cudnn_65/pc1483b2cd6e9/sc977024155bc/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[07:33:45] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_65/pc1483b2cd6e9/sc977024155bc/memcheck+racecheck+synccheck/r0: pass
+[07:33:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_0/p7cd153fca445/s314f6c95b342/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:46] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_65/pc1483b2cd6e9/s30f8eeb7574c/memcheck+racecheck+synccheck/r0: pass
+[07:33:47] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_2/pa50dcca83691/s0795784cf609/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:48] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_2/pa50dcca83691/sd1796a8e2a64/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:49] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_92/p3a7988bf1561/s400fd19a2387/memcheck+racecheck+synccheck/r0: pass
+[07:33:50] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_0/p7cd153fca445/sd7717e914d40/memcheck+racecheck+synccheck/r0: fail
+[07:33:50] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_3/p6a7f5c8681bf/s5dc7ecc44f2b/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:52] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_0/p7cd153fca445/s239eaf66a3fd/memcheck+racecheck+synccheck/r0: pass
+[07:33:52] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_3/p6a7f5c8681bf/s0ad25033350e/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:53] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_0/p7cd153fca445/s35497a8feb66/memcheck+racecheck+synccheck/r0: pass
+[07:33:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_3/p6a7f5c8681bf/sc67928168c4a/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:54] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_3/p6a7f5c8681bf/s41f246d5b399/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:55] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_0/p7cd153fca445/s3602027c2145/memcheck+racecheck+synccheck/r0: pass
+[07:33:56] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_0/p7cd153fca445/s314f6c95b342/memcheck+racecheck+synccheck/r0: fail
+[07:33:57] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_3/p6a7f5c8681bf/secc08b7d09cc/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:33:58] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_4/p7678d0acba0f/sd115aa262f61/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:34:01] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_2/pa50dcca83691/s0795784cf609/memcheck+racecheck+synccheck/r0: pass
+[07:34:02] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_2/pa50dcca83691/sd1796a8e2a64/memcheck+racecheck+synccheck/r0: pass
+[07:34:02] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_4/p7678d0acba0f/sbe5f3bacdfa4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:34:03] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_3/p6a7f5c8681bf/s5dc7ecc44f2b/memcheck+racecheck+synccheck/r0: fail
+[07:34:03] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_4/p7678d0acba0f/se3bf2fc9ad9f/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:34:05] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_4/p7678d0acba0f/s7807c0bb5977/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:34:05] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_3/p6a7f5c8681bf/s0ad25033350e/memcheck+racecheck+synccheck/r0: pass
+[07:34:06] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_3/p6a7f5c8681bf/sc67928168c4a/memcheck+racecheck+synccheck/r0: pass
+[07:34:07] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_0/p3340a7c8d304/s64a69142cec2/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:34:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_3/p6a7f5c8681bf/s41f246d5b399/memcheck+racecheck+synccheck/r0: pass
+[07:34:08] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_12/pdcd93041acf3/sae8f42809455/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:34:09] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_3/p6a7f5c8681bf/secc08b7d09cc/memcheck+racecheck+synccheck/r0: fail
+[07:34:09] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_12/pdcd93041acf3/s11db7aa94cc6/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:34:10] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_4/p7678d0acba0f/sd115aa262f61/memcheck+racecheck+synccheck/r0: fail
+[07:34:10] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_12/pdcd93041acf3/s74f8c595ad4b/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:34:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_13/p34dac896a289/sa79c646d5890/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:34:13] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/cufft_4/p7678d0acba0f/sbe5f3bacdfa4/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[07:34:13] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_4/p7678d0acba0f/sbe5f3bacdfa4/memcheck+racecheck+synccheck/r0: pass
+[07:34:15] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_14/p926edbf90181/s8249b7b1df0b/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:34:15] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/cufft_4/p7678d0acba0f/se3bf2fc9ad9f/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[07:34:15] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_4/p7678d0acba0f/se3bf2fc9ad9f/memcheck+racecheck+synccheck/r0: pass
+[07:34:16] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_4/p7678d0acba0f/s7807c0bb5977/memcheck+racecheck+synccheck/r0: fail
+[07:34:17] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_14/p926edbf90181/sa0d40bf81385/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:34:19] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_15/pd1579018b72e/s16f2f5597860/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:36:21] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_13/p34dac896a289/sa79c646d5890/memcheck+racecheck+synccheck/r0: fail
+[07:36:23] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_8/pc90e376ac4a6/s5b52cd60cb86/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:36:24] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_12/pdcd93041acf3/sae8f42809455/memcheck+racecheck+synccheck/r0: pass
+[07:36:26] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_9/pe1c036252eb7/s2d3322dd31c9/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:36:26] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_0/p3340a7c8d304/s64a69142cec2/memcheck+racecheck+synccheck/r0: pass
+[07:36:28] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_12/pdcd93041acf3/s74f8c595ad4b/memcheck+racecheck+synccheck/r0: pass
+[07:36:29] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_14/p926edbf90181/sa0d40bf81385/memcheck+racecheck+synccheck/r0: pass
+[07:36:29] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_15/pd1579018b72e/s16f2f5597860/memcheck+racecheck+synccheck/r0: pass
+[07:36:29] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusparse_22/pded0dc4accca/se8ac876642d4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:36:29] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_14/p926edbf90181/s8249b7b1df0b/memcheck+racecheck+synccheck/r0: pass
+[07:36:30] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusparse_27/p62dad9817902/s7e795ef344fa/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:36:31] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusparse_27/p62dad9817902/sd01ebdc97d8d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:36:32] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusparse_5/pb2c9878f6577/s50a54bec163d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:36:32] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusparse_5/pb2c9878f6577/s6ce998eba94d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[07:36:35] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_8/pc90e376ac4a6/s5b52cd60cb86/memcheck+racecheck+synccheck/r0: pass
+[07:36:39] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_9/pe1c036252eb7/s2d3322dd31c9/memcheck+racecheck+synccheck/r0: pass
+[07:36:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusparse_22/pded0dc4accca/se8ac876642d4/memcheck+racecheck+synccheck/r0: pass
+[07:36:44] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusparse_27/p62dad9817902/s7e795ef344fa/memcheck+racecheck+synccheck/r0: pass
+[07:36:44] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusparse_27/p62dad9817902/sd01ebdc97d8d/memcheck+racecheck+synccheck/r0: pass
+[07:36:48] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusparse_5/pb2c9878f6577/s6ce998eba94d/memcheck+racecheck+synccheck/r0: pass
+[07:36:49] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusparse_5/pb2c9878f6577/s50a54bec163d/memcheck+racecheck+synccheck/r0: pass
+[07:40:06] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_12/pdcd93041acf3/s11db7aa94cc6/memcheck+racecheck+synccheck/r0: pass
+[07:49:32] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_179/pcb27f6a92e7b/s453baff584b4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 3)
+[07:49:34] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_124/p521ff107fbec/s4f2403a8ae87/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:36] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_124/p521ff107fbec/sa9d8b70d3b49/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:37] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_125/p7a62db38b219/sd89b490564d4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:39] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_126/p8d528b7bd090/s420872b2f4a4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_129/p7b662b3e228f/sce96932105b1/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:46] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_129/p7b662b3e228f/sfcf9de35d501/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:47] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_129/p7b662b3e228f/sd33fbcfb0375/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:50] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_125/p7a62db38b219/sd89b490564d4/memcheck+racecheck+synccheck/r0: fail
+[07:49:50] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_124/p521ff107fbec/s4f2403a8ae87/memcheck+racecheck+synccheck/r0: pass
+[07:49:51] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_124/p521ff107fbec/sa9d8b70d3b49/memcheck+racecheck+synccheck/r0: fail
+[07:49:52] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_129/p7b662b3e228f/sc9453021d0f8/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:52] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_126/p8d528b7bd090/s420872b2f4a4/memcheck+racecheck+synccheck/r0: fail
+[07:49:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_131/p58e69b52f658/s1d249c8e569c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_131/p58e69b52f658/s11f8f28d8c7a/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:54] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_129/p7b662b3e228f/sce96932105b1/memcheck+racecheck+synccheck/r0: fail
+[07:49:54] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_132/p08d3b10e9764/sef329d8a56c0/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:56] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_129/p7b662b3e228f/sfcf9de35d501/memcheck+racecheck+synccheck/r0: pass
+[07:49:57] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_207/p3b0bc03e0b52/s5021cc208c37/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 3)
+[07:49:57] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_129/p7b662b3e228f/sd33fbcfb0375/memcheck+racecheck+synccheck/r0: pass
+[07:49:58] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_22/paf3673eb519b/s84011f010578/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:49:59] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_22/paf3673eb519b/s3c48a3ab7ad4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[07:51:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_131/p58e69b52f658/s1d249c8e569c/memcheck+racecheck+synccheck/r0: fail
+[07:51:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_131/p58e69b52f658/s11f8f28d8c7a/memcheck+racecheck+synccheck/r0: fail
+[07:51:09] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_207/p3b0bc03e0b52/s5021cc208c37/memcheck+racecheck+synccheck/r0: fail
+[07:51:09] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_22/paf3673eb519b/s84011f010578/memcheck+racecheck+synccheck/r0: fail
+[07:51:11] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_22/paf3673eb519b/s3c48a3ab7ad4/memcheck+racecheck+synccheck/r0: fail
+[07:52:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_179/pcb27f6a92e7b/s453baff584b4/memcheck+racecheck+synccheck/r0: fail
+[07:53:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_129/p7b662b3e228f/sc9453021d0f8/memcheck+racecheck+synccheck/r0: fail
+[07:58:34] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_132/p08d3b10e9764/sef329d8a56c0/memcheck+racecheck+synccheck/r0: pass
+[08:24:34] runpod-ssv2x1kvklqulv-san: claim error: connection was closed in the middle of operation
+[08:24:34] runpod-ssv2x1kvklqulv-san: claim error: connection was closed in the middle of operation
+[08:24:34] runpod-ssv2x1kvklqulv-san: claim error: connection was closed in the middle of operation
+[08:24:34] runpod-ssv2x1kvklqulv-san: claim error: connection was closed in the middle of operation
+[08:24:34] runpod-ssv2x1kvklqulv-san: claim error: connection was closed in the middle of operation
+[08:24:34] runpod-ssv2x1kvklqulv-san: claim error: connection was closed in the middle of operation
+[08:24:34] runpod-ssv2x1kvklqulv-san: claim error: connection was closed in the middle of operation
+[08:24:34] runpod-ssv2x1kvklqulv-san: claim error: connection was closed in the middle of operation
+Failed to restore the pool connection floor; retrying
+Traceback (most recent call last):
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/pool.py", line 564, in _maintain_min_size
+    await holder.connect()
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 996, in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1122, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1104, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1007, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 55432)
+[08:24:35] runpod-ssv2x1kvklqulv-san: claim error: [Errno 111] Connect call failed ('127.0.0.1', 55432)
+[08:24:35] runpod-ssv2x1kvklqulv-san: claim error: [Errno 111] Connect call failed ('127.0.0.1', 55432)
+[08:24:35] runpod-ssv2x1kvklqulv-san: claim error: [Errno 111] Connect call failed ('127.0.0.1', 55432)
+[08:24:35] runpod-ssv2x1kvklqulv-san: claim error: [Errno 111] Connect call failed ('127.0.0.1', 55432)
+[08:24:35] runpod-ssv2x1kvklqulv-san: claim error: [Errno 111] Connect call failed ('127.0.0.1', 55432)
+[08:24:35] runpod-ssv2x1kvklqulv-san: claim error: [Errno 111] Connect call failed ('127.0.0.1', 55432)
+[08:24:35] runpod-ssv2x1kvklqulv-san: claim error: [Errno 111] Connect call failed ('127.0.0.1', 55432)
+[08:24:35] runpod-ssv2x1kvklqulv-san: claim error: [Errno 111] Connect call failed ('127.0.0.1', 55432)
+Failed to restore the pool connection floor; retrying
+Traceback (most recent call last):
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/pool.py", line 564, in _maintain_min_size
+    await holder.connect()
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "/opt/bw-venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 996, in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1122, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1104, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1007, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 55432)
+[08:24:39] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_147/p724634553ad7/s0e969fd0b7b3/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:40] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_147/p724634553ad7/scaf705aea337/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:40] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_147/p724634553ad7/s959d5bdec58c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:41] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_147/p724634553ad7/scbe0dc196876/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:42] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_147/p724634553ad7/s4d6a38be4312/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_147/p724634553ad7/sc31b0b39f37d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_147/p724634553ad7/sfcb7fcfd02d5/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_148/p826b940669ff/sf137f07d7a85/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:49] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_147/p724634553ad7/s0e969fd0b7b3/memcheck+racecheck+synccheck/r0: fail
+[08:24:50] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_147/p724634553ad7/scaf705aea337/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[08:24:50] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_147/p724634553ad7/scaf705aea337/memcheck+racecheck+synccheck/r0: pass
+[08:24:51] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_148/p826b940669ff/s4ce79150a7bb/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:51] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_147/p724634553ad7/s959d5bdec58c/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[08:24:51] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_147/p724634553ad7/s959d5bdec58c/memcheck+racecheck+synccheck/r0: pass
+[08:24:52] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_148/p826b940669ff/s3e72a125a3ab/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:53] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_147/p724634553ad7/scbe0dc196876/memcheck+racecheck+synccheck/r0: pass
+[08:24:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_148/p826b940669ff/s2f58b27e0b9d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:54] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_147/p724634553ad7/s4d6a38be4312/memcheck+racecheck+synccheck/r0: pass
+[08:24:54] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_148/p826b940669ff/s57c008bce68c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:54] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_147/p724634553ad7/sc31b0b39f37d/memcheck+racecheck+synccheck/r0: fail
+[08:24:55] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_147/p724634553ad7/sfcb7fcfd02d5/memcheck+racecheck+synccheck/r0: fail
+[08:24:55] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_148/p826b940669ff/sd1d4af175614/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:56] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_148/p826b940669ff/s3e3fa83cfb11/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:57] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_15/pbb104c8d114e/s16969ef188a2/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:24:57] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_148/p826b940669ff/sf137f07d7a85/memcheck+racecheck+synccheck/r0: fail
+[08:24:58] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_15/pbb104c8d114e/sb7d6a26661a8/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:04] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_148/p826b940669ff/s4ce79150a7bb/memcheck+racecheck+synccheck/r0: pass
+[08:25:05] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_148/p826b940669ff/s3e72a125a3ab/memcheck+racecheck+synccheck/r0: fail
+[08:25:05] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_158/pe8f6849eb248/s1e4bf76979ee/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:06] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_158/pe8f6849eb248/s2df854464b2b/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_148/p826b940669ff/s2f58b27e0b9d/memcheck+racecheck+synccheck/r0: pass
+[08:25:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_148/p826b940669ff/s57c008bce68c/memcheck+racecheck+synccheck/r0: pass
+[08:25:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_148/p826b940669ff/sd1d4af175614/memcheck+racecheck+synccheck/r0: pass
+[08:25:09] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_163/p16d91cbacf2b/s8858e436eee0/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:10] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_148/p826b940669ff/s3e3fa83cfb11/memcheck+racecheck+synccheck/r0: fail
+[08:25:10] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_163/p16d91cbacf2b/se76222125829/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:13] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_165/p14e871421bb9/s840dc8bec62f/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:14] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_167/pb392469fdde0/s4dc1ab01a62c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:32] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_15/pbb104c8d114e/s16969ef188a2/memcheck+racecheck+synccheck/r0: pass
+[08:25:34] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_169/pb213c1da13b2/s13b602bcd06a/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:36] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_15/pbb104c8d114e/sb7d6a26661a8/memcheck+racecheck+synccheck/r0: pass
+[08:25:37] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_169/pb213c1da13b2/s7a8642146fcb/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:38] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_158/pe8f6849eb248/s1e4bf76979ee/memcheck+racecheck+synccheck/r0: fail
+[08:25:39] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_158/pe8f6849eb248/s2df854464b2b/memcheck+racecheck+synccheck/r0: fail
+[08:25:39] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_163/p16d91cbacf2b/se76222125829/memcheck+racecheck+synccheck/r0: fail
+[08:25:39] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_165/p14e871421bb9/s840dc8bec62f/memcheck+racecheck+synccheck/r0: fail
+[08:25:40] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_163/p16d91cbacf2b/s8858e436eee0/memcheck+racecheck+synccheck/r0: fail
+[08:25:40] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_169/pb213c1da13b2/s751fe634f8b1/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:41] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_169/pb213c1da13b2/sd88971ba9149/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:42] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_169/pb213c1da13b2/s472469eb0079/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_169/pb213c1da13b2/s846f7516cd4b/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:25:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_172/pdee9d06f747d/se0b52289fec6/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:27:41] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_169/pb213c1da13b2/s751fe634f8b1/memcheck+racecheck+synccheck/r0: fail
+[08:27:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_169/pb213c1da13b2/s846f7516cd4b/memcheck+racecheck+synccheck/r0: pass
+[08:27:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_169/pb213c1da13b2/s13b602bcd06a/memcheck+racecheck+synccheck/r0: pass
+[08:27:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_169/pb213c1da13b2/s7a8642146fcb/memcheck+racecheck+synccheck/r0: pass
+[08:27:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_173/p1cfdd4027ea1/s1f8b43926233/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:27:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_172/pdee9d06f747d/se0b52289fec6/memcheck+racecheck+synccheck/r0: pass
+[08:27:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_169/pb213c1da13b2/sd88971ba9149/memcheck+racecheck+synccheck/r0: pass
+[08:27:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_169/pb213c1da13b2/s472469eb0079/memcheck+racecheck+synccheck/r0: pass
+[08:27:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_173/p1cfdd4027ea1/sa27a4900f261/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:27:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_173/p1cfdd4027ea1/s550284877b6d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:27:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_174/p52b9239f77aa/s4ad1b3d3a7b4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:27:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_174/p52b9239f77aa/sebcc6663c62c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:27:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_174/p52b9239f77aa/s1d2fd36b0b50/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:27:46] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_18/p70868e0bf081/s3a9fe639563e/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:27:47] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_167/pb392469fdde0/s4dc1ab01a62c/memcheck+racecheck+synccheck/r0: fail
+[08:27:49] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_185/pc5f7d0818957/sa34436e8fa21/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:27:57] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_18/p70868e0bf081/s3a9fe639563e/memcheck+racecheck+synccheck/r0: pass
+[08:27:59] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_185/pc5f7d0818957/sd5d6fe72d4ba/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:29:09] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_185/pc5f7d0818957/sd5d6fe72d4ba/memcheck+racecheck+synccheck/r0: fail
+[08:29:10] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_189/p2f532d726cc1/sd260b20c71c1/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:30:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_185/pc5f7d0818957/sa34436e8fa21/memcheck+racecheck+synccheck/r0: pass
+[08:30:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_189/p2f532d726cc1/s4565555f1a37/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:31:48] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_174/p52b9239f77aa/s4ad1b3d3a7b4/memcheck+racecheck+synccheck/r0: pass
+[08:31:58] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_190/pe842b6304584/s5cb05bc3b77a/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:32:00] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_174/p52b9239f77aa/s1d2fd36b0b50/memcheck+racecheck+synccheck/r0: pass
+[08:32:01] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_174/p52b9239f77aa/sebcc6663c62c/memcheck+racecheck+synccheck/r0: pass
+[08:32:03] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_103/p6340e8411c00/s233c0e91fcee/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:32:05] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_103/p6340e8411c00/s6e1ac9bd5b37/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:33:14] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_103/p6340e8411c00/s233c0e91fcee/memcheck+racecheck+synccheck/r0: fail
+[08:33:15] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_103/p6340e8411c00/s6e1ac9bd5b37/memcheck+racecheck+synccheck/r0: fail
+[08:33:16] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_189/p2f532d726cc1/sd260b20c71c1/memcheck+racecheck+synccheck/r0: fail
+[08:33:20] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_173/p1cfdd4027ea1/s550284877b6d/memcheck+racecheck+synccheck/r0: pass
+[08:33:21] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_189/p2f532d726cc1/s4565555f1a37/memcheck+racecheck+synccheck/r0: fail
+[08:33:21] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_173/p1cfdd4027ea1/sa27a4900f261/memcheck+racecheck+synccheck/r0: pass
+[08:33:21] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_173/p1cfdd4027ea1/s1f8b43926233/memcheck+racecheck+synccheck/r0: pass
+[08:34:37] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_190/pe842b6304584/s5cb05bc3b77a/memcheck+racecheck+synccheck/r0: pass
+[08:57:36] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_146/p93e4b34ae807/sb66ca24bbf99/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:57:37] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_156/p2f7edf33c653/se2cd9223d19f/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:57:38] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_157/p39e172f09539/s4d4462b61119/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:57:40] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_175/p98fd7aa2d8f7/s47d1632c29c0/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:57:41] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_177/p08ee8c113a92/s40a2903a50fe/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:57:42] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_178/p1ff229a79b6e/s32672cbf256b/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:57:48] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_37/pb5aa813f8702/sb5193bd2107e/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:57:49] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_38/p6b9ae25ccc4e/sde01112b6967/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:58:05] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_177/p08ee8c113a92/s40a2903a50fe/memcheck+racecheck+synccheck/r0: pass
+[08:58:06] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_40/pe18b559449bc/s50df630ea96e/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:58:15] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_175/p98fd7aa2d8f7/s47d1632c29c0/memcheck+racecheck+synccheck/r0: pass
+[08:58:18] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_43/p1b26530e99ed/sb833e7e1722a/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:58:18] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_178/p1ff229a79b6e/s32672cbf256b/memcheck+racecheck+synccheck/r0: pass
+[08:58:19] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/CUDA_146/p93e4b34ae807/sb66ca24bbf99/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[08:58:19] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_146/p93e4b34ae807/sb66ca24bbf99/memcheck+racecheck+synccheck/r0: pass
+[08:58:20] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_156/p2f7edf33c653/se2cd9223d19f/memcheck+racecheck+synccheck/r0: pass
+[08:58:20] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_45/p0e479fff0620/sc224284a5b4e/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:58:22] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_48/p8e8639ad31ac/see4b705a7d9f/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:58:23] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_49/p10d47f769c3b/sa949454e1264/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:58:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_157/p39e172f09539/s4d4462b61119/memcheck+racecheck+synccheck/r0: pass
+[08:58:25] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_38/p6b9ae25ccc4e/sde01112b6967/memcheck+racecheck+synccheck/r0: pass
+[08:58:25] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_51/p5a6fdb479537/s47e2a5c8231c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:58:26] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_37/pb5aa813f8702/sb5193bd2107e/memcheck+racecheck+synccheck/r0: pass
+[08:58:27] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_52/pe03ca877147c/sd55681396bbc/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:58:28] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_53/p9af1809192ba/se0f56a323652/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:58:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_40/pe18b559449bc/s50df630ea96e/memcheck+racecheck+synccheck/r0: pass
+[08:58:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_56/pd4db00218f02/s68059e9c0363/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:58:53] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_43/p1b26530e99ed/sb833e7e1722a/memcheck+racecheck+synccheck/r0: pass
+[08:58:55] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_59/p8fc2635b4717/sa4ea16f5e062/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:58:57] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_45/p0e479fff0620/sc224284a5b4e/memcheck+racecheck+synccheck/r0: pass
+[08:58:59] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_48/p8e8639ad31ac/see4b705a7d9f/memcheck+racecheck+synccheck/r0: pass
+[08:59:00] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_51/p5a6fdb479537/s47e2a5c8231c/memcheck+racecheck+synccheck/r0: fail
+[08:59:01] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_64/pf36838f738d8/sb8513681ae47/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:01] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_65/pa782c7f84856/sdd03cde41d12/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:02] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_49/p10d47f769c3b/sa949454e1264/memcheck+racecheck+synccheck/r0: pass
+[08:59:03] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_66/p1ccc7c29c2f0/s37976fe3347d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:04] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_67/p041d81e5cddf/s2d2b965eafb3/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:04] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_52/pe03ca877147c/sd55681396bbc/memcheck+racecheck+synccheck/r0: pass
+[08:59:06] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_68/pd871982c137e/s50ad82f576f3/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_53/p9af1809192ba/se0f56a323652/memcheck+racecheck+synccheck/r0: pass
+[08:59:10] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_71/pf3a6d6805389/sb2969a858fa6/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:19] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_56/pd4db00218f02/s68059e9c0363/memcheck+racecheck+synccheck/r0: pass
+[08:59:21] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_72/pe3099e758f13/s8176ac2f359d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:33] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_59/p8fc2635b4717/sa4ea16f5e062/memcheck+racecheck+synccheck/r0: pass
+[08:59:35] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_75/p14a90eddc02e/s6f556e4311e4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:38] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_65/pa782c7f84856/sdd03cde41d12/memcheck+racecheck+synccheck/r0: pass
+[08:59:39] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_67/p041d81e5cddf/s2d2b965eafb3/memcheck+racecheck+synccheck/r0: pass
+[08:59:40] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_80/pf5d70c521e50/s5b08823cb364/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:40] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_64/pf36838f738d8/sb8513681ae47/memcheck+racecheck+synccheck/r0: pass
+[08:59:40] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_81/p971b98277a44/s65b88c40a2cc/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_66/p1ccc7c29c2f0/s37976fe3347d/memcheck+racecheck+synccheck/r0: pass
+[08:59:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_84/p307d42974278/sc70e7576d420/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_68/pd871982c137e/s50ad82f576f3/memcheck+racecheck+synccheck/r0: fail
+[08:59:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_85/p16ca72ccd56d/sa6f1cca2e162/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_86/p04279d927905/s444b0ea4d41e/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[08:59:48] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_71/pf3a6d6805389/sb2969a858fa6/memcheck+racecheck+synccheck/r0: pass
+[08:59:50] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_87/p39fab3470575/s19350af8405d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:01] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_72/pe3099e758f13/s8176ac2f359d/memcheck+racecheck+synccheck/r0: pass
+[09:00:04] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_89/p8a912dcf768c/sd5d07ad1a7d4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:16] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_75/p14a90eddc02e/s6f556e4311e4/memcheck+racecheck+synccheck/r0: pass
+[09:00:17] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_applications_159/p7cfa046045fd/sfdb9dc186081/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:19] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_84/p307d42974278/sc70e7576d420/memcheck+racecheck+synccheck/r0: pass
+[09:00:20] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_85/p16ca72ccd56d/sa6f1cca2e162/memcheck+racecheck+synccheck/r0: pass
+[09:00:22] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_extensions_12/pa37b1c1c6234/s17872285cf55/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:22] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_86/p04279d927905/s444b0ea4d41e/memcheck+racecheck+synccheck/r0: pass
+[09:00:22] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_extensions_13/p69eaac851d17/sa141f4eec4a0/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:25] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/CUDA_81/p971b98277a44/s65b88c40a2cc/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[09:00:25] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/CUDA_80/pf5d70c521e50/s5b08823cb364/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[09:00:25] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_80/pf5d70c521e50/s5b08823cb364/memcheck+racecheck+synccheck/r0: pass
+[09:00:25] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_81/p971b98277a44/s65b88c40a2cc/memcheck+racecheck+synccheck/r0: pass
+[09:00:25] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_extensions_16/p6b0d73703253/s8beb9d69e629/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:26] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_extensions_7/p5380c517bc7b/se4da99142871/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:27] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_level1_0/pdd770a1fa965/sc35626a442b5/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:27] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_87/p39fab3470575/s19350af8405d/memcheck+racecheck+synccheck/r0: pass
+[09:00:29] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_level1_11/p82ee1da92ef6/sfe56b575de6a/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:29] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_applications_159/p7cfa046045fd/sfdb9dc186081/memcheck+racecheck+synccheck/r0: pass
+[09:00:31] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_level1_12/p683ed7ac9f1f/s9780241d4d85/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:34] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_extensions_12/pa37b1c1c6234/s17872285cf55/memcheck+racecheck+synccheck/r0: pass
+[09:00:36] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_level1_3/pbfce261d0797/s5956134ae3d7/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:37] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_extensions_13/p69eaac851d17/sa141f4eec4a0/memcheck+racecheck+synccheck/r0: pass
+[09:00:39] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_level1_9/pc7851cca9daf/s4c42cc53d14a/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:40] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_extensions_16/p6b0d73703253/s8beb9d69e629/memcheck+racecheck+synccheck/r0: pass
+[09:00:41] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_level1_0/pdd770a1fa965/sc35626a442b5/memcheck+racecheck+synccheck/r0: pass
+[09:00:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_extensions_7/p5380c517bc7b/se4da99142871/memcheck+racecheck+synccheck/r0: pass
+[09:00:42] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_level2_20/p2dc1cf73200e/sb35a9748e973/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_level1_11/p82ee1da92ef6/sfe56b575de6a/memcheck+racecheck+synccheck/r0: pass
+[09:00:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_level2_21/p69c756ad4702/sd778a5b8c2c2/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:44] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_level1_12/p683ed7ac9f1f/s9780241d4d85/memcheck+racecheck+synccheck/r0: pass
+[09:00:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_level3_1/p1ba86cd5b740/saafecfa02723/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_level3_13/p806a1e225be8/s68e80e87cdb7/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:46] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cublas_level3_14/p812573744f1b/s902de753d275/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:50] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_89/p8a912dcf768c/sd5d07ad1a7d4/memcheck+racecheck+synccheck/r0: pass
+[09:00:51] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_level1_3/pbfce261d0797/s5956134ae3d7/memcheck+racecheck+synccheck/r0: pass
+[09:00:52] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_225/p5993f502666c/s6da1ea52a020/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:54] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_26/pf477d7765461/s3fc150107f05/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:00:55] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_level1_9/pc7851cca9daf/s4c42cc53d14a/memcheck+racecheck+synccheck/r0: pass
+[09:00:59] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_level2_21/p69c756ad4702/sd778a5b8c2c2/memcheck+racecheck+synccheck/r0: pass
+[09:01:00] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_level2_20/p2dc1cf73200e/sb35a9748e973/memcheck+racecheck+synccheck/r0: pass
+[09:01:00] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_13/p2f3543101351/s6b05657bbbee/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:00] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_level3_13/p806a1e225be8/s68e80e87cdb7/memcheck+racecheck+synccheck/r0: pass
+[09:01:00] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_level3_1/p1ba86cd5b740/saafecfa02723/memcheck+racecheck+synccheck/r0: pass
+[09:01:01] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cublas_level3_14/p812573744f1b/s902de753d275/memcheck+racecheck+synccheck/r0: pass
+[09:01:03] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_210/pa4c5153589a3/s5debc68a62a4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:05] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_0/p24c9b65c1b67/se11029684245/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:05] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_1/paa5ffebe3c84/sf9b0668d24e9/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:06] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_10/p3e3b45bc4dc6/s7ab77f9f9c49/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:08] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_101/pea2656066744/s5852c80ac8d1/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:09] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_225/p5993f502666c/s6da1ea52a020/memcheck+racecheck+synccheck/r0: pass
+[09:01:11] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_26/pf477d7765461/s3fc150107f05/memcheck+racecheck+synccheck/r0: pass
+[09:01:12] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_102/pd89e5341b9d6/s83e2c7f7fff0/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:14] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_103/p0338594b8d92/sff7fb02ccb36/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:14] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_13/p2f3543101351/s6b05657bbbee/memcheck+racecheck+synccheck/r0: pass
+[09:01:16] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_104/p4dad4b1c2fa2/sa5b149675473/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:17] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_210/pa4c5153589a3/s5debc68a62a4/memcheck+racecheck+synccheck/r0: pass
+[09:01:18] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_105/p09af7381c32e/sabb87a7a8cac/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:40] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_10/p3e3b45bc4dc6/s7ab77f9f9c49/memcheck+racecheck+synccheck/r0: pass
+[09:01:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_101/pea2656066744/s5852c80ac8d1/memcheck+racecheck+synccheck/r0: pass
+[09:01:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_13/pa647a40ce47b/s82460a222f5e/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:44] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_1/paa5ffebe3c84/sf9b0668d24e9/memcheck+racecheck+synccheck/r0: pass
+[09:01:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_14/pf978e1aa9ebd/s44e28acfb250/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:45] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_102/pd89e5341b9d6/s83e2c7f7fff0/memcheck+racecheck+synccheck/r0: pass
+[09:01:46] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_16/pa9ffd1ae0ec9/sf40f6d37f28c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:48] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_17/pe103c0cb1a76/s85e10c278f3e/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:53] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_103/p0338594b8d92/sff7fb02ccb36/memcheck+racecheck+synccheck/r0: pass
+[09:01:54] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_18/pb12665ba9459/s811019139d14/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:54] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_0/p24c9b65c1b67/se11029684245/memcheck+racecheck+synccheck/r0: pass
+[09:01:55] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_104/p4dad4b1c2fa2/sa5b149675473/memcheck+racecheck+synccheck/r0: pass
+[09:01:56] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_19/paf380e738927/s948c2eb9cb83/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:57] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_2/pca636f0888bf/s34e5aa60f049/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:01:57] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_105/p09af7381c32e/sabb87a7a8cac/memcheck+racecheck+synccheck/r0: pass
+[09:01:59] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_20/pfbb55f3e9112/sdaa82c946a99/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:02:16] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/cudnn_14/pf978e1aa9ebd/s44e28acfb250/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[09:02:16] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_14/pf978e1aa9ebd/s44e28acfb250/memcheck+racecheck+synccheck/r0: pass
+[09:02:19] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_22/p3e0972743fbe/sceff7e00ae75/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:02:29] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/cudnn_2/pca636f0888bf/s34e5aa60f049/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[09:02:29] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_2/pca636f0888bf/s34e5aa60f049/memcheck+racecheck+synccheck/r0: pass
+[09:02:30] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_30/pe00c6d03f760/s8468586490ef/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:02:32] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_13/pa647a40ce47b/s82460a222f5e/memcheck+racecheck+synccheck/r0: pass
+[09:02:33] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_31/pe4ed3de29514/s38c9a75016a3/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:02:41] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_16/pa9ffd1ae0ec9/sf40f6d37f28c/memcheck+racecheck+synccheck/r0: pass
+[09:02:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_33/p76b8cd4b005f/sd35e0757aeba/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:02:48] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_17/pe103c0cb1a76/s85e10c278f3e/memcheck+racecheck+synccheck/r0: pass
+[09:02:50] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/cudnn_19/paf380e738927/s948c2eb9cb83/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[09:02:50] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_19/paf380e738927/s948c2eb9cb83/memcheck+racecheck+synccheck/r0: pass
+[09:02:50] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_34/p87d3d688c2d6/s8855b7b889b4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:02:51] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_35/p94e1e7598677/sa095ff3a921d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:02:58] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_20/pfbb55f3e9112/sdaa82c946a99/memcheck+racecheck+synccheck/r0: pass
+[09:03:00] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_36/pda79b36d379f/s835d0132df5d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:03:16] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_22/p3e0972743fbe/sceff7e00ae75/memcheck+racecheck+synccheck/r0: pass
+[09:03:17] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_33/p76b8cd4b005f/sd35e0757aeba/memcheck+racecheck+synccheck/r0: pass
+[09:03:18] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_40/pa94e99b1b2db/s610c2b5a1603/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:03:18] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_31/pe4ed3de29514/s38c9a75016a3/memcheck+racecheck+synccheck/r0: fail
+[09:03:22] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_42/p935e93d5952b/s6bde3761ce90/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:03:25] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_45/p7cfaf68a50b0/seb0327651ec6/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:03:26] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_34/p87d3d688c2d6/s8855b7b889b4/memcheck+racecheck+synccheck/r0: pass
+[09:03:31] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_47/p3c08b860f0ee/s0178e6778392/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:03:35] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_35/p94e1e7598677/sa095ff3a921d/memcheck+racecheck+synccheck/r0: pass
+[09:03:38] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_30/pe00c6d03f760/s8468586490ef/memcheck+racecheck+synccheck/r0: pass
+[09:03:38] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_48/p121a282902c7/sbca54868797f/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:03:42] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_146/p93e4b34ae807/s1f080568ebbf/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:03:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_36/pda79b36d379f/s835d0132df5d/memcheck+racecheck+synccheck/r0: pass
+[09:03:46] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_11/p119471aea70d/sea330c3da560/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:03:56] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_11/p119471aea70d/sea330c3da560/memcheck+racecheck+synccheck/r0: pass
+[09:03:59] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_50/p84bfdd023467/s17b9a27252a6/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:04:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_47/p3c08b860f0ee/s0178e6778392/memcheck+racecheck+synccheck/r0: pass
+[09:04:09] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_55/p5e72ea1bb4ee/sd09485ff8032/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:04:09] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_18/pb12665ba9459/s811019139d14/memcheck+racecheck+synccheck/r0: pass
+[09:04:12] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_42/p935e93d5952b/s6bde3761ce90/memcheck+racecheck+synccheck/r0: pass
+[09:04:12] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_57/p7c539313e95a/sf91d3112ee34/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:04:14] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_40/pa94e99b1b2db/s610c2b5a1603/memcheck+racecheck+synccheck/r0: pass
+[09:04:14] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_58/pa8a95b94e608/sac7d5ddf6300/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:04:16] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_146/p93e4b34ae807/s1f080568ebbf/memcheck+racecheck+synccheck/r0: pass
+[09:04:17] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_6/pc3c31f412858/s64a526b9d171/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:04:18] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_60/p69170c52f78d/s6ca7eea856dc/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:04:23] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/cudnn_48/p121a282902c7/sbca54868797f/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[09:04:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_48/p121a282902c7/sbca54868797f/memcheck+racecheck+synccheck/r0: pass
+[09:04:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_45/p7cfaf68a50b0/seb0327651ec6/memcheck+racecheck+synccheck/r0: pass
+[09:04:25] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_62/p7426d71edc81/s4537a953dd64/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:04:25] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_63/p6e79c5c46644/s711d7f529434/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:04:53] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_50/p84bfdd023467/s17b9a27252a6/memcheck+racecheck+synccheck/r0: pass
+[09:04:54] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_58/pa8a95b94e608/sac7d5ddf6300/memcheck+racecheck+synccheck/r0: pass
+[09:04:55] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_73/pa1d57be5849a/seeec85c17cef/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:04:57] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_74/p7a926d017db0/s15ebf1de3ca7/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:05:01] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_55/p5e72ea1bb4ee/sd09485ff8032/memcheck+racecheck+synccheck/r0: pass
+[09:05:04] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:05:04] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_63/p6e79c5c46644/s711d7f529434/memcheck+racecheck+synccheck/r0: pass
+[09:05:07] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_78/p7be3084aacfe/sf9300ea17378/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:05:09] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_6/pc3c31f412858/s64a526b9d171/memcheck+racecheck+synccheck/r0: pass
+[09:05:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_79/p6713725efb2c/s2b19fff9bd15/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:05:13] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_60/p69170c52f78d/s6ca7eea856dc/memcheck+racecheck+synccheck/r0: pass
+[09:05:14] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_62/p7426d71edc81/s4537a953dd64/memcheck+racecheck+synccheck/r0: pass
+[09:05:15] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_8/p965873762703/sd674e2778a71/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:05:17] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_80/p27c0236bc2b7/s6e459e0ae6c3/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:05:29] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_57/p7c539313e95a/sf91d3112ee34/memcheck+racecheck+synccheck/r0: pass
+[09:05:31] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_86/pd2adade5fe33/sbd95e845983d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:05:37] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_73/pa1d57be5849a/seeec85c17cef/memcheck+racecheck+synccheck/r0: pass
+[09:05:39] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_88/p70cdec899702/sda9f1abfad8e/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:05:53] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_74/p7a926d017db0/s15ebf1de3ca7/memcheck+racecheck+synccheck/r0: pass
+[09:05:55] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_90/p00a252455f4e/s9059edd11a92/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:06:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_8/p965873762703/sd674e2778a71/memcheck+racecheck+synccheck/r0: pass
+[09:06:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_86/pd2adade5fe33/sbd95e845983d/memcheck+racecheck+synccheck/r0: pass
+[09:06:09] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_93/p5886487b91a9/se055d56667d8/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:06:11] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_88/p70cdec899702/sda9f1abfad8e/memcheck+racecheck+synccheck/r0: pass
+[09:06:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_94/pc854982715cd/sa302aae5652d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:06:13] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_95/pe3f7106ec3e5/s8b2b833b4dd6/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:06:31] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_79/p6713725efb2c/s2b19fff9bd15/memcheck+racecheck+synccheck/r0: pass
+[09:06:34] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cutlass_3/p50fa5ffbe122/s433748c4a041/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:06:39] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_94/pc854982715cd/sa302aae5652d/memcheck+racecheck+synccheck/r0: pass
+[09:06:40] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_90/p00a252455f4e/s9059edd11a92/memcheck+racecheck+synccheck/r0: pass
+[09:06:41] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cufft_1/p730ecc1795a2/sb00f179696d5/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:06:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_80/p27c0236bc2b7/s6e459e0ae6c3/memcheck+racecheck+synccheck/r0: pass
+[09:06:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cufft_6/p298a75a86f42/s48fa3372bfb9/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:06:46] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_1/p9397d8da7596/s0c5408ba24da/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:06:52] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_95/pe3f7106ec3e5/s8b2b833b4dd6/memcheck+racecheck+synccheck/r0: pass
+[09:06:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_11/pf318cd9b4621/s599dfaa7c394/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:06:55] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cufft_1/p730ecc1795a2/sb00f179696d5/memcheck+racecheck+synccheck/r0: pass
+[09:06:57] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_13/p6424fa455350/s438cb76681a6/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:00] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cufft_6/p298a75a86f42/s48fa3372bfb9/memcheck+racecheck+synccheck/r0: pass
+[09:07:01] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cutlass_3/p50fa5ffbe122/s433748c4a041/memcheck+racecheck+synccheck/r0: pass
+[09:07:02] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_16/pee826781cdbc/sb4cf1693e268/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:03] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_1/p9397d8da7596/s0c5408ba24da/memcheck+racecheck+synccheck/r0: pass
+[09:07:04] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_93/p5886487b91a9/se055d56667d8/memcheck+racecheck+synccheck/r0: pass
+[09:07:05] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_17/p8329f54cecdc/s34bd0e54e59b/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:05] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/curand_11/pf318cd9b4621/s599dfaa7c394/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[09:07:05] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_11/pf318cd9b4621/s599dfaa7c394/memcheck+racecheck+synccheck/r0: pass
+[09:07:06] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_18/p5895a64fc733/s46d62f24e225/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:07] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_2/p5ebec870cd7a/sea72f830f05d/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:08] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_20/pfeb3cea11677/sc354dd91b9f4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_13/p6424fa455350/s438cb76681a6/memcheck+racecheck+synccheck/r0: pass
+[09:07:09] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/memcheck+racecheck+synccheck/r0: fail
+[09:07:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_24/p22475bab64c9/s55c2449eb3a8/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:12] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_78/p7be3084aacfe/sf9300ea17378/memcheck+racecheck+synccheck/r0: fail
+[09:07:13] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_26/p82f2d78465be/se1b98dd317f8/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:13] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/curand_16/pee826781cdbc/sb4cf1693e268/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[09:07:13] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_16/pee826781cdbc/sb4cf1693e268/memcheck+racecheck+synccheck/r0: pass
+[09:07:14] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_28/pa3cd65a773c6/se3c2a16b24a7/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:16] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_17/p8329f54cecdc/s34bd0e54e59b/memcheck+racecheck+synccheck/r0: pass
+[09:07:17] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_3/pb3eea1965556/sab008a87bcbc/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:18] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_18/p5895a64fc733/s46d62f24e225/memcheck+racecheck+synccheck/r0: pass
+[09:07:19] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_31/p6ac4aef64875/sb797cc02e4b0/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:20] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_20/pfeb3cea11677/sc354dd91b9f4/memcheck+racecheck+synccheck/r0: pass
+[09:07:21] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_32/pf5934c13b2b1/s6b3cb382f488/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:22] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_24/p22475bab64c9/s55c2449eb3a8/memcheck+racecheck+synccheck/r0: pass
+[09:07:22] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_34/p1a2ac167df4c/sc42f24af971c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:24] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_2/p5ebec870cd7a/sea72f830f05d/memcheck+racecheck+synccheck/r0: pass
+[09:07:24] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_35/pec597408268a/se756bdf68c55/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:24] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_26/p82f2d78465be/se1b98dd317f8/memcheck+racecheck+synccheck/r0: pass
+[09:07:25] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_4/p1a632afe6571/sdb9be114fcd7/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:26] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_28/pa3cd65a773c6/se3c2a16b24a7/memcheck+racecheck+synccheck/r0: pass
+[09:07:26] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_5/p85674b135218/se19eecab3da4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:28] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_7/p651e6280dfcc/sb0c23deb6b16/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:30] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_31/p6ac4aef64875/sb797cc02e4b0/memcheck+racecheck+synccheck/r0: pass
+[09:07:32] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusolver_10/p5d17a8cbf850/s2725178684e2/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:33] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_32/pf5934c13b2b1/s6b3cb382f488/memcheck+racecheck+synccheck/r0: pass
+[09:07:33] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_3/pb3eea1965556/sab008a87bcbc/memcheck+racecheck+synccheck/r0: pass
+[09:07:34] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_34/p1a2ac167df4c/sc42f24af971c/memcheck+racecheck+synccheck/r0: pass
+[09:07:34] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_1/p79f693bad849/s7e1ea3d5159a/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:35] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_10/pd7bba8dd2810/s6029c0e412d6/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:35] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/curand_35/pec597408268a/se756bdf68c55/memcheck+racecheck+synccheck/r0 epoch 1 (will rely on ledger arbitration)
+[09:07:35] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_35/pec597408268a/se756bdf68c55/memcheck+racecheck+synccheck/r0: pass
+[09:07:36] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_11/p4e7b7b9bbb9c/s64e759db0b7c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:38] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_13/p268787a3df65/saa65b4185ee4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:47] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusolver_10/p5d17a8cbf850/s2725178684e2/memcheck+racecheck+synccheck/r0: pass
+[09:07:49] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_1/p79f693bad849/s7e1ea3d5159a/memcheck+racecheck+synccheck/r0: pass
+[09:07:50] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_10/pd7bba8dd2810/s6029c0e412d6/memcheck+racecheck+synccheck/r0: pass
+[09:07:50] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_18/p6684c8df3b11/s38ac7ec13956/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:50] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_11/p4e7b7b9bbb9c/s64e759db0b7c/memcheck+racecheck+synccheck/r0: pass
+[09:07:52] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_19/p24dcc4dc5102/s866d4157a724/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:52] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_2/p21c183ee1425/s53ef2865180f/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_20/p6cb6fa3705a3/sb6b5d045f212/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:07:54] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_13/p268787a3df65/saa65b4185ee4/memcheck+racecheck+synccheck/r0: pass
+[09:07:56] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_25/p1029d3b0574f/s6b79ee0784fd/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:12:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_2/p21c183ee1425/s53ef2865180f/memcheck+racecheck+synccheck/r0: pass
+[09:12:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_18/p6684c8df3b11/s38ac7ec13956/memcheck+racecheck+synccheck/r0: pass
+[09:12:09] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_151/p0a71f552e1e0/s0ef2a27d9e36/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:12:10] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_19/p24dcc4dc5102/s866d4157a724/memcheck+racecheck+synccheck/r0: pass
+[09:12:10] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_25/p1029d3b0574f/s6b79ee0784fd/memcheck+racecheck+synccheck/r0: pass
+[09:12:10] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_20/p6cb6fa3705a3/sb6b5d045f212/memcheck+racecheck+synccheck/r0: pass
+[09:12:10] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_152/pb5ff2df1ad1a/s65d69a283ba0/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:12:12] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_182/pf0b2e2f2d8ec/s3f69eeed51cb/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:12:13] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_187/pdd7ce08c61af/sd61a2e02df3f/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:12:14] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_196/p6da70eec2776/s29d79757d621/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:13:31] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_5/p85674b135218/se19eecab3da4/memcheck+racecheck+synccheck/r0: pass
+[09:13:31] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_7/p651e6280dfcc/sb0c23deb6b16/memcheck+racecheck+synccheck/r0: pass
+[09:13:32] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_4/p1a632afe6571/sdb9be114fcd7/memcheck+racecheck+synccheck/r0: pass
+[09:13:33] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_extensions_4/pcb5a76d7a016/s19e7d73bd67c/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:13:33] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_extensions_5/p0633dc87e48e/s019bd4525047/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:13:34] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_extensions_6/p92d8b19f0301/saa4990fb89a9/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:13:38] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_196/p6da70eec2776/s29d79757d621/memcheck+racecheck+synccheck/r1: fail
+[09:13:38] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_182/pf0b2e2f2d8ec/s3f69eeed51cb/memcheck+racecheck+synccheck/r1: fail
+[09:13:39] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_152/pb5ff2df1ad1a/s65d69a283ba0/memcheck+racecheck+synccheck/r1: pass
+[09:13:39] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_151/p0a71f552e1e0/s0ef2a27d9e36/memcheck+racecheck+synccheck/r1: fail
+[09:13:40] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_51/p5a6fdb479537/s47e2a5c8231c/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:13:40] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_187/pdd7ce08c61af/sd61a2e02df3f/memcheck+racecheck+synccheck/r1: fail
+[09:13:41] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level1_10/pf09815c1a35b/s42a91d62c0be/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:13:41] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_51/p5a6fdb479537/s47e2a5c8231c/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:13:46] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_68/pd871982c137e/s50ad82f576f3/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:13:47] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_68/pd871982c137e/s50ad82f576f3/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:13:49] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_extensions_6/p92d8b19f0301/saa4990fb89a9/memcheck+racecheck+synccheck/r1: pass
+[09:13:49] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_extensions_4/pcb5a76d7a016/s19e7d73bd67c/memcheck+racecheck+synccheck/r1: pass
+[09:13:50] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_extensions_5/p0633dc87e48e/s019bd4525047/memcheck+racecheck+synccheck/r1: pass
+[09:13:51] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_116/p06f18c08807b/s2bc9a5c2c3ec/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:13:51] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_1/pccf0049f6e0b/safe95535573a/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:13:52] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level1_10/pf09815c1a35b/s42a91d62c0be/memcheck+racecheck+synccheck/r1: pass
+[09:13:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_116/p06f18c08807b/s2bc9a5c2c3ec/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:13:55] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_12/p5a7842b5392b/sba84275801ad/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:14:03] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_1/pccf0049f6e0b/safe95535573a/memcheck+racecheck+synccheck/r1: pass
+[09:14:04] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_141/p1328f9c3b2a6/see09078c5cd1/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:14:06] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/cublas_level2_12/p5a7842b5392b/sba84275801ad/memcheck+racecheck+synccheck/r1 epoch 1 (will rely on ledger arbitration)
+[09:14:06] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_12/p5a7842b5392b/sba84275801ad/memcheck+racecheck+synccheck/r1: pass
+[09:14:08] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_153/pc294e313700d/s2a510299d591/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:14:16] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_51/p5a6fdb479537/s47e2a5c8231c/memcheck+racecheck+synccheck/r1: pass
+[09:14:18] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_51/p5a6fdb479537/s47e2a5c8231c/memcheck+racecheck+synccheck/r2: pass
+[09:14:18] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_17/pda88c7415411/s5282accca579/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:14:19] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_17/pda88c7415411/s5282accca579/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:14:28] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_153/pc294e313700d/s2a510299d591/memcheck+racecheck+synccheck/r1: fail
+[09:14:30] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_21/p33dea6d7822a/s7ebb3d5ee8ee/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:14:31] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_68/pd871982c137e/s50ad82f576f3/memcheck+racecheck+synccheck/r1: fail
+[09:14:32] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_68/pd871982c137e/s50ad82f576f3/memcheck+racecheck+synccheck/r2: fail
+[09:14:32] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_21/p33dea6d7822a/s7ebb3d5ee8ee/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:14:34] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_29/pbf15aaff1519/s58173872be74/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:15:06] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_17/pda88c7415411/s5282accca579/memcheck+racecheck+synccheck/r1: pass
+[09:15:06] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_17/pda88c7415411/s5282accca579/memcheck+racecheck+synccheck/r2: pass
+[09:15:07] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_1/pbaf6b400773c/sc52e83a736c2/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:15:08] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_15/p9ec0a2ffe4d4/s07f87de62e84/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:15:12] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_29/pbf15aaff1519/s58173872be74/memcheck+racecheck+synccheck/r1: pass
+[09:15:14] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_1/pbaf6b400773c/sc52e83a736c2/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:15:22] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_141/p1328f9c3b2a6/see09078c5cd1/memcheck+racecheck+synccheck/r1: pass
+[09:15:22] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_1/pbaf6b400773c/sc52e83a736c2/memcheck+racecheck+synccheck/r1: fail
+[09:15:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_15/p9ec0a2ffe4d4/s07f87de62e84/memcheck+racecheck+synccheck/r1: pass
+[09:15:23] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_3/pa4ee0ee9ee94/s677111728e95/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:15:24] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_3/pa4ee0ee9ee94/s677111728e95/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:15:24] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_16/p6c26abc76720/sa0408c0f0b86/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:15:27] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_1/pbaf6b400773c/sc52e83a736c2/memcheck+racecheck+synccheck/r2: fail
+[09:15:28] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_31/pe4ed3de29514/s38c9a75016a3/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:15:37] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_3/pa4ee0ee9ee94/s677111728e95/memcheck+racecheck+synccheck/r1: fail
+[09:15:39] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_3/pa4ee0ee9ee94/s677111728e95/memcheck+racecheck+synccheck/r2: fail
+[09:15:39] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_31/pe4ed3de29514/s38c9a75016a3/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:15:40] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_16/p6c26abc76720/sa0408c0f0b86/memcheck+racecheck+synccheck/r1: pass
+[09:15:40] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:15:41] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:17:47] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/memcheck+racecheck+synccheck/r2: fail
+[09:17:47] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/memcheck+racecheck+synccheck/r1 epoch 1 (will rely on ledger arbitration)
+[09:17:47] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/memcheck+racecheck+synccheck/r1: fail
+[09:17:49] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_31/pe4ed3de29514/s38c9a75016a3/memcheck+racecheck+synccheck/r1: fail
+[09:17:49] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_4/p1a632afe6571/sdb9be114fcd7/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:17:51] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_4/p1a632afe6571/sdb9be114fcd7/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:17:51] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_17/p83b2ff7082b3/sfd90df94ef5b/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:17:55] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cudnn_31/pe4ed3de29514/s38c9a75016a3/memcheck+racecheck+synccheck/r2: fail
+[09:17:57] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_5/p85674b135218/se19eecab3da4/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:18:03] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_17/p83b2ff7082b3/sfd90df94ef5b/memcheck+racecheck+synccheck/r1: pass
+[09:18:05] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/curand_6/p85a94de69661/s84a6211414de/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:19:36] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_116/p06f18c08807b/s2bc9a5c2c3ec/memcheck+racecheck+synccheck/r1: pass
+[09:19:38] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusolver_1/pb3d647e10d0b/se37774bdd218/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:19:40] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_116/p06f18c08807b/s2bc9a5c2c3ec/memcheck+racecheck+synccheck/r2: pass
+[09:19:42] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusolver_6/pf8b7dc7782a2/s414cf2693c8f/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:20:19] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_21/p33dea6d7822a/s7ebb3d5ee8ee/memcheck+racecheck+synccheck/r1: fail
+[09:20:21] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_23/p14e586af547c/s58f8bf5d2bd3/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:20:22] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_21/p33dea6d7822a/s7ebb3d5ee8ee/memcheck+racecheck+synccheck/r2: fail
+[09:20:24] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_23/p14e586af547c/s58f8bf5d2bd3/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:21:21] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_4/p1a632afe6571/sdb9be114fcd7/memcheck+racecheck+synccheck/r1: pass
+[09:21:23] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_26/p5f6b9761068e/s78f70d8159cc/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_26/p5f6b9761068e/s78f70d8159cc/memcheck+racecheck+synccheck/r1: pass
+[09:24:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_6/p85a94de69661/s84a6211414de/memcheck+racecheck+synccheck/r1: pass
+[09:24:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_4/p1a632afe6571/sdb9be114fcd7/memcheck+racecheck+synccheck/r2: pass
+[09:24:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/curand_5/p85674b135218/se19eecab3da4/memcheck+racecheck+synccheck/r1: pass
+[09:24:07] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusolver_6/pf8b7dc7782a2/s414cf2693c8f/memcheck+racecheck+synccheck/r2: fail
+[09:24:08] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/cusparse_23/p14e586af547c/s58f8bf5d2bd3/memcheck+racecheck+synccheck/r2 epoch 1 (will rely on ledger arbitration)
+[09:24:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_23/p14e586af547c/s58f8bf5d2bd3/memcheck+racecheck+synccheck/r2: pass
+[09:24:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_23/p14e586af547c/s58f8bf5d2bd3/memcheck+racecheck+synccheck/r1: pass
+[09:24:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusolver_1/pb3d647e10d0b/se37774bdd218/memcheck+racecheck+synccheck/r2: pass
+[09:24:08] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_28/p04022ced380d/sef7808db810c/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:09] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_19/p4a1b5b91a680/sa9adc5a97482/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:09] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_28/p04022ced380d/sef7808db810c/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:24:10] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_3/p4606733d4284/s6d1ee5e66470/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_3/p4606733d4284/s6d1ee5e66470/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:24:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_4/p539b62a079a7/s72762de4424b/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_4/p539b62a079a7/s72762de4424b/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:24:12] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_6/p3e265ca0c569/s9786e16ed028/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:21] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_28/p04022ced380d/sef7808db810c/memcheck+racecheck+synccheck/r1: pass
+[09:24:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_28/p04022ced380d/sef7808db810c/memcheck+racecheck+synccheck/r2: pass
+[09:24:23] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_6/p3e265ca0c569/s9786e16ed028/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:24:25] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_7/p218f6f2ad8e4/sc7242183a515/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:27] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_3/p4606733d4284/s6d1ee5e66470/memcheck+racecheck+synccheck/r1: pass
+[09:24:31] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_4/p539b62a079a7/s72762de4424b/memcheck+racecheck+synccheck/r1: pass
+[09:24:32] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_7/p218f6f2ad8e4/sc7242183a515/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:24:34] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/cusparse_3/p4606733d4284/s6d1ee5e66470/memcheck+racecheck+synccheck/r2 epoch 1 (will rely on ledger arbitration)
+[09:24:34] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_3/p4606733d4284/s6d1ee5e66470/memcheck+racecheck+synccheck/r2: pass
+[09:24:34] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_19/p4a1b5b91a680/sa9adc5a97482/memcheck+racecheck+synccheck/r1: pass
+[09:24:34] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/cusparse_4/p539b62a079a7/s72762de4424b/memcheck+racecheck+synccheck/r2 epoch 1 (will rely on ledger arbitration)
+[09:24:34] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_4/p539b62a079a7/s72762de4424b/memcheck+racecheck+synccheck/r2: pass
+[09:24:35] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_6/p3e265ca0c569/s9786e16ed028/memcheck+racecheck+synccheck/r1: pass
+[09:24:35] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_8/p6518271dca1c/sa92861e11de2/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:37] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/ref/cusparse_7/p218f6f2ad8e4/sc7242183a515/memcheck+racecheck+synccheck/r1 epoch 1 (will rely on ledger arbitration)
+[09:24:37] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_7/p218f6f2ad8e4/sc7242183a515/memcheck+racecheck+synccheck/r1: pass
+[09:24:37] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_8/p6518271dca1c/sa92861e11de2/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 1)
+[09:24:38] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_2/p5cffae46417e/s92a001c851be/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:41] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_6/p3e265ca0c569/s9786e16ed028/memcheck+racecheck+synccheck/r2: pass
+[09:24:42] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_22/pfd35760a0472/s3747c2622abe/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:42] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_3/pb1449b747a0e/s78f50373327c/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_4/p696cc1349bbd/sff8b037ea781/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_5/p501a9674a976/s0784968174db/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_7/p218f6f2ad8e4/sc7242183a515/memcheck+racecheck+synccheck/r2: pass
+[09:24:45] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_6/p8a1795fab980/s43a5f9c09110/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:46] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_8/p6518271dca1c/sa92861e11de2/memcheck+racecheck+synccheck/r1: pass
+[09:24:47] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/cusparse_8/p6518271dca1c/sa92861e11de2/memcheck+racecheck+synccheck/r2: pass
+[09:24:48] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_7/p3a2112426ba3/s111d30c06cc1/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:49] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_8/pa1e91106cf9f/s1c22d8c8e563/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:24:52] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_2/p5cffae46417e/s92a001c851be/memcheck+racecheck+synccheck/r1: pass
+[09:24:54] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_22/pfd35760a0472/s3747c2622abe/memcheck+racecheck+synccheck/r1: pass
+[09:24:54] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_8/pa1e91106cf9f/s1c22d8c8e563/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:55] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_9/pa79ec2f887b8/s59520d3f8ca7/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:24:56] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_3/pb1449b747a0e/s78f50373327c/memcheck+racecheck+synccheck/r1: pass
+[09:24:56] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_4/p696cc1349bbd/sff8b037ea781/memcheck+racecheck+synccheck/r1: pass
+[09:24:57] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level2_9/pa79ec2f887b8/s59520d3f8ca7/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:24:57] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_5/p501a9674a976/s0784968174db/memcheck+racecheck+synccheck/r1: pass
+[09:24:58] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_6/p8a1795fab980/s43a5f9c09110/memcheck+racecheck+synccheck/r1: pass
+[09:24:59] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level3_12/p4ef64123879e/s0b4e530d9870/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:00] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level3_2/p1d1205c4e6b4/s0aad356bd562/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:01] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_7/p3a2112426ba3/s111d30c06cc1/memcheck+racecheck+synccheck/r1: pass
+[09:25:02] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cublas_level3_3/p659b014a2dda/s89662f8c6754/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:05] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_8/pa1e91106cf9f/s1c22d8c8e563/memcheck+racecheck+synccheck/r0: fail
+[09:25:05] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_100/p5bb323be01e3/s1c690f5653c5/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:07] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_102/p315856f908bf/s6560a2b74ba7/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_8/pa1e91106cf9f/s1c22d8c8e563/memcheck+racecheck+synccheck/r1: fail
+[09:25:08] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_9/pa79ec2f887b8/s59520d3f8ca7/memcheck+racecheck+synccheck/r0: fail
+[09:25:09] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level2_9/pa79ec2f887b8/s59520d3f8ca7/memcheck+racecheck+synccheck/r1: fail
+[09:25:10] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_104/p78c4c3a4c199/scd3f35da1fb5/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:10] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_105/pd128c4ca47e9/s80668d2196e3/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:11] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level3_12/p4ef64123879e/s0b4e530d9870/memcheck+racecheck+synccheck/r1: pass
+[09:25:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_106/p9f4a4f36ba1f/s8ef739ca8c1b/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:13] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level3_2/p1d1205c4e6b4/s0aad356bd562/memcheck+racecheck+synccheck/r1: pass
+[09:25:13] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_109/pff35f21b2218/sa413d053fd22/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:25:14] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_109/pff35f21b2218/sa413d053fd22/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:19] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_100/p5bb323be01e3/s1c690f5653c5/memcheck+racecheck+synccheck/r1: fail
+[09:25:22] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cublas_level3_3/p659b014a2dda/s89662f8c6754/memcheck+racecheck+synccheck/r1: fail
+[09:25:30] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_102/p315856f908bf/s6560a2b74ba7/memcheck+racecheck+synccheck/r1: fail
+[09:25:35] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_112/pc5ef69cb7a65/s97ec60761d8d/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:38] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_114/pe5c4680da150/s48e80d0436f6/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:38] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_104/p78c4c3a4c199/scd3f35da1fb5/memcheck+racecheck+synccheck/r1 epoch 1 (will rely on ledger arbitration)
+[09:25:40] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_104/p78c4c3a4c199/scd3f35da1fb5/memcheck+racecheck+synccheck/r1: fail
+[09:25:42] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_106/p9f4a4f36ba1f/s8ef739ca8c1b/memcheck+racecheck+synccheck/r1 epoch 1 (will rely on ledger arbitration)
+[09:25:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_106/p9f4a4f36ba1f/s8ef739ca8c1b/memcheck+racecheck+synccheck/r1: pass
+[09:25:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_109/pff35f21b2218/sa413d053fd22/memcheck+racecheck+synccheck/r0: fail
+[09:25:46] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_109/pff35f21b2218/sa413d053fd22/memcheck+racecheck+synccheck/r1: fail
+[09:25:46] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_119/pba505f14de81/s330a419e3cae/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:46] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_105/pd128c4ca47e9/s80668d2196e3/memcheck+racecheck+synccheck/r1: fail
+[09:25:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_124/p521ff107fbec/s493dabd7f0e6/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_125/p7a62db38b219/sd89b490564d4/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:55] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_127/pcaf3eac01deb/s22928b936e63/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:56] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_128/p7bea0186fe12/sd349e41b805b/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:25:57] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_129/p7b662b3e228f/sce96932105b1/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:26:05] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_114/pe5c4680da150/s48e80d0436f6/memcheck+racecheck+synccheck/r1: fail
+[09:26:07] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_136/p236cc936c4d3/sbb6f041242d4/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:27:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_128/p7bea0186fe12/sd349e41b805b/memcheck+racecheck+synccheck/r1: fail
+[09:27:23] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_129/p7b662b3e228f/sce96932105b1/memcheck+racecheck+synccheck/r1 epoch 1 (will rely on ledger arbitration)
+[09:27:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_129/p7b662b3e228f/sce96932105b1/memcheck+racecheck+synccheck/r1: fail
+[09:27:24] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_112/pc5ef69cb7a65/s97ec60761d8d/memcheck+racecheck+synccheck/r1: fail
+[09:27:24] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_195/p542aec3ddd4f/s25ebbeb4e803/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:27:25] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_125/p7a62db38b219/sd89b490564d4/memcheck+racecheck+synccheck/r1: fail
+[09:27:25] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_127/pcaf3eac01deb/s22928b936e63/memcheck+racecheck+synccheck/r1: fail
+[09:27:25] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_197/p1d97c5722fe0/saf3b553b5b6a/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:27:26] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_200/p0a55779a9933/s4a7104e66011/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:27:26] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_136/p236cc936c4d3/sbb6f041242d4/memcheck+racecheck+synccheck/r1: fail
+[09:27:26] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_124/p521ff107fbec/s493dabd7f0e6/memcheck+racecheck+synccheck/r1: fail
+[09:27:27] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_201/p81fd987e8c6f/s0bda5dc464ec/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:27:27] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_119/pba505f14de81/s330a419e3cae/memcheck+racecheck+synccheck/r1: fail
+[09:27:27] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_204/pcdbdc12a9d0f/sd4847b994097/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:27:28] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_207/p3b0bc03e0b52/s45086afda626/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:27:29] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_21/p33dea6d7822a/s30f5635c8615/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:27:29] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_21/p33dea6d7822a/s30f5635c8615/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:27:49] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_195/p542aec3ddd4f/s25ebbeb4e803/memcheck+racecheck+synccheck/r1: fail
+[09:27:49] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_200/p0a55779a9933/s4a7104e66011/memcheck+racecheck+synccheck/r1: fail
+[09:27:50] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_197/p1d97c5722fe0/saf3b553b5b6a/memcheck+racecheck+synccheck/r1: fail
+[09:27:50] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_211/p1bb92fddb40b/s6a5c78dd031f/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:27:51] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_201/p81fd987e8c6f/s0bda5dc464ec/memcheck+racecheck+synccheck/r1: fail
+[09:27:52] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_212/pe206110e5e4e/s526150f27be4/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:27:52] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_215/pa397d9a23623/s016f92111199/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:27:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_215/pa397d9a23623/s016f92111199/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:11] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_207/p3b0bc03e0b52/s45086afda626/memcheck+racecheck+synccheck/r1 epoch 1 (will rely on ledger arbitration)
+[09:28:11] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_207/p3b0bc03e0b52/s45086afda626/memcheck+racecheck+synccheck/r1: pass
+[09:28:11] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_212/pe206110e5e4e/s526150f27be4/memcheck+racecheck+synccheck/r1: fail
+[09:28:12] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_216/p84ce3ef99dbd/sd74fa18556b1/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:13] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_217/p487e6bee547c/s4654bc693b2b/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:15] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_204/pcdbdc12a9d0f/sd4847b994097/memcheck+racecheck+synccheck/r1: fail
+[09:28:17] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_218/pba4a2df2dd04/sc23cf5e95db2/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:31] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_215/pa397d9a23623/s016f92111199/memcheck+racecheck+synccheck/r0: pass
+[09:28:33] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_219/pc462438cded9/sc1b3726500ff/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:34] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_215/pa397d9a23623/s016f92111199/memcheck+racecheck+synccheck/r1: pass
+[09:28:36] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_22/paf3673eb519b/s9b00d98232d9/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:28:39] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_217/p487e6bee547c/s4654bc693b2b/memcheck+racecheck+synccheck/r1: fail
+[09:28:40] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_22/paf3673eb519b/s9b00d98232d9/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:41] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_218/pba4a2df2dd04/sc23cf5e95db2/memcheck+racecheck+synccheck/r1: fail
+[09:28:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_220/p8f3fec44ffe3/s07feb9012cf5/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:43] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_211/p1bb92fddb40b/s6a5c78dd031f/memcheck+racecheck+synccheck/r1: fail
+[09:28:44] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_221/p2d3ba7465889/sf3f47bce75bc/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:48] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_219/pc462438cded9/sc1b3726500ff/memcheck+racecheck+synccheck/r1: fail
+[09:28:50] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_223/p5ed22e4384be/s407f7b2ec845/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:51] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_216/p84ce3ef99dbd/sd74fa18556b1/memcheck+racecheck+synccheck/r1: fail
+[09:28:51] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_22/paf3673eb519b/s9b00d98232d9/memcheck+racecheck+synccheck/r0: pass
+[09:28:52] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_224/p52d2f786316d/s03b4ddc4fb00/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:53] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_229/p2a560ad049b5/sd1c288d314ab/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:54] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_22/paf3673eb519b/s9b00d98232d9/memcheck+racecheck+synccheck/r1: pass
+[09:28:56] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_230/p96c74dbe3e07/s9238ea090ffb/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:57] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_220/p8f3fec44ffe3/s07feb9012cf5/memcheck+racecheck+synccheck/r1: fail
+[09:28:58] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_221/p2d3ba7465889/sf3f47bce75bc/memcheck+racecheck+synccheck/r1: fail
+[09:28:58] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_231/pf554b7fbc2d0/s00a51a40fa90/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:28:59] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_25/p27198841fc16/s1b31b1bfecf3/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:29:06] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_223/p5ed22e4384be/s407f7b2ec845/memcheck+racecheck+synccheck/r1: fail
+[09:29:08] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_91/p68f536d954be/s53ad9f21cbe3/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:29:11] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_224/p52d2f786316d/s03b4ddc4fb00/memcheck+racecheck+synccheck/r1: fail
+[09:29:12] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_229/p2a560ad049b5/sd1c288d314ab/memcheck+racecheck+synccheck/r1: fail
+[09:29:13] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_92/p31ad6867ab9e/s97e3f3c13fee/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:29:14] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_95/p5145c57551c7/s2d2e0304b36f/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:30:11] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_231/pf554b7fbc2d0/s00a51a40fa90/memcheck+racecheck+synccheck/r1: fail
+[09:30:12] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_25/p27198841fc16/s1b31b1bfecf3/memcheck+racecheck+synccheck/r1: fail
+[09:30:13] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_97/p8ba15ecdba87/scee0e15dda8b/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:30:14] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_98/pb42c45ea907e/s8a0d38103e3a/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:25] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_91/p68f536d954be/s53ad9f21cbe3/memcheck+racecheck+synccheck/r1: fail
+[09:31:26] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_95/p5145c57551c7/s2d2e0304b36f/memcheck+racecheck+synccheck/r1: fail
+[09:31:26] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_16/p4ff4ca26f871/s78084ef7bd26/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:27] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_230/p96c74dbe3e07/s9238ea090ffb/memcheck+racecheck+synccheck/r1: fail
+[09:31:27] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_186/pe7d15779c7ec/s56db140c767b/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:28] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/sbf7dcbc2c7e8/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:31:29] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_97/p8ba15ecdba87/scee0e15dda8b/memcheck+racecheck+synccheck/r1: fail
+[09:31:29] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_98/pb42c45ea907e/s8a0d38103e3a/memcheck+racecheck+synccheck/r1: fail
+[09:31:29] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_92/p31ad6867ab9e/s97e3f3c13fee/memcheck+racecheck+synccheck/r1: fail
+[09:31:30] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/sbf7dcbc2c7e8/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:32] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_213/pef0779d117d2/sbb9525ca54b5/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:33] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_23/p22ead8b60387/s5efbdfdf2512/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:31:40] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_186/pe7d15779c7ec/s56db140c767b/memcheck+racecheck+synccheck/r1: fail
+[09:31:42] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_16/p4ff4ca26f871/s78084ef7bd26/memcheck+racecheck+synccheck/r1: pass
+[09:31:42] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_23/p22ead8b60387/s5efbdfdf2512/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:43] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_24/p132a18934122/s22334cc16a75/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:45] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/sbf7dcbc2c7e8/memcheck+racecheck+synccheck/r0: pass
+[09:31:47] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_5/p10b6bf774294/s4696e6295ebe/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:47] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_23/p22ead8b60387/s5efbdfdf2512/memcheck+racecheck+synccheck/r0: pass
+[09:31:47] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_206/p8c4c21e6e008/sbf7dcbc2c7e8/memcheck+racecheck+synccheck/r1: pass
+[09:31:48] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_213/pef0779d117d2/sbb9525ca54b5/memcheck+racecheck+synccheck/r1: fail
+[09:31:49] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_8/pbd1fdc171f86/s0c22d5866c63/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:49] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_94/p872b4054b4cd/se040d7b07598/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:50] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_39/pa1185cd10259/se27fada258f0/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:52] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_21/p33dea6d7822a/s30f5635c8615/memcheck+racecheck+synccheck/r0: fail
+[09:31:53] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_24/p132a18934122/s22334cc16a75/memcheck+racecheck+synccheck/r1: fail
+[09:31:53] runpod-ssv2x1kvklqulv-san: lease LOST on ce1-0970b85/mut/CUDA_23/p22ead8b60387/s5efbdfdf2512/memcheck+racecheck+synccheck/r1 epoch 1 (will rely on ledger arbitration)
+[09:31:53] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_23/p22ead8b60387/s5efbdfdf2512/memcheck+racecheck+synccheck/r1: pass
+[09:31:54] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_44/p571c54b9d8db/scc085c780a0c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:31:55] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cudnn_44/p571c54b9d8db/scc085c780a0c/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:31:55] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_0/p7cd153fca445/sd7717e914d40/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:32:00] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_5/p10b6bf774294/s4696e6295ebe/memcheck+racecheck+synccheck/r1: fail
+[09:32:03] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cufft_4/p7678d0acba0f/se00d9ef371b7/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:32:04] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_39/pa1185cd10259/se27fada258f0/memcheck+racecheck+synccheck/r1: fail
+[09:32:05] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_94/p872b4054b4cd/se040d7b07598/memcheck+racecheck+synccheck/r1: fail
+[09:32:06] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_0/p3340a7c8d304/s0b567bac16cf/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 1)
+[09:32:07] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_0/p3340a7c8d304/s0b567bac16cf/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:32:10] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_44/p571c54b9d8db/scc085c780a0c/memcheck+racecheck+synccheck/r0: pass
+[09:32:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_1/pb3d647e10d0b/sc801eaa0a686/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:32:11] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cudnn_44/p571c54b9d8db/scc085c780a0c/memcheck+racecheck+synccheck/r1: pass
+[09:32:12] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_8/pbd1fdc171f86/s0c22d5866c63/memcheck+racecheck+synccheck/r1: pass
+[09:32:12] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_0/p7cd153fca445/sd7717e914d40/memcheck+racecheck+synccheck/r1: fail
+[09:32:13] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_12/pdcd93041acf3/s11db7aa94cc6/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:32:14] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_14/p926edbf90181/sa0d40bf81385/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:32:14] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_17/pc3f84ccd3397/sa04d1e3d291c/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:32:15] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cufft_4/p7678d0acba0f/se00d9ef371b7/memcheck+racecheck+synccheck/r0: pass
+[09:32:17] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/cusolver_18/p136769ca338c/s18a36f81bc55/memcheck+racecheck+synccheck/r1 (attempt 1, epoch 1)
+[09:35:59] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_1/pb3d647e10d0b/sc801eaa0a686/memcheck+racecheck+synccheck/r1: pass
+[09:35:59] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_12/pdcd93041acf3/s11db7aa94cc6/memcheck+racecheck+synccheck/r1: pass
+[09:36:18] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_14/p926edbf90181/sa0d40bf81385/memcheck+racecheck+synccheck/r1: pass
+[09:36:29] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_17/pc3f84ccd3397/sa04d1e3d291c/memcheck+racecheck+synccheck/r1: pass
+[09:36:35] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_18/p136769ca338c/s18a36f81bc55/memcheck+racecheck+synccheck/r1: pass
+[09:37:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_0/p3340a7c8d304/s0b567bac16cf/memcheck+racecheck+synccheck/r0: pass
+[09:37:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/cusolver_0/p3340a7c8d304/s0b567bac16cf/memcheck+racecheck+synccheck/r1: pass
+[09:37:55] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_21/p33dea6d7822a/s30f5635c8615/memcheck+racecheck+synccheck/r1: pass
+[09:40:09] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_179/pcb27f6a92e7b/s453baff584b4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 4)
+[09:40:10] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_51/p5a6fdb479537/s47e2a5c8231c/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[09:40:11] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/CUDA_29/pbf15aaff1519/s58173872be74/memcheck+racecheck+synccheck/r2 (attempt 1, epoch 2)
+[09:40:15] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_207/p3b0bc03e0b52/s5021cc208c37/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 4)
+[09:40:16] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_22/paf3673eb519b/s3c48a3ab7ad4/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 3)
+[09:40:17] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_185/pc5f7d0818957/sd5d6fe72d4ba/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[09:40:20] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[09:40:22] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/ref/cusparse_21/p6e28d32c6de1/sc9ff10f062d2/memcheck+racecheck+synccheck/r0 (attempt 1, epoch 2)
+[09:40:23] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/ref/CUDA_29/pbf15aaff1519/s58173872be74/memcheck+racecheck+synccheck/r2: pass
+[09:40:24] runpod-ssv2x1kvklqulv-san: claimed ce1-0970b85/mut/CUDA_168/peb34cc4327d6/s473d7e48a4ee/memcheck+racecheck+synccheck/r0 (attempt 2, epoch 3)
+[09:40:27] runpod-ssv2x1kvklqulv-san: result accepted for ce1-0970b85/mut/CUDA_22/paf3673eb519b/s3c48a3ab7ad4/memcheck+racecheck+synccheck/r0: pass
+[09:40:28] runpod-ssv2x1kvklqulv-san: stopping: no new claims; releasing 7 in-flight trial(s)
+[09:40:31] runpod-ssv2x1kvklqulv-san: released ce1-0970b85/mut/CUDA_179/pcb27f6a92e7b/s453baff584b4/memcheck+racecheck+synccheck/r0 (epoch 4): worker shutdown
+[09:40:33] runpod-ssv2x1kvklqulv-san: released ce1-0970b85/ref/CUDA_51/p5a6fdb479537/s47e2a5c8231c/memcheck+racecheck+synccheck/r0 (epoch 2): worker shutdown
+[09:40:35] runpod-ssv2x1kvklqulv-san: released ce1-0970b85/mut/CUDA_207/p3b0bc03e0b52/s5021cc208c37/memcheck+racecheck+synccheck/r0 (epoch 4): worker shutdown
+[09:40:37] runpod-ssv2x1kvklqulv-san: released ce1-0970b85/mut/CUDA_185/pc5f7d0818957/sd5d6fe72d4ba/memcheck+racecheck+synccheck/r0 (epoch 2): worker shutdown
+[09:40:38] runpod-ssv2x1kvklqulv-san: released ce1-0970b85/ref/cudnn_76/p53eece2f232e/s7b0595df7f70/memcheck+racecheck+synccheck/r0 (epoch 2): worker shutdown
+[09:40:40] runpod-ssv2x1kvklqulv-san: released ce1-0970b85/ref/cusparse_21/p6e28d32c6de1/sc9ff10f062d2/memcheck+racecheck+synccheck/r0 (epoch 2): worker shutdown
+[09:40:42] runpod-ssv2x1kvklqulv-san: released ce1-0970b85/mut/CUDA_168/peb34cc4327d6/s473d7e48a4ee/memcheck+racecheck+synccheck/r0 (epoch 3): worker shutdown
+[09:40:44] runpod-ssv2x1kvklqulv-san: released ce1-0970b85/mut/CUDA_131/p58e69b52f658/s1d249c8e569c/memcheck+racecheck+synccheck/r0 (epoch 4): worker shutdown
+[09:40:44] runpod-ssv2x1kvklqulv-san: killed 6 running phase(s)
+[09:40:46] runpod-ssv2x1kvklqulv-san: stopped

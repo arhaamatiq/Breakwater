@@ -1,0 +1,697 @@
+{
+ "upstream_sha": "0970b85c86b5415f9571b69e3b0c92a877b0436a",
+ "release": "2026-2",
+ "mode": "local",
+ "graded": 172,
+ "passed": 171,
+ "per_task": {
+  "cublas_applications/155": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_emulation/1": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_emulation/0": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/151": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/1": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/10": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/228": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/34": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/196": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/182": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/11": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/187": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/14": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/17": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/2": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/4": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/3": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/5": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/6": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level1/10": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/8": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_extensions/9": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/0": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/1": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/13": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/12": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/15": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level1/8": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/16": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/17": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/18": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/22": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/2": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/3": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/19": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/4": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/5": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/6": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/7": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/9": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level3/0": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level3/10": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level3/11": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level2/8": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level3/12": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level3/2": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level3/3": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level3/5": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level3/6": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/100": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/102": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/152": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/104": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level3/8": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level3/9": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/106": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/109": {
+   "passed": true,
+   "skipped": false
+  },
+  "cublas_level3/7": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/110": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/114": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/105": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/112": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/115": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/117": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/118": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/12": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/111": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/129": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/126": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/128": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/125": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/127": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/132": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/122": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/124": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/131": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/135": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/136": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/119": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/139": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/120": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/138": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/140": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/142": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/141": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/133": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/137": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/145": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/143": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/147": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/158": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/165": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/163": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/166": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/148": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/167": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/17": {
+   "passed": false,
+   "skipped": false
+  },
+  "CUDA/168": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/191": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/185": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/197": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/200": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/195": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/193": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/173": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/169": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/189": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/201": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/204": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/211": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/212": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/215": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/218": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/216": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/217": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/219": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/22": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/221": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/220": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/223": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/224": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/229": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/230": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/231": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/25": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/90": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/91": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/95": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/92": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/97": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/98": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/7": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/99": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/101": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/103": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/108": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/150": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/206": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/186": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/16": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/24": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/23": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/213": {
+   "passed": true,
+   "skipped": false
+  },
+  "cudnn/44": {
+   "passed": true,
+   "skipped": false
+  },
+  "cudnn/39": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/94": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/5": {
+   "passed": true,
+   "skipped": false
+  },
+  "CUDA/8": {
+   "passed": true,
+   "skipped": false
+  },
+  "cufft/0": {
+   "passed": true,
+   "skipped": false
+  },
+  "cufft/3": {
+   "passed": true,
+   "skipped": false
+  },
+  "cufft/4": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/1": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/0": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/12": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/14": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/17": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/18": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/20": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/21": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/19": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/23": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/22": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/25": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/26": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/3": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/27": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/28": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/5": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/4": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusolver/9": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusparse/22": {
+   "passed": true,
+   "skipped": false
+  },
+  "cusparse/5": {
+   "passed": true,
+   "skipped": false
+  }
+ }
+}

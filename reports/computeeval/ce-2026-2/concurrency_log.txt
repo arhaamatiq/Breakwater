@@ -1,0 +1,20 @@
+2026-11-29T05:38:23Z worker concurrency 28 -> 40
+2026-11-29T04:41Z pilot concurrency 12
+2026-11-29T04:44Z full run concurrency 20
+2026-11-29T05:20Z concurrency 20 -> 28
+2026-11-29T05:50:07Z concurrency 40 -> 28 (nvidia-smi contention; GPU info now cached)
+2026-11-29T06:01:18Z orchestrator relaunched, concurrency 28 (grader kills whole process tree on timeout)
+2026-11-29T06:46:59Z worker restarted (D2H cap 256 KB), concurrency 28
+2026-11-29T07:03:31Z pod 2 (ssv2x1kvklqulv, stock 24 GB RTX 4090) worker started, concurrency 32
+2026-11-29T05:51Z operator: 33 trials requeued (32 grader crashes in nvidia-smi under 40-slot load, 1 exhausted by worker restarts); no verdicts had been recorded for them
+2026-11-29T05:59Z operator: killed 6 orphaned compute-sanitizer/test.out processes left by worker restarts (grader did not kill process trees that change process group; fixed 06:02Z)
+2026-11-29T06:59Z pod 2 ssv2x1kvklqulv created (user approved a second GPU); worker 32 slots from 07:03Z
+2026-11-29T07:13Z-07:21Z both reverse tunnels dropped (network); no claims or submits for ~8 min; tunnels now supervised (auto-reconnect), pod sshd ClientAliveInterval 15
+2026-11-29T07:27Z sanitized gradings moved to their own pool (ce-gpu-san), 8 slots per pod; main workers 28 (pod1) / 32 (pod2)
+2026-11-29T07:55Z operator: 356 failed results that TIMED OUT inside the two overload windows (05:30-06:20Z, 07:00-07:40Z) archived to superseded_results.jsonl.gz and re-queued for re-grading; outside those windows timeouts were ~0 per 10 min
+2026-11-29T08:36:22Z scope: flaky 10 off / 2 on per representative; isolation 3 reps; hard stop at $9.50
+2026-11-29T09:40:07Z operator: 401 failed results that timed out while sanitized programs shared the GPU (07:40-09:40Z) archived to superseded_results_2.jsonl.gz and re-queued; no sanitized program running during re-grade
+2026-11-29T09:40:36Z san workers paused on both pods until replicates finish
+2026-11-29T10:36:06Z pod 2 ssv2x1kvklqulv workers stopped and pod terminated; pod 1 san worker restarted (8 slots) for the last sanitized re-grades
+2026-11-29T11:08:32Z pod 3 fuy6x02yrhnbc6 (EU-RO-1, 16 vCPU) created 11:05:44Z to finish: queued trials, isolation, verify, upstream-CLI repro; worker 14 slots, san 4
+2026-11-29T11:57:05Z pod 3 fuy6x02yrhnbc6 terminated after isolation, verify and upstream-CLI repro

@@ -1,0 +1,835 @@
+{
+ "rows": [
+  {
+   "id": "ref/CUDA/90",
+   "sanitizer": true,
+   "build_s": 3.1158,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.7518,
+   "synccheck_s": 0.4217,
+   "pass_wall_s": 1.0169,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/90/sync_remove:0:d360b2d2",
+   "sanitizer": true,
+   "build_s": 3.0542,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 9 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.6823,
+   "synccheck_s": 0.4273,
+   "pass_wall_s": 0.9134,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "27 <- 18"
+   ]
+  },
+  {
+   "id": "ref/CUDA/115",
+   "sanitizer": true,
+   "build_s": 3.1153,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.7913,
+   "synccheck_s": 0.4714,
+   "pass_wall_s": 0.9149,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/115/sync_remove:1:e08e9fa8",
+   "sanitizer": true,
+   "build_s": 3.126,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 1 error(s) or warning(s)",
+   "synccheck": "invalid",
+   "racecheck_s": 2.6451,
+   "synccheck_s": 0.4123,
+   "pass_wall_s": 0.9201,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "0 <- 32"
+   ]
+  },
+  {
+   "id": "ref/CUDA/137",
+   "sanitizer": true,
+   "build_s": 10.3008,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.6309,
+   "synccheck_s": 0.4197,
+   "pass_wall_s": 2.3465,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/137/sync_remove:0:146ec197",
+   "sanitizer": true,
+   "build_s": 10.062,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 6 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.6407,
+   "synccheck_s": 0.4214,
+   "pass_wall_s": 2.3245,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "0 <- 18"
+   ]
+  },
+  {
+   "id": "ref/CUDA/145",
+   "sanitizer": true,
+   "build_s": 2.951,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.8355,
+   "synccheck_s": 0.5962,
+   "pass_wall_s": 0.9489,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/145/sync_remove:0:b5c87c2c",
+   "sanitizer": true,
+   "build_s": 2.9597,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 11 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 1.5412,
+   "synccheck_s": 0.5716,
+   "pass_wall_s": 0.9464,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "45 <- 19",
+    "77 <- 19",
+    "103 <- 19"
+   ]
+  },
+  {
+   "id": "ref/CUDA/167",
+   "sanitizer": true,
+   "build_s": 5.2393,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 8.2805,
+   "synccheck_s": 6.2289,
+   "pass_wall_s": 1.3515,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/167/sync_remove:1:2cf0be3f",
+   "sanitizer": true,
+   "build_s": 5.2862,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 3 error(s) or warning(s)",
+   "synccheck": "invalid",
+   "racecheck_s": 92.667,
+   "synccheck_s": 5.4198,
+   "pass_wall_s": 1.3774,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "51 <- 33",
+    "51 <- 42",
+    "58 <- 33",
+    "58 <- 42"
+   ]
+  },
+  {
+   "id": "ref/CUDA/197",
+   "sanitizer": true,
+   "build_s": 3.0569,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 1.7942,
+   "synccheck_s": 0.4233,
+   "pass_wall_s": 0.9178,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/197/sync_remove:0:22cfd84b",
+   "sanitizer": true,
+   "build_s": 3.0378,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 5 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 4.1981,
+   "synccheck_s": 0.4221,
+   "pass_wall_s": 0.9206,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "41 <- 36"
+   ]
+  },
+  {
+   "id": "ref/CUDA/91",
+   "sanitizer": true,
+   "build_s": 2.4481,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.6667,
+   "synccheck_s": 0.495,
+   "pass_wall_s": 0.8629,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/91/sync_remove:0:6a0af026",
+   "sanitizer": true,
+   "build_s": 2.2731,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 6 error(s) or warning(s)",
+   "synccheck": "invalid",
+   "racecheck_s": 0.7606,
+   "synccheck_s": 0.4086,
+   "pass_wall_s": 0.7949,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "20 <- 16"
+   ]
+  },
+  {
+   "id": "ref/CUDA/117",
+   "sanitizer": true,
+   "build_s": 2.3016,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.6525,
+   "synccheck_s": 0.4408,
+   "pass_wall_s": 0.7914,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/117/sync_remove:0:a1fb865c",
+   "sanitizer": true,
+   "build_s": 2.3231,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 10 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.5976,
+   "synccheck_s": 0.4887,
+   "pass_wall_s": 0.7679,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "34 <- 14"
+   ]
+  },
+  {
+   "id": "ref/CUDA/138",
+   "sanitizer": true,
+   "build_s": 2.4373,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.7099,
+   "synccheck_s": 0.4469,
+   "pass_wall_s": 0.7862,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/138/sync_remove:0:bb1aa031",
+   "sanitizer": true,
+   "build_s": 2.4442,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 35 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.6002,
+   "synccheck_s": 0.4947,
+   "pass_wall_s": 0.7551,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "38 <- 47",
+    "38 <- 47",
+    "38 <- 47",
+    "46 <- 47",
+    "58 <- 47"
+   ]
+  },
+  {
+   "id": "ref/CUDA/147",
+   "sanitizer": true,
+   "build_s": 3.1507,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.6127,
+   "synccheck_s": 0.4335,
+   "pass_wall_s": 0.7766,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/147/sync_remove:0:74005b70",
+   "sanitizer": true,
+   "build_s": 3.0433,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 6 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.5978,
+   "synccheck_s": 0.4897,
+   "pass_wall_s": 0.8021,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "44 <- 36",
+    "44 <- 37",
+    "45 <- 36",
+    "45 <- 37"
+   ]
+  },
+  {
+   "id": "ref/CUDA/189",
+   "sanitizer": true,
+   "build_s": 7.9937,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 2.439,
+   "synccheck_s": 0.5025,
+   "pass_wall_s": 1.8886,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "112 <- 112"
+   ]
+  },
+  {
+   "id": "mut/CUDA/189/sync_remove:6:c5ee289f",
+   "sanitizer": true,
+   "build_s": 7.7468,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 1 error(s) or warning(s)",
+   "synccheck": "invalid",
+   "racecheck_s": 0.6229,
+   "synccheck_s": 0.4666,
+   "pass_wall_s": 1.8603,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "106 <- 112",
+    "112 <- 112"
+   ]
+  },
+  {
+   "id": "ref/CUDA/201",
+   "sanitizer": true,
+   "build_s": 3.1901,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.6987,
+   "synccheck_s": 0.4396,
+   "pass_wall_s": 0.7778,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/201/sync_remove:0:b481cde7",
+   "sanitizer": true,
+   "build_s": 3.1692,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 8 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 1.0225,
+   "synccheck_s": 0.4295,
+   "pass_wall_s": 0.7883,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "29 <- 23"
+   ]
+  },
+  {
+   "id": "ref/CUDA/110",
+   "sanitizer": true,
+   "build_s": 2.3537,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.7485,
+   "synccheck_s": 0.3791,
+   "pass_wall_s": 0.7686,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/110/sync_remove:0:653cbb62",
+   "sanitizer": true,
+   "build_s": 2.3345,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 8 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.7466,
+   "synccheck_s": 0.4401,
+   "pass_wall_s": 0.7883,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "28 <- 13"
+   ]
+  },
+  {
+   "id": "ref/CUDA/122",
+   "sanitizer": true,
+   "build_s": 5.0926,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.7122,
+   "synccheck_s": 0.4331,
+   "pass_wall_s": 1.8479,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/122/sync_remove:0:4999445f",
+   "sanitizer": true,
+   "build_s": 5.0787,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 7 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.6503,
+   "synccheck_s": 0.4415,
+   "pass_wall_s": 1.8828,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "39 <- 0",
+    "40 <- 0"
+   ]
+  },
+  {
+   "id": "ref/CUDA/139",
+   "sanitizer": true,
+   "build_s": 2.2578,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.5981,
+   "synccheck_s": 0.4334,
+   "pass_wall_s": 0.7859,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/139/sync_remove:0:c4c2c0a8",
+   "sanitizer": true,
+   "build_s": 2.2494,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 9 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.6366,
+   "synccheck_s": 0.449,
+   "pass_wall_s": 0.7792,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "46 <- 27",
+    "46 <- 27",
+    "47 <- 27",
+    "47 <- 27",
+    "48 <- 27",
+    "48 <- 27",
+    "49 <- 27",
+    "50 <- 27"
+   ]
+  },
+  {
+   "id": "ref/CUDA/148",
+   "sanitizer": true,
+   "build_s": 5.2032,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.606,
+   "synccheck_s": 0.4323,
+   "pass_wall_s": 0.7951,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/148/sync_remove:0:cea27196",
+   "sanitizer": true,
+   "build_s": 5.1065,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 14 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.5442,
+   "synccheck_s": 0.4314,
+   "pass_wall_s": 0.7678,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "37 <- 31",
+    "38 <- 30",
+    "38 <- 31"
+   ]
+  },
+  {
+   "id": "ref/CUDA/191",
+   "sanitizer": true,
+   "build_s": 2.4137,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 62.1624,
+   "synccheck_s": 0.4586,
+   "pass_wall_s": 0.9,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "62 <- 62",
+    "62 <- 71",
+    "62 <- 72",
+    "68 <- 62",
+    "68 <- 71",
+    "68 <- 72",
+    "69 <- 62",
+    "69 <- 71",
+    "69 <- 72",
+    "78 <- 62",
+    "78 <- 71",
+    "78 <- 72"
+   ]
+  },
+  {
+   "id": "mut/CUDA/191/sync_remove:0:75a7845b",
+   "sanitizer": true,
+   "build_s": 2.5658,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 8 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 63.4373,
+   "synccheck_s": 0.4475,
+   "pass_wall_s": 0.7903,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "62 <- 38",
+    "62 <- 62",
+    "62 <- 71",
+    "62 <- 72",
+    "68 <- 38",
+    "68 <- 62",
+    "68 <- 71",
+    "68 <- 72",
+    "69 <- 38",
+    "69 <- 62",
+    "69 <- 71",
+    "69 <- 72",
+    "78 <- 38",
+    "78 <- 62",
+    "78 <- 71",
+    "78 <- 72"
+   ]
+  },
+  {
+   "id": "ref/CUDA/204",
+   "sanitizer": true,
+   "build_s": 3.0984,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 54.0393,
+   "synccheck_s": 2.4453,
+   "pass_wall_s": 0.7742,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "42 <- 36",
+    "56 <- 36"
+   ]
+  },
+  {
+   "id": "mut/CUDA/204/sync_remove:0:fc15ec7b",
+   "sanitizer": true,
+   "build_s": 3.0794,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 2 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 9.2811,
+   "synccheck_s": 2.4525,
+   "pass_wall_s": 0.8304,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "42 <- 21",
+    "42 <- 22",
+    "42 <- 36",
+    "56 <- 21",
+    "56 <- 22",
+    "56 <- 36",
+    "53 <- 21",
+    "53 <- 22"
+   ]
+  },
+  {
+   "id": "ref/CUDA/112",
+   "sanitizer": true,
+   "build_s": 3.6849,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 1.4613,
+   "synccheck_s": 0.4255,
+   "pass_wall_s": 0.9523,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/112/sync_remove:0:754ad422",
+   "sanitizer": true,
+   "build_s": 3.7369,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 40.4167,
+   "synccheck_s": 0.4234,
+   "pass_wall_s": 0.9481,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "82 <- 21",
+    "82 <- 74",
+    "89 <- 21",
+    "89 <- 74",
+    "89 <- 82",
+    "96 <- 21",
+    "96 <- 74",
+    "96 <- 82",
+    "96 <- 89",
+    "110 <- 21",
+    "110 <- 74",
+    "110 <- 82",
+    "110 <- 89",
+    "110 <- 96",
+    "115 <- 21",
+    "115 <- 74",
+    "115 <- 82",
+    "115 <- 89",
+    "115 <- 96",
+    "115 <- 110"
+   ]
+  },
+  {
+   "id": "ref/CUDA/129",
+   "sanitizer": true,
+   "build_s": 2.9376,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.6356,
+   "synccheck_s": 0.4249,
+   "pass_wall_s": 0.9567,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/129/sync_remove:0:7f9313ca",
+   "sanitizer": true,
+   "build_s": 2.9201,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 5 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.6339,
+   "synccheck_s": 0.4194,
+   "pass_wall_s": 0.9304,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "61 <- 49"
+   ]
+  },
+  {
+   "id": "ref/CUDA/142",
+   "sanitizer": true,
+   "build_s": 3.9444,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.7359,
+   "synccheck_s": 0.4241,
+   "pass_wall_s": 0.9471,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/142/sync_remove:0:bc4ccdab",
+   "sanitizer": true,
+   "build_s": 3.9535,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 14 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.7408,
+   "synccheck_s": 0.4205,
+   "pass_wall_s": 0.9469,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "78 <- 0",
+    "79 <- 0",
+    "80 <- 0"
+   ]
+  },
+  {
+   "id": "ref/CUDA/158",
+   "sanitizer": true,
+   "build_s": 3.7419,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.7466,
+   "synccheck_s": 0.4252,
+   "pass_wall_s": 1.0328,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/158/sync_remove:0:bbe0193e",
+   "sanitizer": true,
+   "build_s": 3.6599,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 32 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.6856,
+   "synccheck_s": 0.4259,
+   "pass_wall_s": 1.001,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "55 <- 0",
+    "83 <- 0",
+    "86 <- 0",
+    "89 <- 0",
+    "92 <- 0"
+   ]
+  },
+  {
+   "id": "ref/CUDA/193",
+   "sanitizer": true,
+   "build_s": 5.2424,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 7.0057,
+   "synccheck_s": 5.9791,
+   "pass_wall_s": 1.3442,
+   "pass_flag_new": false,
+   "pass_pairs": []
+  },
+  {
+   "id": "mut/CUDA/193/sync_remove:0:d6dbe017",
+   "sanitizer": true,
+   "build_s": 5.4386,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 7 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 93.1212,
+   "synccheck_s": 5.8828,
+   "pass_wall_s": 1.3209,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "94 <- 64",
+    "94 <- 66",
+    "94 <- 77",
+    "94 <- 79",
+    "100 <- 64",
+    "100 <- 66",
+    "100 <- 77",
+    "100 <- 79",
+    "112 <- 64",
+    "112 <- 66",
+    "112 <- 77",
+    "112 <- 79"
+   ]
+  },
+  {
+   "id": "ref/CUDA/220",
+   "sanitizer": true,
+   "build_s": 4.5276,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.9331,
+   "synccheck_s": 0.5224,
+   "pass_wall_s": 0.9214,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "51 <- 51",
+    "63 <- 65",
+    "64 <- 64"
+   ]
+  },
+  {
+   "id": "mut/CUDA/220/sync_remove:2:c68568db",
+   "sanitizer": true,
+   "build_s": 4.5383,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 7 error(s) or warning(s)",
+   "synccheck": "passed",
+   "racecheck_s": 0.9468,
+   "synccheck_s": 0.5235,
+   "pass_wall_s": 0.9308,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "25 <- 43",
+    "51 <- 51",
+    "63 <- 65",
+    "64 <- 64"
+   ]
+  }
+ ],
+ "latent": [
+  {
+   "id": "latent/CUDA/140",
+   "sanitizer": true,
+   "build_s": 2.679,
+   "racecheck": "passed",
+   "racecheck_reason": "clean",
+   "synccheck": "passed",
+   "racecheck_s": 0.6136,
+   "synccheck_s": 0.3857,
+   "pass_wall_s": 0.7811,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "38 <- 20"
+   ]
+  },
+  {
+   "id": "latent/CUDA/165",
+   "sanitizer": true,
+   "build_s": 2.3393,
+   "racecheck": "failed",
+   "racecheck_reason": "sanitizer reported 1 error(s) or warning(s)",
+   "synccheck": "invalid",
+   "racecheck_s": 0.6337,
+   "synccheck_s": 0.3591,
+   "pass_wall_s": 0.779,
+   "pass_flag_new": true,
+   "pass_pairs": [
+    "22 <- 14"
+   ]
+  }
+ ],
+ "skipped": [],
+ "budget_s": 900.0,
+ "containers": 4,
+ "provenance": {
+  "clang": "Ubuntu clang version 23.1.6 (++20261116013850+5b10d2d74929-1~exp1~20261116133903.98)",
+  "opt": "Optimized build.",
+  "llvm_apt": "1:23.1.6~++20261116013850+5b10d2d74929-1~exp1~20261116133903.98",
+  "nvcc": "Cuda compilation tools, release 13.1, V13.1.80",
+  "cudnn": "libcudnn9=\nlibcudnn9-cuda-13=9.20.0.48-1\nlibcudnn9-dev=\nlibcudnn9-dev-cuda-12=\nlibcudnn9-dev-cuda-13=9.20.0.48-1\nlibcudnn9-headers=\nlibcudnn9-headers-cuda-13=9.20.0.48-1\nlibcudnn9-jit=\nlibcudnn9-jit-dev=\nlibcudnn9-jit-static=",
+  "cutlass": "e05f953a5b3d38adc240df2ff928e0421c2abba3",
+  "cccl_overlay_patch": "851c851\n< _CCCL_HOST basic_string_view(::std::basic_string<_CharT, ::std::char_traits<_CharT>, _Alloc>)\n---\n> _CCCL_HOST_DEVICE basic_string_view(::std::basic_string<_CharT, ::std::char_traits<_CharT>, _Alloc>)\n855c855\n< _CCCL_HOST basic_string_view(::std::basic_string<_CharT, _Traits, _Alloc>) -> basic_string_view<_CharT, _Traits>;\n---\n> _CCCL_HOST_DEVICE basic_string_view(::std::basic_string<_CharT, _Traits, _Alloc>) -> basic_string_view<_CharT, _Traits>;\n860c860\n< _CCCL_HOST basic_string_view(::std::basic_string_view<_CharT>) -> basic_string_view<_CharT>;\n---\n> _CCCL_HOST_DEVICE basic_string_view(::std::basic_string_view<_CharT>) -> basic_string_view<_CharT>;\n863c863\n< _CCCL_HOST basic_string_view(::std::basic_string_view<_CharT, _Traits>) -> basic_string_view<_CharT, _Traits>;\n---\n> _CCCL_HOST_DEVICE basic_string_view(::std::basic_string_view<_CharT, _Traits>) -> basic_string_view<_CharT, _Traits>;",
+  "plugin_sha256": "dc9ea3013830112aa8114791c335794846b3c68886d2da2711c121a5426d0765",
+  "pass_source_sha256": "fab5af9ce81a60ccb2a5a8123a09127883e76d84541fd0e4e94b283069a02b0a",
+  "os": "Ubuntu 24.04.3 LTS",
+  "cpu": "2 vCPU, unknown",
+  "mem": "169 GiB",
+  "nvidia_smi": "NVIDIA L4, 8.9, 620.70.06, 23034 MiB",
+  "cuda_driver_version": "",
+  "compute_sanitizer": "Version 2025.4.0.0 (build 36782660) (public-release)"
+ },
+ "est_usd": 0.2024
+}

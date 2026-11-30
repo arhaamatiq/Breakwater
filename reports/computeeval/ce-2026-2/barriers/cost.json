@@ -1,0 +1,10 @@
+{
+ "analyze_usd": 0.02439,
+ "l4_usd": 0.2024,
+ "total_usd": 0.2268,
+ "rates_usd_per_s": {
+  "cpu_core": 1.31e-05,
+  "mem_gib": 2.22e-06,
+  "l4": 0.000222
+ }
+}

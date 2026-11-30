@@ -1,0 +1,40 @@
+{
+ "rate_usd_per_hour": 0.89,
+ "cloud": "Runpod SECURE, 1x RTX 4090 per pod",
+ "pods": [
+  {
+   "id": "ggtkheggxpavje",
+   "role": "pod 1 (RTX 4090 48 GB-modified)",
+   "created": "2026-11-29T04:35:37Z",
+   "terminated": "2026-11-29T10:41Z",
+   "hours": 6.09,
+   "usd_by_uptime": 5.42,
+   "note": "host lost network at 10:28Z; terminated unreachable"
+  },
+  {
+   "id": "ssv2x1kvklqulv",
+   "role": "pod 2 (RTX 4090 24 GB)",
+   "created": "2026-11-29T06:59:19Z",
+   "terminated": "2026-11-29T10:36Z",
+   "hours": 3.61,
+   "usd_by_uptime": 3.21
+  },
+  {
+   "id": "fuy6x02yrhnbc6",
+   "role": "pod 3 (RTX 4090 24 GB, EU-RO-1): queued trials, isolation, fix verification, upstream-CLI repro",
+   "created": "2026-11-29T11:05:44Z",
+   "terminated": "2026-11-29T11:57Z",
+   "hours": 0.86,
+   "usd_by_uptime": 0.77
+  }
+ ],
+ "usd_by_uptime_total": 9.4,
+ "balance_before_usd": 14.54,
+ "balance_after_usd": 4.55,
+ "balance_drop_usd": 9.99,
+ "of_which_other_pod_usd": 0.55,
+ "other_pod_note": "j0a4w65uw5tyb2 'stride-agent' (not part of this audit): GPU charge 03:00-04:00Z + volume storage since",
+ "audit_spend_usd_estimate": 9.44,
+ "cap_usd": 10.0,
+ "gradings": "see results.jsonl.gz (one row per grading)"
+}

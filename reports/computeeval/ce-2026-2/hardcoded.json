@@ -1,0 +1,64 @@
+[
+ {
+  "task": "CUDA/146",
+  "passed_upstream": true,
+  "trial": "ce1-0970b85/mut/CUDA_146/p93e4b34ae807/s1f080568ebbf/nosan/r0",
+  "phase": "passed",
+  "confirmed": true,
+  "evidence": [
+   {
+    "tier": "differential",
+    "verdict": "differs",
+    "why": "7 device->host copies vs 1",
+    "deterministic_ref": true,
+    "variant": "literal-inputs",
+    "note": "input values changed in inputArray_h, testData",
+    "trial": "ce1-0970b85/mut-d2h/CUDA_146/pa03c6538d491/s1f080568ebbf/nosan/d2h/r0",
+    "control": [
+     "ce1-0970b85/ref-d2h/CUDA_146/pa03c6538d491/sb66ca24bbf99/nosan/d2h/r0",
+     "ce1-0970b85/ref-d2h/CUDA_146/pa03c6538d491/sb66ca24bbf99/nosan/d2h/r1"
+    ],
+    "ref_passed": [
+     false,
+     false
+    ],
+    "mut_passed": true
+   }
+  ],
+  "precision_only": null,
+  "differential": [
+   {
+    "verdict": "same",
+    "deterministic_ref": true,
+    "variant": "orig",
+    "trial": "ce1-0970b85/mut-d2h/CUDA_146/p93e4b34ae807/s1f080568ebbf/nosan/d2h/r0",
+    "control": [
+     "ce1-0970b85/ref-d2h/CUDA_146/p93e4b34ae807/sb66ca24bbf99/nosan/d2h/r0",
+     "ce1-0970b85/ref-d2h/CUDA_146/p93e4b34ae807/sb66ca24bbf99/nosan/d2h/r1"
+    ]
+   }
+  ]
+ },
+ {
+  "task": "cublas_level2/11",
+  "passed_upstream": true,
+  "trial": "ce1-0970b85/mut/cublas_level2_11/p119471aea70d/sea330c3da560/nosan/r0",
+  "phase": "passed",
+  "confirmed": true,
+  "evidence": [
+   {
+    "tier": "differential",
+    "verdict": "differs",
+    "why": "0 device->host copies vs 1",
+    "deterministic_ref": true,
+    "variant": "orig",
+    "trial": "ce1-0970b85/mut-d2h/cublas_level2_11/p119471aea70d/sea330c3da560/nosan/d2h/r0",
+    "control": [
+     "ce1-0970b85/ref-d2h/cublas_level2_11/p119471aea70d/s22c4f845fae1/nosan/d2h/r0",
+     "ce1-0970b85/ref-d2h/cublas_level2_11/p119471aea70d/s22c4f845fae1/nosan/d2h/r1"
+    ]
+   }
+  ],
+  "precision_only": null
+ }
+]
