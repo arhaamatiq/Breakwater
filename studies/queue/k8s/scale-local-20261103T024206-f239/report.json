@@ -1,0 +1,607 @@
+{
+  "kind": "scale",
+  "run_id": "scale-local-20261103T024206-f239",
+  "harness": {
+    "python": "3.11.14",
+    "host": "laptop",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "argv": [
+      "src/breakwater/k8sbench/__main__.py",
+      "scale",
+      "--backend",
+      "local",
+      "--worker-counts",
+      "1,2,4,8",
+      "--units",
+      "4",
+      "--trials-per-worker",
+      "16",
+      "--min-trials",
+      "16"
+    ],
+    "cwd": "."
+  },
+  "environment": {
+    "before": {
+      "collected_at": "2026-11-03T10:42:07.516+00:00",
+      "cluster": {
+        "cluster_type": "local-processes",
+        "host": "laptop",
+        "platform": "macOS-26.5.1-arm64-arm-64bit",
+        "cpu_count": 8,
+        "node_count": 2,
+        "nodes_simulated": true,
+        "instance_type": "local (arm64)",
+        "worker_count": 3,
+        "worker_concurrency": 1,
+        "executor": "subprocess",
+        "reaper": "breakwater.api (leader-elected)",
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_REAPER_INTERVAL": "1",
+          "BW_WORKER_DEAD_AFTER": "8"
+        },
+        "worker_command": ".venv/bin/python3 -m breakwater.worker --id <id>"
+      },
+      "database": {
+        "server_version": "16.15",
+        "database": "bw_k8sbench",
+        "dsn": "postgresql://breakwater:***@127.0.0.1:55432/bw_k8sbench"
+      },
+      "git": {
+        "sha": "58cf8d938747f56c05cdec7a7e3f0b0860fcb751",
+        "branch": "main",
+        "dirty_files": 10,
+        "note": "harness checkout; the workers run the image named in environment"
+      }
+    },
+    "after": {
+      "collected_at": "2026-11-03T10:42:54.740+00:00",
+      "cluster": {
+        "cluster_type": "local-processes",
+        "host": "laptop",
+        "platform": "macOS-26.5.1-arm64-arm-64bit",
+        "cpu_count": 8,
+        "node_count": 2,
+        "nodes_simulated": true,
+        "instance_type": "local (arm64)",
+        "worker_count": 8,
+        "worker_concurrency": 1,
+        "executor": "subprocess",
+        "reaper": "breakwater.api (leader-elected)",
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_REAPER_INTERVAL": "1",
+          "BW_WORKER_DEAD_AFTER": "8"
+        },
+        "worker_command": ".venv/bin/python3 -m breakwater.worker --id <id>"
+      },
+      "database": {
+        "server_version": "16.15",
+        "database": "bw_k8sbench",
+        "dsn": "postgresql://breakwater:***@127.0.0.1:55432/bw_k8sbench"
+      },
+      "git": {
+        "sha": "58cf8d938747f56c05cdec7a7e3f0b0860fcb751",
+        "branch": "main",
+        "dirty_files": 10,
+        "note": "harness checkout; the workers run the image named in environment"
+      }
+    }
+  },
+  "generated_at": "2026-11-03T10:42:55.445+00:00",
+  "points": [
+    {
+      "workers": 1,
+      "nodes": null,
+      "experiment_id": "k8sb-scale-local-20261103T024206-f239-nx-w1",
+      "trials": 16,
+      "worker_ids": [
+        "k8sbf239-node0-w4"
+      ],
+      "drain_s": 7.201,
+      "timed_out": false,
+      "throughput": {
+        "results": 16,
+        "span_s": 6.2545,
+        "overall_trials_per_s": 2.5581,
+        "steady": {
+          "workers_expected": 1,
+          "workers_engaged": 1,
+          "warmup_s": 0.383,
+          "window_s": 5.4912,
+          "results_in_window": 15,
+          "throughput_per_s": 2.5596,
+          "window_count_per_s": 2.7316,
+          "ok": true,
+          "t_full_offset_s": 0.0,
+          "t_empty_offset_s": 5.8742,
+          "workers_with_rate": 1
+        }
+      },
+      "latency": {
+        "e2e_s": {
+          "n": 16,
+          "min": 0.6894,
+          "p50": 3.6374,
+          "p95": 6.2532,
+          "p99": 6.4838,
+          "max": 6.5415,
+          "mean": 3.6258
+        },
+        "queue_wait_s": {
+          "n": 16,
+          "min": 0.2889,
+          "p50": 3.247,
+          "p95": 5.8706,
+          "p99": 6.103,
+          "max": 6.1612,
+          "mean": 3.2408
+        },
+        "exec_s": {
+          "n": 16,
+          "min": 0.3668,
+          "p50": 0.3785,
+          "p95": 0.3976,
+          "p99": 0.3986,
+          "max": 0.3989,
+          "mean": 0.3798
+        },
+        "claim_to_result_s": {
+          "n": 16,
+          "min": 0.3721,
+          "p50": 0.383,
+          "p95": 0.4018,
+          "p99": 0.4033,
+          "max": 0.4037,
+          "mean": 0.3849
+        }
+      },
+      "accounting": {
+        "trials_submitted": 16,
+        "results": 16,
+        "trials_with_exactly_one_result": 16,
+        "lost": 0,
+        "lost_trial_ids": [],
+        "failed": 0,
+        "failed_trial_ids": [],
+        "unfinished": 0,
+        "duplicate_results_recorded": 0,
+        "trials_with_multiple_accepted_events": 0,
+        "executions_started": 16,
+        "trials_executed_more_than_once": 0,
+        "re_executions": 0,
+        "submissions": 16,
+        "duplicate_executions_completed": 0,
+        "stale_submissions": 0,
+        "stale_results_accepted": 0,
+        "executions_per_trial": {
+          "1": 16
+        }
+      },
+      "checks": {
+        "zero_lost": true,
+        "one_result_per_finished_trial": true,
+        "all_trials_finished": true,
+        "safety_invariants_hold": true
+      },
+      "correct": true,
+      "environment": {
+        "cluster_type": "local-processes",
+        "host": "laptop",
+        "platform": "macOS-26.5.1-arm64-arm-64bit",
+        "cpu_count": 8,
+        "node_count": 2,
+        "nodes_simulated": true,
+        "instance_type": "local (arm64)",
+        "worker_count": 1,
+        "worker_concurrency": 1,
+        "executor": "subprocess",
+        "reaper": "breakwater.api (leader-elected)",
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_REAPER_INTERVAL": "1",
+          "BW_WORKER_DEAD_AFTER": "8"
+        },
+        "worker_command": ".venv/bin/python3 -m breakwater.worker --id <id>"
+      },
+      "efficiency": 1.0
+    },
+    {
+      "workers": 2,
+      "nodes": null,
+      "experiment_id": "k8sb-scale-local-20261103T024206-f239-nx-w2",
+      "trials": 32,
+      "worker_ids": [
+        "k8sbf239-node0-w5",
+        "k8sbf239-node1-w6"
+      ],
+      "drain_s": 7.202,
+      "timed_out": false,
+      "throughput": {
+        "results": 32,
+        "span_s": 6.4583,
+        "overall_trials_per_s": 4.9549,
+        "steady": {
+          "workers_expected": 2,
+          "workers_engaged": 2,
+          "warmup_s": 0.386,
+          "window_s": 5.6817,
+          "results_in_window": 30,
+          "throughput_per_s": 4.9746,
+          "window_count_per_s": 5.2801,
+          "ok": true,
+          "t_full_offset_s": 0.0056,
+          "t_empty_offset_s": 6.0733,
+          "workers_with_rate": 2
+        }
+      },
+      "latency": {
+        "e2e_s": {
+          "n": 32,
+          "min": 0.7251,
+          "p50": 3.7029,
+          "p95": 6.5299,
+          "p99": 6.748,
+          "max": 6.7582,
+          "mean": 3.7197
+        },
+        "queue_wait_s": {
+          "n": 32,
+          "min": 0.3025,
+          "p50": 3.3196,
+          "p95": 6.1437,
+          "p99": 6.3639,
+          "max": 6.3732,
+          "mean": 3.322
+        },
+        "exec_s": {
+          "n": 32,
+          "min": 0.3661,
+          "p50": 0.3808,
+          "p95": 0.4445,
+          "p99": 0.4836,
+          "max": 0.4843,
+          "mean": 0.3916
+        },
+        "claim_to_result_s": {
+          "n": 32,
+          "min": 0.3706,
+          "p50": 0.386,
+          "p95": 0.4553,
+          "p99": 0.4885,
+          "max": 0.489,
+          "mean": 0.3977
+        }
+      },
+      "accounting": {
+        "trials_submitted": 32,
+        "results": 32,
+        "trials_with_exactly_one_result": 32,
+        "lost": 0,
+        "lost_trial_ids": [],
+        "failed": 0,
+        "failed_trial_ids": [],
+        "unfinished": 0,
+        "duplicate_results_recorded": 0,
+        "trials_with_multiple_accepted_events": 0,
+        "executions_started": 32,
+        "trials_executed_more_than_once": 0,
+        "re_executions": 0,
+        "submissions": 32,
+        "duplicate_executions_completed": 0,
+        "stale_submissions": 0,
+        "stale_results_accepted": 0,
+        "executions_per_trial": {
+          "1": 32
+        }
+      },
+      "checks": {
+        "zero_lost": true,
+        "one_result_per_finished_trial": true,
+        "all_trials_finished": true,
+        "safety_invariants_hold": true
+      },
+      "correct": true,
+      "environment": {
+        "cluster_type": "local-processes",
+        "host": "laptop",
+        "platform": "macOS-26.5.1-arm64-arm-64bit",
+        "cpu_count": 8,
+        "node_count": 2,
+        "nodes_simulated": true,
+        "instance_type": "local (arm64)",
+        "worker_count": 2,
+        "worker_concurrency": 1,
+        "executor": "subprocess",
+        "reaper": "breakwater.api (leader-elected)",
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_REAPER_INTERVAL": "1",
+          "BW_WORKER_DEAD_AFTER": "8"
+        },
+        "worker_command": ".venv/bin/python3 -m breakwater.worker --id <id>"
+      },
+      "efficiency": 0.9718
+    },
+    {
+      "workers": 4,
+      "nodes": null,
+      "experiment_id": "k8sb-scale-local-20261103T024206-f239-nx-w4",
+      "trials": 64,
+      "worker_ids": [
+        "k8sbf239-node1-w10",
+        "k8sbf239-node0-w9",
+        "k8sbf239-node1-w8",
+        "k8sbf239-node0-w7"
+      ],
+      "drain_s": 8.614,
+      "timed_out": false,
+      "throughput": {
+        "results": 64,
+        "span_s": 7.2915,
+        "overall_trials_per_s": 8.7774,
+        "steady": {
+          "workers_expected": 4,
+          "workers_engaged": 4,
+          "warmup_s": 0.42,
+          "window_s": 6.0888,
+          "results_in_window": 56,
+          "throughput_per_s": 9.2878,
+          "window_count_per_s": 9.1972,
+          "ok": true,
+          "t_full_offset_s": 0.0074,
+          "t_empty_offset_s": 6.5162,
+          "workers_with_rate": 4
+        }
+      },
+      "latency": {
+        "e2e_s": {
+          "n": 64,
+          "min": 0.7159,
+          "p50": 3.9799,
+          "p95": 7.0984,
+          "p99": 7.5973,
+          "max": 7.5974,
+          "mean": 4.0242
+        },
+        "queue_wait_s": {
+          "n": 64,
+          "min": 0.3104,
+          "p50": 3.5799,
+          "p95": 6.702,
+          "p99": 6.8192,
+          "max": 6.8222,
+          "mean": 3.5811
+        },
+        "exec_s": {
+          "n": 64,
+          "min": 0.3829,
+          "p50": 0.4145,
+          "p95": 0.5047,
+          "p99": 0.7649,
+          "max": 0.7672,
+          "mean": 0.4359
+        },
+        "claim_to_result_s": {
+          "n": 64,
+          "min": 0.3877,
+          "p50": 0.42,
+          "p95": 0.5113,
+          "p99": 0.7834,
+          "max": 0.7896,
+          "mean": 0.4431
+        }
+      },
+      "accounting": {
+        "trials_submitted": 64,
+        "results": 64,
+        "trials_with_exactly_one_result": 64,
+        "lost": 0,
+        "lost_trial_ids": [],
+        "failed": 0,
+        "failed_trial_ids": [],
+        "unfinished": 0,
+        "duplicate_results_recorded": 0,
+        "trials_with_multiple_accepted_events": 0,
+        "executions_started": 64,
+        "trials_executed_more_than_once": 0,
+        "re_executions": 0,
+        "submissions": 64,
+        "duplicate_executions_completed": 0,
+        "stale_submissions": 0,
+        "stale_results_accepted": 0,
+        "executions_per_trial": {
+          "1": 64
+        }
+      },
+      "checks": {
+        "zero_lost": true,
+        "one_result_per_finished_trial": true,
+        "all_trials_finished": true,
+        "safety_invariants_hold": true
+      },
+      "correct": true,
+      "environment": {
+        "cluster_type": "local-processes",
+        "host": "laptop",
+        "platform": "macOS-26.5.1-arm64-arm-64bit",
+        "cpu_count": 8,
+        "node_count": 2,
+        "nodes_simulated": true,
+        "instance_type": "local (arm64)",
+        "worker_count": 4,
+        "worker_concurrency": 1,
+        "executor": "subprocess",
+        "reaper": "breakwater.api (leader-elected)",
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_REAPER_INTERVAL": "1",
+          "BW_WORKER_DEAD_AFTER": "8"
+        },
+        "worker_command": ".venv/bin/python3 -m breakwater.worker --id <id>"
+      },
+      "efficiency": 0.9072
+    },
+    {
+      "workers": 8,
+      "nodes": null,
+      "experiment_id": "k8sb-scale-local-20261103T024206-f239-nx-w8",
+      "trials": 128,
+      "worker_ids": [
+        "k8sbf239-node1-w14",
+        "k8sbf239-node0-w17",
+        "k8sbf239-node1-w18",
+        "k8sbf239-node1-w12",
+        "k8sbf239-node0-w15",
+        "k8sbf239-node1-w16",
+        "k8sbf239-node0-w11",
+        "k8sbf239-node0-w13"
+      ],
+      "drain_s": 12.59,
+      "timed_out": false,
+      "throughput": {
+        "results": 128,
+        "span_s": 12.2159,
+        "overall_trials_per_s": 10.4782,
+        "steady": {
+          "workers_expected": 8,
+          "workers_engaged": 8,
+          "warmup_s": 0.6592,
+          "window_s": 10.8883,
+          "results_in_window": 113,
+          "throughput_per_s": 10.1793,
+          "window_count_per_s": 10.3781,
+          "ok": true,
+          "t_full_offset_s": 0.0197,
+          "t_empty_offset_s": 11.5672,
+          "workers_with_rate": 8
+        }
+      },
+      "latency": {
+        "e2e_s": {
+          "n": 128,
+          "min": 0.8954,
+          "p50": 7.4356,
+          "p95": 12.3175,
+          "p99": 12.5396,
+          "max": 12.5589,
+          "mean": 7.075
+        },
+        "queue_wait_s": {
+          "n": 128,
+          "min": 0.3504,
+          "p50": 6.776,
+          "p95": 11.7159,
+          "p99": 11.8956,
+          "max": 11.9102,
+          "mean": 6.3618
+        },
+        "exec_s": {
+          "n": 128,
+          "min": 0.4506,
+          "p50": 0.635,
+          "p95": 1.0123,
+          "p99": 1.5318,
+          "max": 1.6112,
+          "mean": 0.6815
+        },
+        "claim_to_result_s": {
+          "n": 128,
+          "min": 0.4655,
+          "p50": 0.6592,
+          "p95": 1.0688,
+          "p99": 1.5969,
+          "max": 1.6819,
+          "mean": 0.7131
+        }
+      },
+      "accounting": {
+        "trials_submitted": 128,
+        "results": 128,
+        "trials_with_exactly_one_result": 128,
+        "lost": 0,
+        "lost_trial_ids": [],
+        "failed": 0,
+        "failed_trial_ids": [],
+        "unfinished": 0,
+        "duplicate_results_recorded": 0,
+        "trials_with_multiple_accepted_events": 0,
+        "executions_started": 128,
+        "trials_executed_more_than_once": 0,
+        "re_executions": 0,
+        "submissions": 128,
+        "duplicate_executions_completed": 0,
+        "stale_submissions": 0,
+        "stale_results_accepted": 0,
+        "executions_per_trial": {
+          "1": 128
+        }
+      },
+      "checks": {
+        "zero_lost": true,
+        "one_result_per_finished_trial": true,
+        "all_trials_finished": true,
+        "safety_invariants_hold": true
+      },
+      "correct": true,
+      "environment": {
+        "cluster_type": "local-processes",
+        "host": "laptop",
+        "platform": "macOS-26.5.1-arm64-arm-64bit",
+        "cpu_count": 8,
+        "node_count": 2,
+        "nodes_simulated": true,
+        "instance_type": "local (arm64)",
+        "worker_count": 8,
+        "worker_concurrency": 1,
+        "executor": "subprocess",
+        "reaper": "breakwater.api (leader-elected)",
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_REAPER_INTERVAL": "1",
+          "BW_WORKER_DEAD_AFTER": "8"
+        },
+        "worker_command": ".venv/bin/python3 -m breakwater.worker --id <id>"
+      },
+      "efficiency": 0.4971
+    }
+  ],
+  "config": {
+    "run_id": "scale-local-20261103T024206-f239",
+    "out_dir": "studies/queue/k8s/scale-local-20261103T024206-f239",
+    "workers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "node_counts": null,
+    "node_scale_cmd": null,
+    "node_selector": null,
+    "units": 4,
+    "trials_per_worker": 16,
+    "min_trials": 16,
+    "warmup_s": null,
+    "seed": 0,
+    "max_attempts": 5,
+    "timeout_s": 3600.0,
+    "poll_s": 1.0,
+    "settle_s": 2.0,
+    "tag_env": true,
+    "workload": {
+      "kind": "cpu",
+      "units": 4,
+      "rounds_per_unit": 250000,
+      "trials_per_worker": 16,
+      "min_trials": 16
+    }
+  },
+  "correct": true
+}

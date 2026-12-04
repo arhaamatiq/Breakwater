@@ -16,10 +16,10 @@ import json
 import os
 import time
 
-from breakwater import db
-from breakwater.adapters import harbor
-from breakwater.demo import start_worker
-from breakwater.tester.mutate import mutants as ast_mutants
+from breakwater.core import db
+from breakwater.adapters.harbor import runtime as harbor
+from breakwater.chaos import start_worker
+from breakwater.audit.mutants import mutants as ast_mutants
 
 
 def _spread(seq, k):
@@ -194,7 +194,7 @@ def main():
     ap.add_argument("--dd-runs", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=5400)
     ap.add_argument("--stamp", default=time.strftime("%Y%m%d-%H%M%S"))
-    ap.add_argument("--out", default="reports/mut_run_20260910/replication.json")
+    ap.add_argument("--out", default="studies/terminal-bench/v1-runtime/mutation-run-2026-09-10/replication.json")
     asyncio.run(main_async(ap.parse_args()))
 
 

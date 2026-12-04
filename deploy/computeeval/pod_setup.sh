@@ -9,7 +9,7 @@
 # (Runpod pod) with no nested container runtime. Pinned versions are the
 # Dockerfile's (cuDNN 9.20.0.48-1, cudnn-frontend v1.23.0, CUTLASS e05f953a,
 # uv 0.9.5); the CUDA-Python venv (/opt/cuda-python-venv: torch, cupy, CuTe DSL)
-# is NOT installed — the audit grades cuda_cpp problems only.
+# is not installed - the audit grades cuda_cpp problems only.
 #
 # Idempotent: re-running skips finished steps (markers in /opt/bw-setup/).
 # Expects: /opt/compute-eval-src (pinned checkout) and /opt/bw (Breakwater) rsynced.

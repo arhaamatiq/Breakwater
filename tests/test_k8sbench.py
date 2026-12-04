@@ -14,12 +14,10 @@ import random
 import asyncpg
 import pytest
 
-from breakwater import db
+from breakwater.core import db
 from breakwater.k8sbench import analysis, events, workload
-from breakwater.k8sbench.analysis import (Claim, Fault, Result, RunData, TrialRow, percentile,
-                                          scaling_efficiency, steady_state, summarize)
-from breakwater.k8sbench.backends import (AwsBackend, KindBackend, instance_id_from_provider,
-                                          instance_ids_in, network_chaos_manifest, redact_env)
+from breakwater.k8sbench.analysis import (Claim, Fault, Result, RunData, TrialRow, percentile, scaling_efficiency, steady_state, summarize)
+from breakwater.k8sbench.backends import (AwsBackend, KindBackend, instance_id_from_provider, instance_ids_in, network_chaos_manifest, redact_env)
 from breakwater.k8sbench.campaign import build_schedule, parse_mix
 from breakwater.k8sbench.shell import FakeShell
 

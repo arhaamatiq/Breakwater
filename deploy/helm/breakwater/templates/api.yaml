@@ -46,7 +46,7 @@ spec:
         - name: api
           image: {{ include "bw.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          command: ["python", "-m", "breakwater.api"]
+          command: ["python", "-m", "breakwater.core.api"]
           ports:
             - {name: http, containerPort: {{ .Values.api.port }}, protocol: TCP}
           env:

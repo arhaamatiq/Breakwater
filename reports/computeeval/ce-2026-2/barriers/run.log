@@ -1,7 +1,0 @@
-[18:33:41] targets: 33 removed-barrier solutions, 508 references
-[18:33:45] sanitize: 48 programs on 4 L4s (900 s budget each) + 2 latent-race checks, started
-[18:33:48] analyze: 46 containers x up to 12 programs (CPU)
-[18:36:45] analyze: 542 programs done, est $0.024
-[18:36:45] self-check: 30/30 kernels as expected
-[18:43:14] sanitize: 48 done, 0 skipped, latent [('latent/CUDA/140', 'passed'), ('latent/CUDA/165', 'failed')], est $0.202
-[18:43:16] wrote reports/computeeval/ce-2026-2/barriers/ (TABLE.md, ledger rows merged into ledger.jsonl and FINDINGS.md); est spend $0.227

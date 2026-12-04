@@ -1,6 +1,6 @@
 # Jaeger (chart 4.x = Jaeger v2), release "jaeger", namespace "observability".
 # All-in-one with in-memory storage: traces are lost when the pod restarts. Service "jaeger" exposes
-# 16686 (UI/query) and 4317/4318 (OTLP), which is what deploy/CONTRACT.md and the OTel collector expect.
+# 16686 (UI/query) and 4317/4318 (OTLP), which is what deploy/contract.md and the OTel collector expect.
 fullnameOverride: jaeger
 
 jaeger:

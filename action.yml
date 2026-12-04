@@ -27,7 +27,7 @@ inputs:
     default: main
 outputs:
   report:
-    description: Path to REPORT.md
+    description: Path to report.md
     value: ${{ steps.diff.outputs.report }}
 runs:
   using: composite
@@ -54,11 +54,11 @@ runs:
           --repeats "${{ inputs.repeats }}" --corpus "${{ inputs.corpus }}" \
           --workers "${{ inputs.workers }}" --prune-images --fail-on-high --out "$out"
         status=$?
-        cat "$out/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
-        echo "report=$out/REPORT.md" >> "$GITHUB_OUTPUT"
+        cat "$out/report.md" >> "$GITHUB_STEP_SUMMARY"
+        echo "report=$out/report.md" >> "$GITHUB_OUTPUT"
         exit $status
     - if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: breakwater-trustdiff
+        name: breakwater-verifier-diff
         path: ${{ runner.temp }}/breakwater

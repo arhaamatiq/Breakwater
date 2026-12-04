@@ -44,7 +44,7 @@ kc -n breakwater rollout status deploy/breakwater-db-proxy --timeout=180s >/dev/
 
 ARGS=(--backend aws --context "$KCTX" --aws-region "$REGION"
   --dsn-secret breakwater-db --port-forward --pg-service breakwater-db-proxy
-  --reports-root "$REPO_ROOT/reports/k8s")
+  --reports-root "$REPO_ROOT/runs/queue")
 if [ "$MODE" = "campaign" ]; then
   ARGS+=(--rds-instance-id "$(tf_out db_identifier)" --db-host "$DB_HOST")
   # Empty when enable_fis = false: node_loss then uses ec2 terminate-instances, and spot_interruption is unavailable.

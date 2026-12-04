@@ -1,8 +1,8 @@
 """Where faults land and workers run.
 
-  LocalBackend  worker processes on this machine (`python -m breakwater.worker`,
+  LocalBackend  worker processes on this machine (`python -m breakwater.core.worker`,
                 the same entrypoint the pods run) against a local Postgres, the
-                reaper from `python -m breakwater.api`. "Pods" are processes,
+                reaper from `python -m breakwater.core.api`. "Pods" are processes,
                 "nodes" are groups of processes. For smoke tests without
                 Kubernetes; no network partition or spot interruption.
   KindBackend   a kind cluster: kubectl for pods, `docker kill/stop/start` on
@@ -32,7 +32,7 @@ from collections import Counter
 from pathlib import Path
 
 from . import events
-from .shell import Shell, CommandError
+from .shell import Shell
 
 WORKER_SELECTOR = "app.kubernetes.io/name=breakwater,app.kubernetes.io/component=worker"
 KEDA_PAUSE = "autoscaling.keda.sh/paused-replicas"
@@ -220,7 +220,7 @@ class LocalBackend(Backend):
         self._seq += 1
         wid = f"{self.tag}-{node}-w{self._seq}"
         out = open(self.log_dir / f"{wid}.log", "w")
-        p = subprocess.Popen([self.python, "-m", "breakwater.worker", "--id", wid],
+        p = subprocess.Popen([self.python, "-m", "breakwater.core.worker", "--id", wid],
                              stdout=out, stderr=subprocess.STDOUT, env=self._env(wid, node),
                              start_new_session=True)
         out.close()
@@ -265,7 +265,7 @@ class LocalBackend(Backend):
         env = self._env(None, None)
         env.update({"BW_API_HOST": "127.0.0.1", "BW_API_PORT": str(self.api_port)})
         out = open(self.log_dir / "api.log", "w")
-        self.api = subprocess.Popen([self.python, "-m", "breakwater.api"], stdout=out,
+        self.api = subprocess.Popen([self.python, "-m", "breakwater.core.api"], stdout=out,
                                     stderr=subprocess.STDOUT, env=env, start_new_session=True)
         out.close()
         deadline = time.monotonic() + 30
@@ -282,7 +282,7 @@ class LocalBackend(Backend):
         raise RuntimeError(f"API (reaper) did not come up; see {self.log_dir / 'api.log'}")
 
     async def _inline_reaper(self) -> None:
-        from .. import db as bwdb
+        from ..core import db as bwdb
         interval = float(self.settings["BW_REAPER_INTERVAL"])
         dead_after = float(self.settings["BW_WORKER_DEAD_AFTER"])
         pool = None
@@ -410,24 +410,24 @@ class LocalBackend(Backend):
         return {"command": r.summary()}
 
     async def environment(self) -> dict:
-        return {"cluster_type": "local-processes", "host": platform.node(),
+        return {"cluster_type": "local-processes",
                 "platform": platform.platform(), "cpu_count": os.cpu_count(),
                 "node_count": self.n_nodes, "nodes_simulated": True,
                 "instance_type": f"local ({platform.machine()})",
                 "worker_count": len(await self.live_workers()),
                 "worker_concurrency": self.concurrency, "executor": self.executor,
-                "reaper": "breakwater.api (leader-elected)" if self.reaper_mode == "api"
+                "reaper": "breakwater.core.api (leader-elected)" if self.reaper_mode == "api"
                 else "inline (harness)",
                 "settings": {k: self.settings.get(k) for k in
                              ("BW_LEASE_SECONDS", "BW_HEARTBEAT_SECONDS",
                               "BW_REAPER_INTERVAL", "BW_WORKER_DEAD_AFTER")},
-                "worker_command": f"{self.python} -m breakwater.worker --id <id>"}
+                "worker_command": f"{self.python} -m breakwater.core.worker --id <id>"}
 
 
 def detect_executor() -> str:
     """subprocess when this checkout's runner supports it (no Docker per trial), else docker."""
     try:
-        from .. import runner
+        from ..core import runner
         if "subprocess" in getattr(runner, "EXECUTORS", ()):
             return "subprocess"
     except Exception:

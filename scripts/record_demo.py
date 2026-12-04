@@ -1,11 +1,25 @@
 """Record the README demo: run real commands, capture real output, write an
-asciinema v2 cast (then render with `npx svg-term-cli --in demo.cast --out demo.svg`).
+asciinema v2 cast. Render it with scripts/cast_to_svg.py.
 
 Nothing is faked: every line is produced by the command shown. Long silent
-waits are compressed (capped at --max-gap seconds) so the recording stays
+waits are compressed (capped at MAX_GAP seconds) so the recording stays
 watchable; the cast header records the compression.
 
 Usage: uv run python scripts/record_demo.py docs/demo.cast "cmd1" "# comment" "cmd2" ...
+
+The recording in docs/ was made with Postgres up (`breakwater up`) and:
+
+    MAX_GAP=1.0 uv run python scripts/record_demo.py docs/demo.cast \
+      "# each benchmark is a plug-in behind the same commands" \
+      "breakwater benchmarks" \
+      "# audit the built-in suite: tasks with planted verifier flaws, plus controls" \
+      "breakwater audit --run-id demo" \
+      "# every finding has a receipt, and replay re-runs the evidence behind it" \
+      "breakwater replay 63ad53e9" \
+      "# published studies carry the same receipts: Terminal-Bench v4.0.0 against main" \
+      "grep -E '^### |^- base:' studies/terminal-bench/diff/glycan-ms2-elucidation/report.md" \
+      "# the queue underneath: leases, fencing tokens, each result recorded once" \
+      "pytest -q tests/test_fault_injection.py tests/test_queue.py 2>&1 | tail -1"
 """
 import json
 import os

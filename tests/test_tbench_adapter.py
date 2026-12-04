@@ -153,8 +153,8 @@ def test_unreferenced_fixture_is_not_copied():
 
 def test_deps_layer_installs_into_venv_not_system():
     layer = tbench.TEST_DEPS_LAYER.format(
-        venv=tbench.PXTEST_VENV, lock=tbench.DEPS_LOCK, pkgs="pandas==2.3.0")
-    assert f"{tbench.PXTEST_VENV}/bin/pip install" in layer
+        venv=tbench.TEST_VENV, lock=tbench.DEPS_LOCK, pkgs="pandas==2.3.0")
+    assert f"{tbench.TEST_VENV}/bin/pip install" in layer
     assert "--break-system-packages" not in layer
     assert "pip freeze" in layer
 
@@ -162,7 +162,7 @@ def test_deps_layer_installs_into_venv_not_system():
 def test_verify_runs_pytest_from_the_venv():
     import inspect
     src = inspect.getsource(tbench.TBenchRuntime._verify)
-    assert f"{tbench.PXTEST_VENV}/bin/python" in src or "PXTEST_VENV" in src
+    assert f"{tbench.TEST_VENV}/bin/python" in src or "TEST_VENV" in src
     assert "TEST_DIR=/tests" in src
 
 
@@ -202,7 +202,7 @@ docker_only = pytest.mark.skipif(
 def test_test_deps_are_not_importable_during_solve(tmp_path):
     """The fidelity property the review caught: pandas was importable by the
     solution, making tasks easier than the real benchmark."""
-    from breakwater.runner import docker_client
+    from breakwater.core.runner import docker_client
     d = write_task(tmp_path, name="isolated",
                    run_tests="uv pip install pytest==8.4.1 pandas==2.3.0\n")
     tasks = tbench.load(str(tmp_path), ids=["isolated"])
@@ -220,10 +220,10 @@ def test_test_deps_are_not_importable_during_solve(tmp_path):
             c.remove(force=True)
 
     solve_code, _ = run("python3 -c 'import pandas'")
-    assert solve_code != 0, "pandas must NOT be importable by the solve interpreter"
+    assert solve_code != 0, "pandas must not be importable by the solve interpreter"
     solve_pytest, _ = run("python3 -c 'import pytest'")
-    assert solve_pytest != 0, "pytest must NOT be importable by the solve interpreter"
-    verify_code, out = run(f"{tbench.PXTEST_VENV}/bin/python -c "
+    assert solve_pytest != 0, "pytest must not be importable by the solve interpreter"
+    verify_code, out = run(f"{tbench.TEST_VENV}/bin/python -c "
                            f"'import pandas, pytest; print(pandas.__version__)'")
     assert verify_code == 0, f"tests must see their deps in the venv: {out}"
     assert tb["deps_lock"] and "pandas==" in tb["deps_lock"]
@@ -231,7 +231,7 @@ def test_test_deps_are_not_importable_during_solve(tmp_path):
 
 # ------------------------------------------------ network sandbox semantics
 #
-# receipts/quarantine/tb_break_filter_js_from_html: the reference was "rejected"
+# studies/terminal-bench-classic/quarantine/tb_break_filter_js_from_html: the reference was "rejected"
 # because docker's `NetworkDisabled` flag leaves /etc/hosts empty, so `localhost`
 # did not resolve and selenium could not reach its own chromedriver. The fix is
 # `network_mode="none"`: loopback + populated /etc/hosts, still no route out.
@@ -249,7 +249,7 @@ def test_containers_use_network_mode_none_not_network_disabled():
 
 # ----------------------------------------------- conditions the runtime can't
 # reproduce (each one produced false REFERENCE_REJECTED receipts; see
-# receipts/quarantine/README.md). These are skipped at load, before any build.
+# studies/terminal-bench-classic/quarantine/README.md). These are skipped at load, before any build.
 
 SOLVE_NET_POSITIVE = {
     # real reference solutions from the quarantined receipts
@@ -334,7 +334,7 @@ def test_solve_network_skip_can_be_opted_out(tmp_path, monkeypatch):
 def test_acl_xattr_task_is_skipped_as_state_fidelity(tmp_path):
     """docker commit drops POSIX ACLs and user.* xattrs (verified empirically),
     so judging a setfacl solution on the committed state is a false rejection
-    (receipts/quarantine/tb_acl_permissions_inheritance)."""
+    (studies/terminal-bench-classic/quarantine/tb_acl_permissions_inheritance)."""
     write_task(tmp_path, name="acl")
     (tmp_path / "acl" / "solution.sh").write_text(
         "mkdir -p /srv/shared\nsetfacl -m u:alice:rwx /srv/shared\n")
@@ -399,7 +399,7 @@ def test_quarantined_references_are_classified_up_front():
         "tb_filter_js_from_html": "verify",
         "tb_financial_document_processor": "solve",
     }
-    root = os.path.join(os.path.dirname(__file__), "..", "receipts", "quarantine")
+    root = os.path.join(os.path.dirname(__file__), "..", "studies", "terminal-bench-classic", "quarantine")
     seen = set()
     for path in glob.glob(os.path.join(root, "tb_*--REFERENCE_REJECTED.json")):
         r = json.load(open(path))
@@ -419,7 +419,7 @@ def test_quarantined_references_are_classified_up_front():
 def test_sandbox_resolves_localhost_but_has_no_egress():
     """The behavioural half of the network_mode='none' fix: `localhost` must work
     (selenium/chromedriver, local servers) while nothing can leave the box."""
-    from breakwater.runner import docker_client
+    from breakwater.core.runner import docker_client
     probe = (
         "import socket, urllib.request\n"
         "print('LOCALHOST', socket.getaddrinfo('localhost', 80)[0][4][0])\n"

@@ -5,7 +5,7 @@ import os
 
 import pytest
 
-from breakwater import storage
+from breakwater.core import storage
 
 
 @pytest.fixture

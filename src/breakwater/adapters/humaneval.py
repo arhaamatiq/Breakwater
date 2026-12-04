@@ -5,12 +5,12 @@ Mapping:
   cases    = the benchmark's own asserts, parsed from `def check(candidate)`;
              case input = the literal argument list of the single candidate()
              call inside the assert
-  verifier = replays the ORIGINAL assert source with candidate() substituted
-             by a function returning the recorded output — the benchmark's own
+  verifier = replays the original assert source with candidate() substituted
+             by a function returning the recorded output - the benchmark's own
              comparison semantics (==, abs()<eps, sorted(), ...) run verbatim.
              Any exception scores as FAIL, matching the official harness.
-             Tester-generated synthetic cases (unknown inputs) fall back to
-             exact match against the tester-computed expected value.
+             Synthetic cases the audit generates (unknown inputs) fall back to
+             exact match against the expected value the audit computed.
 
 Conversion policy (reported, never silent): a task converts only if every
 top-level assert in check() contains exactly one candidate(...) call with
@@ -21,6 +21,8 @@ benchmark for our translation).
 import ast
 import gzip
 import json
+
+from .base import Benchmark
 
 VERIFIER_TEMPLATE = '''\
 import json as _json
@@ -131,3 +133,17 @@ def load(path: str, ids: list[str] | None = None, limit: int | None = None) -> d
           f"{stats['unfaithful']} dropped (conversion validation failed), "
           f"{stats['asserts_skipped']} individual asserts skipped")
     return tasks
+
+
+class HumanEval(Benchmark):
+    name = "humaneval"
+    title = "HumanEval / MBPP-style problems (JSONL, value outputs)"
+    source_help = "problems file, .jsonl or .jsonl.gz"
+
+    def load(self, source, ids=None):
+        if not source:
+            raise SystemExit("humaneval: pass --source PATH to the problems file")
+        return load(source, ids)
+
+
+BENCHMARK = HumanEval()

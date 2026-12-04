@@ -1,4 +1,4 @@
-"""Trust Diff logic without Docker: statistics, classification, corpus, fixtures,
+"""Verifier diff logic without Docker: statistics, classification, corpus, fixtures,
 report/receipt rendering. A bug here mislabels a verifier change, so each
 classification rule is pinned explicitly."""
 import json
@@ -6,12 +6,13 @@ import math
 
 import pytest
 
-from breakwater import storage
-from breakwater.bundle import Bundle, Entry
-from breakwater.trustdiff import stats
-from breakwater.trustdiff.corpus import CorpusItem, mutants, patched
-from breakwater.trustdiff.engine import _transition, classify, patch_solution
-from breakwater.trustdiff.report import export, render
+from breakwater.core import storage
+from breakwater.core.bundle import Bundle, Entry
+from breakwater.audit import stats
+from breakwater.audit.diff.corpus import CorpusItem, mutants, patched
+from breakwater.adapters.harbor.format import patch_solution
+from breakwater.audit.diff.engine import _transition, classify
+from breakwater.audit.diff.report import export, render
 
 
 # --------------------------------------------------------------- statistics
@@ -177,9 +178,9 @@ def test_export_writes_bundle_receipt_and_report(tmp_path):
         assert rec["replay"]["expect"] == {"base": "PASS", "head": "ERROR"}
         tar = (tmp_path / "out" / rec["bundle"]["file"]).read_bytes()
         assert storage.put_blob(tar) == rec["bundle"]["digest"]
-        md = (tmp_path / "out" / "REPORT.md").read_text()
+        md = (tmp_path / "out" / "report.md").read_text()
         assert "verifier_error_introduced" in md and "breakwater replay" in md
-        assert render(result).startswith("# Verifier Trust Diff")
+        assert render(result).startswith("# Verifier diff")
     finally:
         storage.configure(None)
 
@@ -203,7 +204,7 @@ def test_fail_to_error_is_significant_on_the_error_count():
 
 
 def test_malformed_corpus_targets_one_file_at_a_time():
-    from breakwater.trustdiff.corpus import malformed
+    from breakwater.audit.diff.corpus import malformed
     ref = Bundle({"/app/x.csv": Entry("f", 0o644, b"a,b\n1,2\n"),
                   "/app/y.xlsx": Entry("f", 0o644, b"PK\x03\x04 fake")}, ["/app/"])
     items = malformed(ref)

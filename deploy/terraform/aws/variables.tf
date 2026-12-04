@@ -120,7 +120,7 @@ variable "node_instance_type" {
 }
 
 variable "spot_additional_instance_types" {
-  description = "Extra instance types of similar size, used ONLY when node_capacity_type = SPOT (more pools = fewer interruptions). Must share the CPU architecture of node_instance_type."
+  description = "Extra instance types of similar size, used only when node_capacity_type = SPOT (more pools = fewer interruptions). Must share the CPU architecture of node_instance_type."
   type        = list(string)
   default     = ["c6a.2xlarge", "c5.2xlarge", "c5a.2xlarge", "c7i.2xlarge"]
 }
@@ -298,7 +298,7 @@ variable "ecr_keep_images" {
 ############################################
 
 variable "breakwater_namespace" {
-  description = "Namespace of the Breakwater release (deploy/CONTRACT.md)."
+  description = "Namespace of the Breakwater release (deploy/contract.md)."
   type        = string
   default     = "breakwater"
 }
@@ -310,7 +310,7 @@ variable "workload_service_account" {
 }
 
 variable "argo_namespace" {
-  description = "Namespace of the Argo Workflows release (deploy/CONTRACT.md)."
+  description = "Namespace of the Argo Workflows release (deploy/contract.md)."
   type        = string
   default     = "argo"
 }

@@ -16,7 +16,7 @@ from urllib.parse import urlparse, urlunparse
 import asyncpg
 import pytest
 
-from breakwater import db
+from breakwater.core import db
 
 TEST_DSN = os.environ.get(
     "BW_TEST_DSN", "postgresql://breakwater:breakwater@127.0.0.1:55432/breakwater")

@@ -3,11 +3,11 @@
 `python -m breakwater.k8sbench` drives Breakwater under injected faults and at
 pinned worker counts, then accounts for every trial straight from Postgres
 (trials table, result ledger, provenance events). Each run writes
-`reports/k8s/<run-id>/report.json` (the record) and `report.md` (rendered from
+`runs/queue/<run-id>/report.json` (the record) and `report.md` (rendered from
 it). Reports contain measured values and the environment that produced them,
 never targets.
 
-Fixed settings (deploy/CONTRACT.md): lease 6 s, heartbeat 2 s, reaper interval
+Fixed settings (deploy/contract.md): lease 6 s, heartbeat 2 s, reaper interval
 1 s, worker pods tolerate `node.kubernetes.io/{unreachable,not-ready}` for 10 s.
 Namespaces and names are the contract's: namespace `breakwater`, Deployment
 `breakwater-worker`, Service `breakwater-postgres`, labels
@@ -33,8 +33,8 @@ on whatever context happens to be current.
 
 Local, no Kubernetes (uses database `bw_k8sbench` on the docker-compose
 Postgres, `docker compose up -d postgres`; workers are
-`python -m breakwater.worker` processes with `BW_EXECUTOR=subprocess`, the
-reaper is `python -m breakwater.api`):
+`python -m breakwater.core.worker` processes with `BW_EXECUTOR=subprocess`, the
+reaper is `python -m breakwater.core.api`):
 
 ```bash
 uv run python -m breakwater.k8sbench campaign --backend local --workers 4 --nodes 2 \
@@ -173,16 +173,16 @@ Fault events go into the platform's `events` table, on the database clock, with
 
 ## Definitions
 
-- **lost**: a trial with no result row that is not `failed`, after drain.
-- **failed**: exhausted `max_attempts` (campaign default 10) without a result.
-- **executions started**: `claimed` events. **Re-executions**: claims beyond a
+- lost: a trial with no result row that is not `failed`, after drain.
+- failed: exhausted `max_attempts` (campaign default 10) without a result.
+- executions started: `claimed` events. **Re-executions**: claims beyond a
   trial's first. **Duplicate executions completed**: submissions the ledger
   suppressed (`duplicate_suppressed`).
-- **Duplicate results recorded**: result rows beyond one per trial, plus trials
+- Duplicate results recorded: result rows beyond one per trial, plus trials
   with more than one `result_accepted` event. Must be 0.
-- **Safety invariants**: `breakwater.report.verify_invariants` for each
+- Safety invariants: `breakwater.core.invariants.verify_invariants` for each
   experiment (trials, ledger and event log reconcile).
-- **Affected trial** of a fault: a lease an affected worker held at some instant
+- Affected trial of a fault: a lease an affected worker held at some instant
   of the fault's window, rebuilt from the event log (`analysis.leases_during`).
   That is a `claimed` event before the window ended whose (trial, epoch) had not
   ended (result, suppression, release, reap) before the fault instant.
@@ -202,41 +202,41 @@ Fault events go into the platform's `events` table, on the database clock, with
   `found_only_in_log` counts what they missed, and
   `already_finished_at_injection` counts stored entries whose lease had already
   ended.
-- **Fleet progress** (every fault): the longest stretch with no `claimed` event
+- Fleet progress (every fault): the longest stretch with no `claimed` event
   and with no accepted result, from the fault until 20 s after it was cleared.
   A database restart can stall every claim and submit without any single lease
   expiring, so it shows up here rather than as a recovery time.
-- **Interrupted**: an affected trial claimed again with a newer lease epoch.
+- Interrupted: an affected trial claimed again with a newer lease epoch.
   Affected trials that were not interrupted finished by the original execution
   (e.g. a stall shorter than the remaining lease).
-- **Recovery time**: next `claimed` event with epoch > snapshot epoch, minus the
+- Recovery time: next `claimed` event with epoch > snapshot epoch, minus the
   `fault_injected` time (both Postgres `now()`). The event is written before the
   command runs, so command latency (kubectl/docker/aws round trip) is included.
   Each interrupted trial also records how it was requeued: `released` (worker
   SIGTERM handling) or `lease_expired` (reaper). For spot interruptions the
   contract clock still starts at FIS start, which includes the 2-minute notice.
   `recovery_from_effective_s` measures from `fault_effective` as well.
-- **Time to result**: accepted result `submitted_at` - fault time, interrupted
+- Time to result: accepted result `submitted_at` - fault time, interrupted
   trials only.
-- **Grouping**: recovery and time-to-result are reported for worker/node faults
+- Grouping: recovery and time-to-result are reported for worker/node faults
   (`pod_kill`, `worker_stall`, `node_loss`, `spot_interruption`), per fault
   type, and only then for all faults including `db_restart` and
   `network_partition`, on a labelled row. Those two cut the database path for
   many workers at once and are never folded into the worker/node figures.
-- **Latency**: e2e = result - `trials.created_at`; queue wait = first claim -
+- Latency: e2e = result - `trials.created_at`; queue wait = first claim -
   created; exec = the winning execution's `exec_ms`; claim to result = result -
   the winning (worker, epoch) claim.
-- **Percentiles**: linear interpolation between closest ranks (= Postgres
+- Percentiles: linear interpolation between closest ranks (= Postgres
   `percentile_cont`, numpy default); tested against `percentile_cont`.
-- **Steady state** (scale): the window starts when every pinned worker has made
+- Steady state (scale): the window starts when every pinned worker has made
   its first claim, plus a warm-up of one median claim-to-result time (`--warmup`
   overrides). It ends at the last first-claim of any trial, when the queue ran
   dry and drain began. Throughput = the sum over workers of
   (results - 1) / (last - first result time) inside the window. That
   completion-to-completion rate does not depend on where the window edges fall.
   `count/window` (results in window / length) is reported as a cross-check and
-  carries up to ±1 completion per worker of edge quantization.
-- **Scaling efficiency**: E(N) = T(N) / ((N/N0) · T(N0)), N0 = the smallest
+  carries up to +/-1 completion per worker of edge quantization.
+- Scaling efficiency: E(N) = T(N) / ((N/N0) / T(N0)), N0 = the smallest
   measured worker count (per node count).
 
 ## Environment metadata
@@ -260,7 +260,7 @@ is the harness checkout; the workers run the image named in the environment.
 ## Caveats
 
 - Every fault type except `spot_interruption` has run on both kind and EKS
-  (`reports/k8s/`, summarized in its README). `spot_interruption` is covered by
+  (`studies/queue/k8s/`, summarized in its README). `spot_interruption` is covered by
   unit tests only: the AWS account used denies spot instances.
 - `worker_stall` needs a non-PID-1 worker for `kubectl exec`; on kind the
   node-namespace fallback handles PID 1, on EKS it does not, so the AWS values

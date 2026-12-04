@@ -28,7 +28,7 @@ import hashlib
 import random
 from functools import lru_cache
 
-from ..benchmarks.suite import TASKS, STRICT_VERIFIER
+from ..core.suite import TASKS, STRICT_VERIFIER
 
 ROUNDS_PER_UNIT = 250_000          # ~0.08-0.1 s of one modern core per unit (CPython hashlib)
 CPU_SEED = "breakwater-k8sbench"

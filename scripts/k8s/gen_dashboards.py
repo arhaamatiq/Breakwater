@@ -4,7 +4,7 @@
 
 Writes deploy/helm/breakwater/dashboards/*.json; the chart turns each file into
 a ConfigMap labelled for the Grafana sidecar (grafana_dashboard=1). Edit the
-panels here, not the JSON. Metric names follow deploy/CONTRACT.md; every series
+panels here, not the JSON. Metric names follow deploy/contract.md; every series
 carries pod/node/namespace labels from the scrape config.
 """
 import json

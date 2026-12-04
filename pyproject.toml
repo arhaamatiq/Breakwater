@@ -1,11 +1,11 @@
 [project]
 name = "breakwater"
 version = "0.4.0.dev0"
-description = "Verifier regression testing for AI agent benchmarks, on a fault-tolerant distributed eval runner"
+description = "Tests the verifiers of AI agent benchmarks, on a fault-tolerant distributed trial queue"
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Arhaam Atiq" }]
-keywords = ["ai-evaluation", "benchmarks", "terminal-bench", "harbor", "verifiers", "distributed-systems", "postgres"]
+keywords = ["ai-evaluation", "benchmarks", "terminal-bench", "harbor", "computeeval", "humaneval", "verifiers", "distributed-systems", "postgres"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
@@ -28,7 +28,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/arhaamatiq/Breakwater"
-Documentation = "https://github.com/arhaamatiq/Breakwater/blob/main/docs/ARCHITECTURE.md"
+Documentation = "https://github.com/arhaamatiq/Breakwater/blob/main/docs/architecture.md"
 
 [project.scripts]
 breakwater = "breakwater.cli:main"
@@ -41,11 +41,18 @@ build-backend = "hatchling.build"
 packages = ["src/breakwater"]
 
 # Non-Python package data, listed explicitly so an installed wheel can migrate a
-# database (breakwater.setup reads schema.sql via importlib.resources) and bring
+# database (breakwater.core.setup reads schema.sql via importlib.resources) and bring
 # up its services (compose.yml) without a repo checkout.
 [tool.hatch.build.targets.wheel.force-include]
-"src/breakwater/schema.sql" = "breakwater/schema.sql"
-"src/breakwater/compose.yml" = "breakwater/compose.yml"
+"src/breakwater/core/schema.sql" = "breakwater/core/schema.sql"
+"src/breakwater/core/compose.yml" = "breakwater/core/compose.yml"
+
+# The source archive carries the package and its tests. Without this list
+# hatchling takes everything the root .gitignore does not name: 35 MB of
+# studies/, and local files that only a nested ignore file or .git/info/exclude
+# keeps out of git (Terraform state, editor worktrees).
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/docker-compose.yml", "/README.md", "/LICENSE"]
 
 [dependency-groups]
 dev = [

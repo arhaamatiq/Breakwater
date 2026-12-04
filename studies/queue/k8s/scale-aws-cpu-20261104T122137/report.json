@@ -1,0 +1,2997 @@
+{
+  "kind": "scale",
+  "run_id": "scale-aws-cpu-20261104T122137",
+  "harness": {
+    "python": "3.11.14",
+    "host": "laptop",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "argv": [
+      "src/breakwater/k8sbench/__main__.py",
+      "scale",
+      "--backend",
+      "aws",
+      "--context",
+      "breakwater-aws",
+      "--aws-region",
+      "us-east-2",
+      "--dsn-secret",
+      "breakwater-db",
+      "--port-forward",
+      "--pg-service",
+      "breakwater-db-proxy",
+      "--reports-root",
+      "studies/queue/k8s",
+      "--run-id",
+      "scale-aws-cpu-20261104T122137",
+      "--workload",
+      "cpu",
+      "--units",
+      "16",
+      "--worker-counts",
+      "1,2,4,8,12,16,20",
+      "--trials-per-worker",
+      "12",
+      "--min-trials",
+      "24",
+      "--timeout",
+      "1200"
+    ],
+    "cwd": "."
+  },
+  "environment": {
+    "before": {
+      "collected_at": "2026-11-04T12:22:28.325+00:00",
+      "cluster": {
+        "cluster_type": "eks",
+        "context": "breakwater-aws",
+        "namespace": "breakwater",
+        "server_version": "v1.33.13-eks-577a51e",
+        "node_count": 6,
+        "worker_node_count": 6,
+        "instance_types": {
+          "c7g.xlarge": 6
+        },
+        "capacity_types": {
+          "ON_DEMAND": 6
+        },
+        "nodes": [
+          {
+            "name": "ip-10-42-2-1.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0d4106340792c97f3",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-27-153.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0db2092c44c1759e4",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-29-242.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0da0d5fe169236104",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-35-184.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-0432f8e9217ec0c4b",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-43-65.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-03f256814cdce5b51",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-8-13.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0acc38b0ce49d548e",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          }
+        ],
+        "worker_count": 1,
+        "worker_pods_per_node": {
+          "ip-10-42-8-13.us-east-2.compute.internal": 1
+        },
+        "worker_deployment": {
+          "name": "breakwater-worker",
+          "found": true,
+          "replicas": 1,
+          "ready_replicas": 1,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-worker",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "termination_grace_period_s": 20,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "api_deployment": {
+          "name": "breakwater-api",
+          "found": true,
+          "replicas": 3,
+          "ready_replicas": 3,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-api",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "termination_grace_period_s": 15,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_WORKER_CONCURRENCY": "1",
+          "BW_EXECUTOR": "subprocess",
+          "api.BW_REAPER_INTERVAL": "1",
+          "api.BW_WORKER_DEAD_AFTER": null,
+          "api.BW_LEASE_SECONDS": "6"
+        },
+        "settings_note": "None = not set in the Deployment env; config.py default applies",
+        "scaledobject": {
+          "name": "breakwater-worker",
+          "min": 1,
+          "max": 64,
+          "paused_replicas": null
+        },
+        "chaos_mesh_networkchaos_crd": true,
+        "postgres_port_forward": true
+      },
+      "database": {
+        "server_version": "16.13",
+        "database": "breakwater",
+        "dsn": "postgresql://breakwater:***@127.0.0.1:60212/breakwater?sslmode=require"
+      },
+      "git": {
+        "sha": "5bd249d5e3f4b9a363d73078fc3caccc5b0aad2f",
+        "branch": "main",
+        "dirty_files": 24,
+        "note": "harness checkout; the workers run the image named in environment"
+      }
+    },
+    "after": {
+      "collected_at": "2026-11-04T12:29:39.877+00:00",
+      "cluster": {
+        "cluster_type": "eks",
+        "context": "breakwater-aws",
+        "namespace": "breakwater",
+        "server_version": "v1.33.13-eks-577a51e",
+        "node_count": 6,
+        "worker_node_count": 6,
+        "instance_types": {
+          "c7g.xlarge": 6
+        },
+        "capacity_types": {
+          "ON_DEMAND": 6
+        },
+        "nodes": [
+          {
+            "name": "ip-10-42-2-1.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0d4106340792c97f3",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-27-153.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0db2092c44c1759e4",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-29-242.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0da0d5fe169236104",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-35-184.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-0432f8e9217ec0c4b",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-43-65.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-03f256814cdce5b51",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-8-13.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0acc38b0ce49d548e",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          }
+        ],
+        "worker_count": 20,
+        "worker_pods_per_node": {
+          "ip-10-42-35-184.us-east-2.compute.internal": 3,
+          "ip-10-42-8-13.us-east-2.compute.internal": 4,
+          "ip-10-42-43-65.us-east-2.compute.internal": 4,
+          "ip-10-42-2-1.us-east-2.compute.internal": 3,
+          "ip-10-42-29-242.us-east-2.compute.internal": 3,
+          "ip-10-42-27-153.us-east-2.compute.internal": 3
+        },
+        "worker_deployment": {
+          "name": "breakwater-worker",
+          "found": true,
+          "replicas": 20,
+          "ready_replicas": 20,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-worker",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "termination_grace_period_s": 20,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "api_deployment": {
+          "name": "breakwater-api",
+          "found": true,
+          "replicas": 3,
+          "ready_replicas": 3,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-api",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "termination_grace_period_s": 15,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_WORKER_CONCURRENCY": "1",
+          "BW_EXECUTOR": "subprocess",
+          "api.BW_REAPER_INTERVAL": "1",
+          "api.BW_WORKER_DEAD_AFTER": null,
+          "api.BW_LEASE_SECONDS": "6"
+        },
+        "settings_note": "None = not set in the Deployment env; config.py default applies",
+        "scaledobject": {
+          "name": "breakwater-worker",
+          "min": 1,
+          "max": 64,
+          "paused_replicas": "20"
+        },
+        "chaos_mesh_networkchaos_crd": true,
+        "postgres_port_forward": true
+      },
+      "database": {
+        "server_version": "16.13",
+        "database": "breakwater",
+        "dsn": "postgresql://breakwater:***@127.0.0.1:60212/breakwater?sslmode=require"
+      },
+      "git": {
+        "sha": "5bd249d5e3f4b9a363d73078fc3caccc5b0aad2f",
+        "branch": "main",
+        "dirty_files": 24,
+        "note": "harness checkout; the workers run the image named in environment"
+      }
+    }
+  },
+  "generated_at": "2026-11-04T12:29:48.151+00:00",
+  "points": [
+    {
+      "workers": 1,
+      "nodes": null,
+      "experiment_id": "k8sb-scale-aws-cpu-20261104T122137-nx-w1",
+      "trials": 24,
+      "worker_ids": [
+        "breakwater-worker-54dbf6676f-h8gqm"
+      ],
+      "drain_s": 61.324,
+      "timed_out": false,
+      "throughput": {
+        "results": 24,
+        "span_s": 61.0611,
+        "overall_trials_per_s": 0.393,
+        "steady": {
+          "workers_expected": 1,
+          "workers_engaged": 1,
+          "warmup_s": 2.5178,
+          "window_s": 56.0204,
+          "results_in_window": 23,
+          "throughput_per_s": 0.3933,
+          "window_count_per_s": 0.4106,
+          "ok": true,
+          "t_full_offset_s": 0.0,
+          "t_empty_offset_s": 58.5382,
+          "workers_with_rate": 1
+        }
+      },
+      "latency": {
+        "e2e_s": {
+          "n": 24,
+          "min": 2.8973,
+          "p50": 31.907,
+          "p95": 58.4595,
+          "p99": 60.7904,
+          "max": 61.3737,
+          "mean": 31.9989
+        },
+        "queue_wait_s": {
+          "n": 24,
+          "min": 0.3153,
+          "p50": 29.383,
+          "p95": 55.9428,
+          "p99": 58.2693,
+          "max": 58.8508,
+          "mean": 29.4622
+        },
+        "exec_s": {
+          "n": 24,
+          "min": 2.3782,
+          "p50": 2.3891,
+          "p95": 2.4059,
+          "p99": 2.4113,
+          "max": 2.4128,
+          "mean": 2.3908
+        },
+        "claim_to_result_s": {
+          "n": 24,
+          "min": 2.4977,
+          "p50": 2.5178,
+          "p95": 2.7129,
+          "p99": 2.7566,
+          "max": 2.7628,
+          "mean": 2.5367
+        }
+      },
+      "accounting": {
+        "trials_submitted": 24,
+        "results": 24,
+        "trials_with_exactly_one_result": 24,
+        "lost": 0,
+        "lost_trial_ids": [],
+        "failed": 0,
+        "failed_trial_ids": [],
+        "unfinished": 0,
+        "duplicate_results_recorded": 0,
+        "trials_with_multiple_accepted_events": 0,
+        "executions_started": 24,
+        "trials_executed_more_than_once": 0,
+        "re_executions": 0,
+        "submissions": 24,
+        "duplicate_executions_completed": 0,
+        "stale_submissions": 0,
+        "stale_results_accepted": 0,
+        "executions_per_trial": {
+          "1": 24
+        }
+      },
+      "checks": {
+        "zero_lost": true,
+        "one_result_per_finished_trial": true,
+        "all_trials_finished": true,
+        "safety_invariants_hold": true
+      },
+      "correct": true,
+      "environment": {
+        "cluster_type": "eks",
+        "context": "breakwater-aws",
+        "namespace": "breakwater",
+        "server_version": "v1.33.13-eks-577a51e",
+        "node_count": 6,
+        "worker_node_count": 6,
+        "instance_types": {
+          "c7g.xlarge": 6
+        },
+        "capacity_types": {
+          "ON_DEMAND": 6
+        },
+        "nodes": [
+          {
+            "name": "ip-10-42-2-1.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0d4106340792c97f3",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-27-153.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0db2092c44c1759e4",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-29-242.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0da0d5fe169236104",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-35-184.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-0432f8e9217ec0c4b",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-43-65.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-03f256814cdce5b51",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-8-13.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0acc38b0ce49d548e",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          }
+        ],
+        "worker_count": 1,
+        "worker_pods_per_node": {
+          "ip-10-42-8-13.us-east-2.compute.internal": 1
+        },
+        "worker_deployment": {
+          "name": "breakwater-worker",
+          "found": true,
+          "replicas": 1,
+          "ready_replicas": 1,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-worker",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "termination_grace_period_s": 20,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "api_deployment": {
+          "name": "breakwater-api",
+          "found": true,
+          "replicas": 3,
+          "ready_replicas": 3,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-api",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "termination_grace_period_s": 15,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_WORKER_CONCURRENCY": "1",
+          "BW_EXECUTOR": "subprocess",
+          "api.BW_REAPER_INTERVAL": "1",
+          "api.BW_WORKER_DEAD_AFTER": null,
+          "api.BW_LEASE_SECONDS": "6"
+        },
+        "settings_note": "None = not set in the Deployment env; config.py default applies",
+        "scaledobject": {
+          "name": "breakwater-worker",
+          "min": 1,
+          "max": 64,
+          "paused_replicas": "1"
+        },
+        "chaos_mesh_networkchaos_crd": true,
+        "postgres_port_forward": true
+      },
+      "efficiency": 1.0
+    },
+    {
+      "workers": 2,
+      "nodes": null,
+      "experiment_id": "k8sb-scale-aws-cpu-20261104T122137-nx-w2",
+      "trials": 24,
+      "worker_ids": [
+        "breakwater-worker-54dbf6676f-h8gqm",
+        "breakwater-worker-54dbf6676f-hpcbx"
+      ],
+      "drain_s": 32.94,
+      "timed_out": false,
+      "throughput": {
+        "results": 24,
+        "span_s": 31.0167,
+        "overall_trials_per_s": 0.7738,
+        "steady": {
+          "workers_expected": 2,
+          "workers_engaged": 2,
+          "warmup_s": 2.5119,
+          "window_s": 25.7285,
+          "results_in_window": 21,
+          "throughput_per_s": 0.7935,
+          "window_count_per_s": 0.8162,
+          "ok": true,
+          "t_full_offset_s": 0.2289,
+          "t_empty_offset_s": 28.4693,
+          "workers_with_rate": 2
+        }
+      },
+      "latency": {
+        "e2e_s": {
+          "n": 24,
+          "min": 2.7843,
+          "p50": 16.9768,
+          "p95": 30.1929,
+          "p99": 31.1009,
+          "max": 31.2957,
+          "mean": 16.9885
+        },
+        "queue_wait_s": {
+          "n": 24,
+          "min": 0.2808,
+          "p50": 14.4747,
+          "p95": 27.6643,
+          "p99": 28.5573,
+          "max": 28.7483,
+          "mean": 14.4543
+        },
+        "exec_s": {
+          "n": 24,
+          "min": 2.3752,
+          "p50": 2.3831,
+          "p95": 2.4071,
+          "p99": 2.4074,
+          "max": 2.4074,
+          "mean": 2.3884
+        },
+        "claim_to_result_s": {
+          "n": 24,
+          "min": 2.4948,
+          "p50": 2.5119,
+          "p95": 2.5563,
+          "p99": 2.861,
+          "max": 2.9515,
+          "mean": 2.5342
+        }
+      },
+      "accounting": {
+        "trials_submitted": 24,
+        "results": 24,
+        "trials_with_exactly_one_result": 24,
+        "lost": 0,
+        "lost_trial_ids": [],
+        "failed": 0,
+        "failed_trial_ids": [],
+        "unfinished": 0,
+        "duplicate_results_recorded": 0,
+        "trials_with_multiple_accepted_events": 0,
+        "executions_started": 24,
+        "trials_executed_more_than_once": 0,
+        "re_executions": 0,
+        "submissions": 24,
+        "duplicate_executions_completed": 0,
+        "stale_submissions": 0,
+        "stale_results_accepted": 0,
+        "executions_per_trial": {
+          "1": 24
+        }
+      },
+      "checks": {
+        "zero_lost": true,
+        "one_result_per_finished_trial": true,
+        "all_trials_finished": true,
+        "safety_invariants_hold": true
+      },
+      "correct": true,
+      "environment": {
+        "cluster_type": "eks",
+        "context": "breakwater-aws",
+        "namespace": "breakwater",
+        "server_version": "v1.33.13-eks-577a51e",
+        "node_count": 6,
+        "worker_node_count": 6,
+        "instance_types": {
+          "c7g.xlarge": 6
+        },
+        "capacity_types": {
+          "ON_DEMAND": 6
+        },
+        "nodes": [
+          {
+            "name": "ip-10-42-2-1.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0d4106340792c97f3",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-27-153.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0db2092c44c1759e4",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-29-242.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0da0d5fe169236104",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-35-184.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-0432f8e9217ec0c4b",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-43-65.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-03f256814cdce5b51",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-8-13.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0acc38b0ce49d548e",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          }
+        ],
+        "worker_count": 2,
+        "worker_pods_per_node": {
+          "ip-10-42-8-13.us-east-2.compute.internal": 1,
+          "ip-10-42-43-65.us-east-2.compute.internal": 1
+        },
+        "worker_deployment": {
+          "name": "breakwater-worker",
+          "found": true,
+          "replicas": 2,
+          "ready_replicas": 2,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-worker",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "termination_grace_period_s": 20,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "api_deployment": {
+          "name": "breakwater-api",
+          "found": true,
+          "replicas": 3,
+          "ready_replicas": 3,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-api",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "termination_grace_period_s": 15,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_WORKER_CONCURRENCY": "1",
+          "BW_EXECUTOR": "subprocess",
+          "api.BW_REAPER_INTERVAL": "1",
+          "api.BW_WORKER_DEAD_AFTER": null,
+          "api.BW_LEASE_SECONDS": "6"
+        },
+        "settings_note": "None = not set in the Deployment env; config.py default applies",
+        "scaledobject": {
+          "name": "breakwater-worker",
+          "min": 1,
+          "max": 64,
+          "paused_replicas": "2"
+        },
+        "chaos_mesh_networkchaos_crd": true,
+        "postgres_port_forward": true
+      },
+      "efficiency": 1.0088
+    },
+    {
+      "workers": 4,
+      "nodes": null,
+      "experiment_id": "k8sb-scale-aws-cpu-20261104T122137-nx-w4",
+      "trials": 48,
+      "worker_ids": [
+        "breakwater-worker-54dbf6676f-5bqtv",
+        "breakwater-worker-54dbf6676f-h8gqm",
+        "breakwater-worker-54dbf6676f-hpcbx",
+        "breakwater-worker-54dbf6676f-phcsp"
+      ],
+      "drain_s": 31.153,
+      "timed_out": false,
+      "throughput": {
+        "results": 48,
+        "span_s": 30.9676,
+        "overall_trials_per_s": 1.55,
+        "steady": {
+          "workers_expected": 4,
+          "workers_engaged": 4,
+          "warmup_s": 2.5239,
+          "window_s": 25.6881,
+          "results_in_window": 43,
+          "throughput_per_s": 1.5763,
+          "window_count_per_s": 1.6739,
+          "ok": true,
+          "t_full_offset_s": 0.2405,
+          "t_empty_offset_s": 28.4524,
+          "workers_with_rate": 4
+        }
+      },
+      "latency": {
+        "e2e_s": {
+          "n": 48,
+          "min": 2.9901,
+          "p50": 17.0547,
+          "p95": 30.8676,
+          "p99": 31.2145,
+          "max": 31.2163,
+          "mean": 17.0654
+        },
+        "queue_wait_s": {
+          "n": 48,
+          "min": 0.2527,
+          "p50": 14.4845,
+          "p95": 28.3578,
+          "p99": 28.6812,
+          "max": 28.7012,
+          "mean": 14.5159
+        },
+        "exec_s": {
+          "n": 48,
+          "min": 2.3729,
+          "p50": 2.3883,
+          "p95": 2.4079,
+          "p99": 2.4128,
+          "max": 2.4136,
+          "mean": 2.3892
+        },
+        "claim_to_result_s": {
+          "n": 48,
+          "min": 2.4827,
+          "p50": 2.5239,
+          "p95": 2.6235,
+          "p99": 2.9509,
+          "max": 2.9766,
+          "mean": 2.5495
+        }
+      },
+      "accounting": {
+        "trials_submitted": 48,
+        "results": 48,
+        "trials_with_exactly_one_result": 48,
+        "lost": 0,
+        "lost_trial_ids": [],
+        "failed": 0,
+        "failed_trial_ids": [],
+        "unfinished": 0,
+        "duplicate_results_recorded": 0,
+        "trials_with_multiple_accepted_events": 0,
+        "executions_started": 48,
+        "trials_executed_more_than_once": 0,
+        "re_executions": 0,
+        "submissions": 48,
+        "duplicate_executions_completed": 0,
+        "stale_submissions": 0,
+        "stale_results_accepted": 0,
+        "executions_per_trial": {
+          "1": 48
+        }
+      },
+      "checks": {
+        "zero_lost": true,
+        "one_result_per_finished_trial": true,
+        "all_trials_finished": true,
+        "safety_invariants_hold": true
+      },
+      "correct": true,
+      "environment": {
+        "cluster_type": "eks",
+        "context": "breakwater-aws",
+        "namespace": "breakwater",
+        "server_version": "v1.33.13-eks-577a51e",
+        "node_count": 6,
+        "worker_node_count": 6,
+        "instance_types": {
+          "c7g.xlarge": 6
+        },
+        "capacity_types": {
+          "ON_DEMAND": 6
+        },
+        "nodes": [
+          {
+            "name": "ip-10-42-2-1.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0d4106340792c97f3",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-27-153.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0db2092c44c1759e4",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-29-242.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0da0d5fe169236104",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-35-184.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-0432f8e9217ec0c4b",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-43-65.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-03f256814cdce5b51",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-8-13.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0acc38b0ce49d548e",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          }
+        ],
+        "worker_count": 4,
+        "worker_pods_per_node": {
+          "ip-10-42-35-184.us-east-2.compute.internal": 1,
+          "ip-10-42-8-13.us-east-2.compute.internal": 1,
+          "ip-10-42-43-65.us-east-2.compute.internal": 1,
+          "ip-10-42-27-153.us-east-2.compute.internal": 1
+        },
+        "worker_deployment": {
+          "name": "breakwater-worker",
+          "found": true,
+          "replicas": 4,
+          "ready_replicas": 4,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-worker",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "termination_grace_period_s": 20,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "api_deployment": {
+          "name": "breakwater-api",
+          "found": true,
+          "replicas": 3,
+          "ready_replicas": 3,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-api",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "termination_grace_period_s": 15,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_WORKER_CONCURRENCY": "1",
+          "BW_EXECUTOR": "subprocess",
+          "api.BW_REAPER_INTERVAL": "1",
+          "api.BW_WORKER_DEAD_AFTER": null,
+          "api.BW_LEASE_SECONDS": "6"
+        },
+        "settings_note": "None = not set in the Deployment env; config.py default applies",
+        "scaledobject": {
+          "name": "breakwater-worker",
+          "min": 1,
+          "max": 64,
+          "paused_replicas": "4"
+        },
+        "chaos_mesh_networkchaos_crd": true,
+        "postgres_port_forward": true
+      },
+      "efficiency": 1.002
+    },
+    {
+      "workers": 8,
+      "nodes": null,
+      "experiment_id": "k8sb-scale-aws-cpu-20261104T122137-nx-w8",
+      "trials": 96,
+      "worker_ids": [
+        "breakwater-worker-54dbf6676f-5bqtv",
+        "breakwater-worker-54dbf6676f-c6xdk",
+        "breakwater-worker-54dbf6676f-h2dnk",
+        "breakwater-worker-54dbf6676f-h8gqm",
+        "breakwater-worker-54dbf6676f-hpcbx",
+        "breakwater-worker-54dbf6676f-ks5vs",
+        "breakwater-worker-54dbf6676f-phcsp",
+        "breakwater-worker-54dbf6676f-pj426"
+      ],
+      "drain_s": 32.019,
+      "timed_out": false,
+      "throughput": {
+        "results": 96,
+        "span_s": 31.0808,
+        "overall_trials_per_s": 3.0887,
+        "steady": {
+          "workers_expected": 8,
+          "workers_engaged": 8,
+          "warmup_s": 2.5189,
+          "window_s": 25.7854,
+          "results_in_window": 84,
+          "throughput_per_s": 3.169,
+          "window_count_per_s": 3.2577,
+          "ok": true,
+          "t_full_offset_s": 0.2483,
+          "t_empty_offset_s": 28.5526,
+          "workers_with_rate": 8
+        }
+      },
+      "latency": {
+        "e2e_s": {
+          "n": 96,
+          "min": 3.0416,
+          "p50": 17.1319,
+          "p95": 30.7587,
+          "p99": 31.3342,
+          "max": 31.4482,
+          "mean": 17.1274
+        },
+        "queue_wait_s": {
+          "n": 96,
+          "min": 0.4643,
+          "p50": 14.6065,
+          "p95": 28.2306,
+          "p99": 28.8057,
+          "max": 28.9199,
+          "mean": 14.5896
+        },
+        "exec_s": {
+          "n": 96,
+          "min": 2.3712,
+          "p50": 2.3848,
+          "p95": 2.4053,
+          "p99": 2.4108,
+          "max": 2.4128,
+          "mean": 2.3865
+        },
+        "claim_to_result_s": {
+          "n": 96,
+          "min": 2.4885,
+          "p50": 2.5189,
+          "p95": 2.5819,
+          "p99": 2.937,
+          "max": 2.9388,
+          "mean": 2.5378
+        }
+      },
+      "accounting": {
+        "trials_submitted": 96,
+        "results": 96,
+        "trials_with_exactly_one_result": 96,
+        "lost": 0,
+        "lost_trial_ids": [],
+        "failed": 0,
+        "failed_trial_ids": [],
+        "unfinished": 0,
+        "duplicate_results_recorded": 0,
+        "trials_with_multiple_accepted_events": 0,
+        "executions_started": 96,
+        "trials_executed_more_than_once": 0,
+        "re_executions": 0,
+        "submissions": 96,
+        "duplicate_executions_completed": 0,
+        "stale_submissions": 0,
+        "stale_results_accepted": 0,
+        "executions_per_trial": {
+          "1": 96
+        }
+      },
+      "checks": {
+        "zero_lost": true,
+        "one_result_per_finished_trial": true,
+        "all_trials_finished": true,
+        "safety_invariants_hold": true
+      },
+      "correct": true,
+      "environment": {
+        "cluster_type": "eks",
+        "context": "breakwater-aws",
+        "namespace": "breakwater",
+        "server_version": "v1.33.13-eks-577a51e",
+        "node_count": 6,
+        "worker_node_count": 6,
+        "instance_types": {
+          "c7g.xlarge": 6
+        },
+        "capacity_types": {
+          "ON_DEMAND": 6
+        },
+        "nodes": [
+          {
+            "name": "ip-10-42-2-1.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0d4106340792c97f3",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-27-153.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0db2092c44c1759e4",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-29-242.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0da0d5fe169236104",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-35-184.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-0432f8e9217ec0c4b",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-43-65.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-03f256814cdce5b51",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-8-13.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0acc38b0ce49d548e",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          }
+        ],
+        "worker_count": 8,
+        "worker_pods_per_node": {
+          "ip-10-42-35-184.us-east-2.compute.internal": 2,
+          "ip-10-42-2-1.us-east-2.compute.internal": 1,
+          "ip-10-42-8-13.us-east-2.compute.internal": 2,
+          "ip-10-42-43-65.us-east-2.compute.internal": 1,
+          "ip-10-42-29-242.us-east-2.compute.internal": 1,
+          "ip-10-42-27-153.us-east-2.compute.internal": 1
+        },
+        "worker_deployment": {
+          "name": "breakwater-worker",
+          "found": true,
+          "replicas": 8,
+          "ready_replicas": 8,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-worker",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "termination_grace_period_s": 20,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "api_deployment": {
+          "name": "breakwater-api",
+          "found": true,
+          "replicas": 3,
+          "ready_replicas": 3,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-api",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "termination_grace_period_s": 15,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_WORKER_CONCURRENCY": "1",
+          "BW_EXECUTOR": "subprocess",
+          "api.BW_REAPER_INTERVAL": "1",
+          "api.BW_WORKER_DEAD_AFTER": null,
+          "api.BW_LEASE_SECONDS": "6"
+        },
+        "settings_note": "None = not set in the Deployment env; config.py default applies",
+        "scaledobject": {
+          "name": "breakwater-worker",
+          "min": 1,
+          "max": 64,
+          "paused_replicas": "8"
+        },
+        "chaos_mesh_networkchaos_crd": true,
+        "postgres_port_forward": true
+      },
+      "efficiency": 1.0072
+    },
+    {
+      "workers": 12,
+      "nodes": null,
+      "experiment_id": "k8sb-scale-aws-cpu-20261104T122137-nx-w12",
+      "trials": 144,
+      "worker_ids": [
+        "breakwater-worker-54dbf6676f-5bqtv",
+        "breakwater-worker-54dbf6676f-c6xdk",
+        "breakwater-worker-54dbf6676f-h2dnk",
+        "breakwater-worker-54dbf6676f-h8gqm",
+        "breakwater-worker-54dbf6676f-hpcbx",
+        "breakwater-worker-54dbf6676f-ks5vs",
+        "breakwater-worker-54dbf6676f-phcsp",
+        "breakwater-worker-54dbf6676f-pj426",
+        "breakwater-worker-54dbf6676f-px2qq",
+        "breakwater-worker-54dbf6676f-v8b67",
+        "breakwater-worker-54dbf6676f-xkgq9",
+        "breakwater-worker-54dbf6676f-xqtgk"
+      ],
+      "drain_s": 32.116,
+      "timed_out": false,
+      "throughput": {
+        "results": 144,
+        "span_s": 30.8701,
+        "overall_trials_per_s": 4.6647,
+        "steady": {
+          "workers_expected": 12,
+          "workers_engaged": 12,
+          "warmup_s": 2.5148,
+          "window_s": 25.5706,
+          "results_in_window": 124,
+          "throughput_per_s": 4.7558,
+          "window_count_per_s": 4.8493,
+          "ok": true,
+          "t_full_offset_s": 0.2841,
+          "t_empty_offset_s": 28.3695,
+          "workers_with_rate": 12
+        }
+      },
+      "latency": {
+        "e2e_s": {
+          "n": 144,
+          "min": 3.1347,
+          "p50": 17.1872,
+          "p95": 30.771,
+          "p99": 31.141,
+          "max": 31.2211,
+          "mean": 17.0989
+        },
+        "queue_wait_s": {
+          "n": 144,
+          "min": 0.5788,
+          "p50": 14.6844,
+          "p95": 28.271,
+          "p99": 28.6092,
+          "max": 28.7205,
+          "mean": 14.5693
+        },
+        "exec_s": {
+          "n": 144,
+          "min": 2.3726,
+          "p50": 2.3837,
+          "p95": 2.4045,
+          "p99": 2.4099,
+          "max": 2.4129,
+          "mean": 2.3854
+        },
+        "claim_to_result_s": {
+          "n": 144,
+          "min": 2.4798,
+          "p50": 2.5148,
+          "p95": 2.566,
+          "p99": 2.9002,
+          "max": 2.9567,
+          "mean": 2.5296
+        }
+      },
+      "accounting": {
+        "trials_submitted": 144,
+        "results": 144,
+        "trials_with_exactly_one_result": 144,
+        "lost": 0,
+        "lost_trial_ids": [],
+        "failed": 0,
+        "failed_trial_ids": [],
+        "unfinished": 0,
+        "duplicate_results_recorded": 0,
+        "trials_with_multiple_accepted_events": 0,
+        "executions_started": 144,
+        "trials_executed_more_than_once": 0,
+        "re_executions": 0,
+        "submissions": 144,
+        "duplicate_executions_completed": 0,
+        "stale_submissions": 0,
+        "stale_results_accepted": 0,
+        "executions_per_trial": {
+          "1": 144
+        }
+      },
+      "checks": {
+        "zero_lost": true,
+        "one_result_per_finished_trial": true,
+        "all_trials_finished": true,
+        "safety_invariants_hold": true
+      },
+      "correct": true,
+      "environment": {
+        "cluster_type": "eks",
+        "context": "breakwater-aws",
+        "namespace": "breakwater",
+        "server_version": "v1.33.13-eks-577a51e",
+        "node_count": 6,
+        "worker_node_count": 6,
+        "instance_types": {
+          "c7g.xlarge": 6
+        },
+        "capacity_types": {
+          "ON_DEMAND": 6
+        },
+        "nodes": [
+          {
+            "name": "ip-10-42-2-1.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0d4106340792c97f3",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-27-153.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0db2092c44c1759e4",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-29-242.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0da0d5fe169236104",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-35-184.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-0432f8e9217ec0c4b",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-43-65.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-03f256814cdce5b51",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-8-13.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0acc38b0ce49d548e",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          }
+        ],
+        "worker_count": 12,
+        "worker_pods_per_node": {
+          "ip-10-42-35-184.us-east-2.compute.internal": 2,
+          "ip-10-42-2-1.us-east-2.compute.internal": 2,
+          "ip-10-42-8-13.us-east-2.compute.internal": 2,
+          "ip-10-42-43-65.us-east-2.compute.internal": 2,
+          "ip-10-42-29-242.us-east-2.compute.internal": 2,
+          "ip-10-42-27-153.us-east-2.compute.internal": 2
+        },
+        "worker_deployment": {
+          "name": "breakwater-worker",
+          "found": true,
+          "replicas": 12,
+          "ready_replicas": 12,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-worker",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "termination_grace_period_s": 20,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "api_deployment": {
+          "name": "breakwater-api",
+          "found": true,
+          "replicas": 3,
+          "ready_replicas": 3,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-api",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "termination_grace_period_s": 15,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_WORKER_CONCURRENCY": "1",
+          "BW_EXECUTOR": "subprocess",
+          "api.BW_REAPER_INTERVAL": "1",
+          "api.BW_WORKER_DEAD_AFTER": null,
+          "api.BW_LEASE_SECONDS": "6"
+        },
+        "settings_note": "None = not set in the Deployment env; config.py default applies",
+        "scaledobject": {
+          "name": "breakwater-worker",
+          "min": 1,
+          "max": 64,
+          "paused_replicas": "12"
+        },
+        "chaos_mesh_networkchaos_crd": true,
+        "postgres_port_forward": true
+      },
+      "efficiency": 1.0077
+    },
+    {
+      "workers": 16,
+      "nodes": null,
+      "experiment_id": "k8sb-scale-aws-cpu-20261104T122137-nx-w16",
+      "trials": 192,
+      "worker_ids": [
+        "breakwater-worker-54dbf6676f-5bqtv",
+        "breakwater-worker-54dbf6676f-6twf7",
+        "breakwater-worker-54dbf6676f-8rf54",
+        "breakwater-worker-54dbf6676f-c6xdk",
+        "breakwater-worker-54dbf6676f-h2dnk",
+        "breakwater-worker-54dbf6676f-h8gqm",
+        "breakwater-worker-54dbf6676f-hpcbx",
+        "breakwater-worker-54dbf6676f-ks5vs",
+        "breakwater-worker-54dbf6676f-mwb6d",
+        "breakwater-worker-54dbf6676f-p88rt",
+        "breakwater-worker-54dbf6676f-phcsp",
+        "breakwater-worker-54dbf6676f-pj426",
+        "breakwater-worker-54dbf6676f-px2qq",
+        "breakwater-worker-54dbf6676f-v8b67",
+        "breakwater-worker-54dbf6676f-xkgq9",
+        "breakwater-worker-54dbf6676f-xqtgk"
+      ],
+      "drain_s": 32.59,
+      "timed_out": false,
+      "throughput": {
+        "results": 192,
+        "span_s": 31.1789,
+        "overall_trials_per_s": 6.158,
+        "steady": {
+          "workers_expected": 16,
+          "workers_engaged": 16,
+          "warmup_s": 2.5187,
+          "window_s": 25.716,
+          "results_in_window": 166,
+          "throughput_per_s": 6.3331,
+          "window_count_per_s": 6.4551,
+          "ok": true,
+          "t_full_offset_s": 0.3875,
+          "t_empty_offset_s": 28.6222,
+          "workers_with_rate": 16
+        }
+      },
+      "latency": {
+        "e2e_s": {
+          "n": 192,
+          "min": 2.8881,
+          "p50": 17.0999,
+          "p95": 30.6587,
+          "p99": 31.2635,
+          "max": 31.4382,
+          "mean": 17.0261
+        },
+        "queue_wait_s": {
+          "n": 192,
+          "min": 0.3688,
+          "p50": 14.5941,
+          "p95": 28.1483,
+          "p99": 28.7259,
+          "max": 28.8815,
+          "mean": 14.4964
+        },
+        "exec_s": {
+          "n": 192,
+          "min": 2.371,
+          "p50": 2.3886,
+          "p95": 2.4116,
+          "p99": 2.4199,
+          "max": 2.432,
+          "mean": 2.3907
+        },
+        "claim_to_result_s": {
+          "n": 192,
+          "min": 2.4759,
+          "p50": 2.5187,
+          "p95": 2.5731,
+          "p99": 2.9286,
+          "max": 2.9674,
+          "mean": 2.5297
+        }
+      },
+      "accounting": {
+        "trials_submitted": 192,
+        "results": 192,
+        "trials_with_exactly_one_result": 192,
+        "lost": 0,
+        "lost_trial_ids": [],
+        "failed": 0,
+        "failed_trial_ids": [],
+        "unfinished": 0,
+        "duplicate_results_recorded": 0,
+        "trials_with_multiple_accepted_events": 0,
+        "executions_started": 192,
+        "trials_executed_more_than_once": 0,
+        "re_executions": 0,
+        "submissions": 192,
+        "duplicate_executions_completed": 0,
+        "stale_submissions": 0,
+        "stale_results_accepted": 0,
+        "executions_per_trial": {
+          "1": 192
+        }
+      },
+      "checks": {
+        "zero_lost": true,
+        "one_result_per_finished_trial": true,
+        "all_trials_finished": true,
+        "safety_invariants_hold": true
+      },
+      "correct": true,
+      "environment": {
+        "cluster_type": "eks",
+        "context": "breakwater-aws",
+        "namespace": "breakwater",
+        "server_version": "v1.33.13-eks-577a51e",
+        "node_count": 6,
+        "worker_node_count": 6,
+        "instance_types": {
+          "c7g.xlarge": 6
+        },
+        "capacity_types": {
+          "ON_DEMAND": 6
+        },
+        "nodes": [
+          {
+            "name": "ip-10-42-2-1.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0d4106340792c97f3",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-27-153.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0db2092c44c1759e4",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-29-242.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0da0d5fe169236104",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-35-184.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-0432f8e9217ec0c4b",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-43-65.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-03f256814cdce5b51",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-8-13.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0acc38b0ce49d548e",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          }
+        ],
+        "worker_count": 16,
+        "worker_pods_per_node": {
+          "ip-10-42-35-184.us-east-2.compute.internal": 3,
+          "ip-10-42-8-13.us-east-2.compute.internal": 3,
+          "ip-10-42-2-1.us-east-2.compute.internal": 2,
+          "ip-10-42-43-65.us-east-2.compute.internal": 3,
+          "ip-10-42-29-242.us-east-2.compute.internal": 2,
+          "ip-10-42-27-153.us-east-2.compute.internal": 3
+        },
+        "worker_deployment": {
+          "name": "breakwater-worker",
+          "found": true,
+          "replicas": 16,
+          "ready_replicas": 16,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-worker",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "termination_grace_period_s": 20,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "api_deployment": {
+          "name": "breakwater-api",
+          "found": true,
+          "replicas": 3,
+          "ready_replicas": 3,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-api",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "termination_grace_period_s": 15,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_WORKER_CONCURRENCY": "1",
+          "BW_EXECUTOR": "subprocess",
+          "api.BW_REAPER_INTERVAL": "1",
+          "api.BW_WORKER_DEAD_AFTER": null,
+          "api.BW_LEASE_SECONDS": "6"
+        },
+        "settings_note": "None = not set in the Deployment env; config.py default applies",
+        "scaledobject": {
+          "name": "breakwater-worker",
+          "min": 1,
+          "max": 64,
+          "paused_replicas": "16"
+        },
+        "chaos_mesh_networkchaos_crd": true,
+        "postgres_port_forward": true
+      },
+      "efficiency": 1.0064
+    },
+    {
+      "workers": 20,
+      "nodes": null,
+      "experiment_id": "k8sb-scale-aws-cpu-20261104T122137-nx-w20",
+      "trials": 240,
+      "worker_ids": [
+        "breakwater-worker-54dbf6676f-5bqtv",
+        "breakwater-worker-54dbf6676f-6twf7",
+        "breakwater-worker-54dbf6676f-8rf54",
+        "breakwater-worker-54dbf6676f-btwwz",
+        "breakwater-worker-54dbf6676f-c6xdk",
+        "breakwater-worker-54dbf6676f-h2dnk",
+        "breakwater-worker-54dbf6676f-h8gqm",
+        "breakwater-worker-54dbf6676f-hpcbx",
+        "breakwater-worker-54dbf6676f-htlgp",
+        "breakwater-worker-54dbf6676f-hwhnk",
+        "breakwater-worker-54dbf6676f-ks5vs",
+        "breakwater-worker-54dbf6676f-llf9j",
+        "breakwater-worker-54dbf6676f-mwb6d",
+        "breakwater-worker-54dbf6676f-p88rt",
+        "breakwater-worker-54dbf6676f-phcsp",
+        "breakwater-worker-54dbf6676f-pj426",
+        "breakwater-worker-54dbf6676f-px2qq",
+        "breakwater-worker-54dbf6676f-v8b67",
+        "breakwater-worker-54dbf6676f-xkgq9",
+        "breakwater-worker-54dbf6676f-xqtgk"
+      ],
+      "drain_s": 31.877,
+      "timed_out": false,
+      "throughput": {
+        "results": 240,
+        "span_s": 31.5488,
+        "overall_trials_per_s": 7.6073,
+        "steady": {
+          "workers_expected": 20,
+          "workers_engaged": 20,
+          "warmup_s": 2.535,
+          "window_s": 26.1324,
+          "results_in_window": 204,
+          "throughput_per_s": 7.8427,
+          "window_count_per_s": 7.8064,
+          "ok": true,
+          "t_full_offset_s": 0.3562,
+          "t_empty_offset_s": 29.0236,
+          "workers_with_rate": 20
+        }
+      },
+      "latency": {
+        "e2e_s": {
+          "n": 240,
+          "min": 2.9981,
+          "p50": 17.3202,
+          "p95": 30.9307,
+          "p99": 31.6284,
+          "max": 31.8482,
+          "mean": 17.1842
+        },
+        "queue_wait_s": {
+          "n": 240,
+          "min": 0.4651,
+          "p50": 14.77,
+          "p95": 28.3909,
+          "p99": 29.0588,
+          "max": 29.323,
+          "mean": 14.6357
+        },
+        "exec_s": {
+          "n": 240,
+          "min": 2.3745,
+          "p50": 2.4044,
+          "p95": 2.4665,
+          "p99": 2.4933,
+          "max": 2.5106,
+          "mean": 2.4125
+        },
+        "claim_to_result_s": {
+          "n": 240,
+          "min": 2.477,
+          "p50": 2.535,
+          "p95": 2.6128,
+          "p99": 2.9268,
+          "max": 3.0054,
+          "mean": 2.5485
+        }
+      },
+      "accounting": {
+        "trials_submitted": 240,
+        "results": 240,
+        "trials_with_exactly_one_result": 240,
+        "lost": 0,
+        "lost_trial_ids": [],
+        "failed": 0,
+        "failed_trial_ids": [],
+        "unfinished": 0,
+        "duplicate_results_recorded": 0,
+        "trials_with_multiple_accepted_events": 0,
+        "executions_started": 240,
+        "trials_executed_more_than_once": 0,
+        "re_executions": 0,
+        "submissions": 240,
+        "duplicate_executions_completed": 0,
+        "stale_submissions": 0,
+        "stale_results_accepted": 0,
+        "executions_per_trial": {
+          "1": 240
+        }
+      },
+      "checks": {
+        "zero_lost": true,
+        "one_result_per_finished_trial": true,
+        "all_trials_finished": true,
+        "safety_invariants_hold": true
+      },
+      "correct": true,
+      "environment": {
+        "cluster_type": "eks",
+        "context": "breakwater-aws",
+        "namespace": "breakwater",
+        "server_version": "v1.33.13-eks-577a51e",
+        "node_count": 6,
+        "worker_node_count": 6,
+        "instance_types": {
+          "c7g.xlarge": 6
+        },
+        "capacity_types": {
+          "ON_DEMAND": 6
+        },
+        "nodes": [
+          {
+            "name": "ip-10-42-2-1.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0d4106340792c97f3",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-27-153.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0db2092c44c1759e4",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-29-242.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2b/i-0da0d5fe169236104",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2b",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-35-184.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-0432f8e9217ec0c4b",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-43-65.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2c/i-03f256814cdce5b51",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2c",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          },
+          {
+            "name": "ip-10-42-8-13.us-east-2.compute.internal",
+            "ready": true,
+            "unschedulable": false,
+            "provider_id": "aws:///us-east-2a/i-0acc38b0ce49d548e",
+            "instance_type": "c7g.xlarge",
+            "capacity_type": "ON_DEMAND",
+            "nodegroup": "workers-e6246fe13ccec63780fdeb565c",
+            "zone": "us-east-2a",
+            "control_plane": false,
+            "cpu": "3920m",
+            "memory": "6933172Ki",
+            "kubelet": "v1.33.13-eks-6e7947a"
+          }
+        ],
+        "worker_count": 20,
+        "worker_pods_per_node": {
+          "ip-10-42-35-184.us-east-2.compute.internal": 3,
+          "ip-10-42-8-13.us-east-2.compute.internal": 4,
+          "ip-10-42-43-65.us-east-2.compute.internal": 4,
+          "ip-10-42-2-1.us-east-2.compute.internal": 3,
+          "ip-10-42-29-242.us-east-2.compute.internal": 3,
+          "ip-10-42-27-153.us-east-2.compute.internal": 3
+        },
+        "worker_deployment": {
+          "name": "breakwater-worker",
+          "found": true,
+          "replicas": 20,
+          "ready_replicas": 20,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-worker",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            },
+            "requests": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            }
+          },
+          "termination_grace_period_s": 20,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "api_deployment": {
+          "name": "breakwater-api",
+          "found": true,
+          "replicas": 3,
+          "ready_replicas": 3,
+          "image": "ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/breakwater:5bd249d5e3f4-dirty-baeb5ccc",
+          "env": {
+            "BW_DSN": "<secretKeyRef>",
+            "BW_ARTIFACTS": "s3://breakwater-ACCOUNT_ID-us-east-2-artifacts",
+            "BW_S3_ENDPOINT": "",
+            "BW_S3_KEY": "<redacted>",
+            "BW_S3_SECRET": "<redacted>",
+            "BW_EXECUTOR": "subprocess",
+            "BW_WORKER_CONCURRENCY": "1",
+            "BW_LEASE_SECONDS": "6",
+            "BW_HEARTBEAT_SECONDS": "2",
+            "BW_REAPER_INTERVAL": "1",
+            "BW_METRICS_PORT": "9100",
+            "BW_API_HOST": "0.0.0.0",
+            "BW_API_PORT": "8400",
+            "BW_TRACING": "1",
+            "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector.observability:4317",
+            "OTEL_SERVICE_NAME": "breakwater-api",
+            "POD_NAME": "<fieldRef>",
+            "POD_NAMESPACE": "<fieldRef>",
+            "NODE_NAME": "<fieldRef>",
+            "OTEL_RESOURCE_ATTRIBUTES": "k8s.pod.name=$(POD_NAME),k8s.namespace.name=$(POD_NAMESPACE),k8s.node.name=$(NODE_NAME)",
+            "AWS_REGION": "us-east-2",
+            "AWS_DEFAULT_REGION": "us-east-2",
+            "BW_REPORTS": "s3://breakwater-ACCOUNT_ID-us-east-2-reports"
+          },
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "512Mi"
+            },
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            }
+          },
+          "termination_grace_period_s": 15,
+          "tolerations": [
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/unreachable",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            },
+            {
+              "effect": "NoExecute",
+              "key": "node.kubernetes.io/not-ready",
+              "operator": "Exists",
+              "tolerationSeconds": 10
+            }
+          ]
+        },
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_WORKER_CONCURRENCY": "1",
+          "BW_EXECUTOR": "subprocess",
+          "api.BW_REAPER_INTERVAL": "1",
+          "api.BW_WORKER_DEAD_AFTER": null,
+          "api.BW_LEASE_SECONDS": "6"
+        },
+        "settings_note": "None = not set in the Deployment env; config.py default applies",
+        "scaledobject": {
+          "name": "breakwater-worker",
+          "min": 1,
+          "max": 64,
+          "paused_replicas": "20"
+        },
+        "chaos_mesh_networkchaos_crd": true,
+        "postgres_port_forward": true
+      },
+      "efficiency": 0.997
+    }
+  ],
+  "config": {
+    "run_id": "scale-aws-cpu-20261104T122137",
+    "out_dir": "studies/queue/k8s/scale-aws-cpu-20261104T122137",
+    "workers": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16,
+      20
+    ],
+    "node_counts": null,
+    "node_scale_cmd": null,
+    "node_selector": null,
+    "workload": {
+      "kind": "cpu",
+      "units": 16,
+      "rounds_per_unit": 250000,
+      "trials_per_worker": 12,
+      "min_trials": 24
+    },
+    "units": 16,
+    "io_ms": 2000,
+    "trials_per_worker": 12,
+    "min_trials": 24,
+    "warmup_s": null,
+    "seed": 0,
+    "max_attempts": 5,
+    "timeout_s": 1200.0,
+    "poll_s": 1.0,
+    "settle_s": 2.0,
+    "tag_env": false
+  },
+  "correct": true
+}

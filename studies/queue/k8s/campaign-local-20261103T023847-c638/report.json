@@ -1,0 +1,883 @@
+{
+  "kind": "campaign",
+  "run_id": "campaign-local-20261103T023847-c638",
+  "experiment_ids": [
+    "k8sb-campaign-local-20261103T023847-c638"
+  ],
+  "harness": {
+    "python": "3.11.14",
+    "host": "laptop",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "argv": [
+      "src/breakwater/k8sbench/__main__.py",
+      "campaign",
+      "--backend",
+      "local",
+      "--workers",
+      "4",
+      "--nodes",
+      "2",
+      "--trials",
+      "400",
+      "--workload",
+      "mix",
+      "--units",
+      "2",
+      "--faults",
+      "pod_kill=2,worker_stall=2,node_loss=1",
+      "--fault-start",
+      "5",
+      "--fault-interval",
+      "7",
+      "--stall-seconds",
+      "10",
+      "--node-down-seconds",
+      "8",
+      "--settle-seconds",
+      "10",
+      "--timeout",
+      "240"
+    ],
+    "cwd": "."
+  },
+  "environment": {
+    "before": {
+      "collected_at": "2026-11-03T10:38:48.217+00:00",
+      "cluster": {
+        "cluster_type": "local-processes",
+        "host": "laptop",
+        "platform": "macOS-26.5.1-arm64-arm-64bit",
+        "cpu_count": 8,
+        "node_count": 2,
+        "nodes_simulated": true,
+        "instance_type": "local (arm64)",
+        "worker_count": 4,
+        "worker_concurrency": 1,
+        "executor": "subprocess",
+        "reaper": "breakwater.api (leader-elected)",
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_REAPER_INTERVAL": "1",
+          "BW_WORKER_DEAD_AFTER": "8"
+        },
+        "worker_command": ".venv/bin/python3 -m breakwater.worker --id <id>"
+      },
+      "database": {
+        "server_version": "16.15",
+        "database": "bw_k8sbench",
+        "dsn": "postgresql://breakwater:***@127.0.0.1:55432/bw_k8sbench"
+      },
+      "git": {
+        "sha": "58cf8d938747f56c05cdec7a7e3f0b0860fcb751",
+        "branch": "main",
+        "dirty_files": 9,
+        "note": "harness checkout; the workers run the image named in environment"
+      }
+    },
+    "after": {
+      "collected_at": "2026-11-03T10:39:53.083+00:00",
+      "cluster": {
+        "cluster_type": "local-processes",
+        "host": "laptop",
+        "platform": "macOS-26.5.1-arm64-arm-64bit",
+        "cpu_count": 8,
+        "node_count": 2,
+        "nodes_simulated": true,
+        "instance_type": "local (arm64)",
+        "worker_count": 4,
+        "worker_concurrency": 1,
+        "executor": "subprocess",
+        "reaper": "breakwater.api (leader-elected)",
+        "settings": {
+          "BW_LEASE_SECONDS": "6",
+          "BW_HEARTBEAT_SECONDS": "2",
+          "BW_REAPER_INTERVAL": "1",
+          "BW_WORKER_DEAD_AFTER": "8"
+        },
+        "worker_command": ".venv/bin/python3 -m breakwater.worker --id <id>"
+      },
+      "database": {
+        "server_version": "16.15",
+        "database": "bw_k8sbench",
+        "dsn": "postgresql://breakwater:***@127.0.0.1:55432/bw_k8sbench"
+      },
+      "git": {
+        "sha": "58cf8d938747f56c05cdec7a7e3f0b0860fcb751",
+        "branch": "main",
+        "dirty_files": 9,
+        "note": "harness checkout; the workers run the image named in environment"
+      }
+    }
+  },
+  "other_pending_trials_at_start": 0,
+  "workload": {
+    "trials": 400,
+    "by_task": {
+      "anagram_check": 13,
+      "balanced_brackets": 14,
+      "binary_search": 5,
+      "cpu-u16": 18,
+      "cpu-u2": 85,
+      "cpu-u4": 56,
+      "cpu-u8": 54,
+      "dedupe_preserve_order": 12,
+      "env_hash_order": 16,
+      "fibonacci": 6,
+      "flaky_timing": 8,
+      "float_exact_mean": 15,
+      "leaky_lookup": 11,
+      "matrix_transpose": 8,
+      "reverse_string": 12,
+      "run_length_encode": 13,
+      "sort_shallow": 10,
+      "sum_list": 13,
+      "verifier_fatigue": 6,
+      "weak_accepts_empty": 14,
+      "word_count_top2": 11
+    },
+    "cpu_work_units_total": 1114,
+    "rounds_per_unit": 250000
+  },
+  "generated_at": "2026-11-03T10:39:53.064+00:00",
+  "config": {
+    "run_id": "campaign-local-20261103T023847-c638",
+    "out_dir": "studies/queue/k8s/campaign-local-20261103T023847-c638",
+    "trials": 400,
+    "workload": "mix",
+    "units": 2,
+    "suite_fraction": 0.5,
+    "mix_units": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "seed": 0,
+    "max_attempts": 10,
+    "schedule": [
+      {
+        "at_s": 5.0,
+        "fault": "pod_kill"
+      },
+      {
+        "at_s": 12.0,
+        "fault": "node_loss"
+      },
+      {
+        "at_s": 19.0,
+        "fault": "worker_stall"
+      },
+      {
+        "at_s": 26.0,
+        "fault": "pod_kill"
+      },
+      {
+        "at_s": 33.0,
+        "fault": "worker_stall"
+      }
+    ],
+    "params": {
+      "pod_kill": {},
+      "worker_stall": {
+        "stall_seconds": 10.0
+      },
+      "node_loss": {
+        "down_seconds": 8.0,
+        "mode": "kill"
+      },
+      "spot_interruption": {
+        "effective_timeout_s": 300.0
+      },
+      "db_restart": {
+        "down_timeout_s": 120.0,
+        "up_timeout_s": 600.0
+      },
+      "network_partition": {
+        "seconds": 20.0,
+        "workers": 0.5
+      }
+    },
+    "settle_s": 10.0,
+    "timeout_s": 240.0,
+    "poll_s": 1.0,
+    "pin_workers": null,
+    "submit": "db",
+    "api_url": "http://127.0.0.1:8400",
+    "tag_env": true
+  },
+  "timeline": {
+    "submitted_at": "2026-11-03T10:38:50.868+00:00",
+    "drained_after_s": 52.173,
+    "timed_out": false,
+    "first_fault_after_s": 5.344
+  },
+  "schedule": {
+    "planned": [
+      {
+        "at_s": 5.0,
+        "fault": "pod_kill"
+      },
+      {
+        "at_s": 12.0,
+        "fault": "node_loss"
+      },
+      {
+        "at_s": 19.0,
+        "fault": "worker_stall"
+      },
+      {
+        "at_s": 26.0,
+        "fault": "pod_kill"
+      },
+      {
+        "at_s": 33.0,
+        "fault": "worker_stall"
+      }
+    ],
+    "injected": [
+      {
+        "fault_id": "pod_kill-01",
+        "fault": "pod_kill",
+        "target": {
+          "kind": "pod",
+          "name": "k8sbc638-node0-w1"
+        },
+        "affected_workers": [
+          "k8sbc638-node0-w1"
+        ],
+        "params": {},
+        "event_id": 1373,
+        "injected_at": "2026-11-03T10:38:56.146915+00:00",
+        "running_at_injection": 1,
+        "action": {
+          "signal": "SIGKILL",
+          "pid": 34402,
+          "replacement": "k8sbc638-node0-w5"
+        },
+        "error": null,
+        "cleared": false,
+        "clear": {}
+      },
+      {
+        "fault_id": "node_loss-02",
+        "fault": "node_loss",
+        "target": {
+          "kind": "node",
+          "name": "node1"
+        },
+        "affected_workers": [
+          "k8sbc638-node1-w2",
+          "k8sbc638-node1-w4"
+        ],
+        "params": {
+          "down_seconds": 8.0,
+          "mode": "kill"
+        },
+        "event_id": 1548,
+        "injected_at": "2026-11-03T10:39:03.544671+00:00",
+        "running_at_injection": 2,
+        "action": {
+          "killed": [
+            "k8sbc638-node1-w2",
+            "k8sbc638-node1-w4"
+          ]
+        },
+        "error": null,
+        "cleared": true,
+        "clear": {
+          "started": [
+            "k8sbc638-node1-w6",
+            "k8sbc638-node1-w7"
+          ]
+        }
+      },
+      {
+        "fault_id": "worker_stall-03",
+        "fault": "worker_stall",
+        "target": {
+          "kind": "pod",
+          "name": "k8sbc638-node0-w3"
+        },
+        "affected_workers": [
+          "k8sbc638-node0-w3"
+        ],
+        "params": {
+          "stall_seconds": 10.0
+        },
+        "event_id": 1680,
+        "injected_at": "2026-11-03T10:39:10.806481+00:00",
+        "running_at_injection": 1,
+        "action": {
+          "signal": "SIGSTOP",
+          "pid": 34404
+        },
+        "error": null,
+        "cleared": true,
+        "clear": {
+          "signal": "SIGCONT",
+          "pid": 34404
+        }
+      },
+      {
+        "fault_id": "pod_kill-04",
+        "fault": "pod_kill",
+        "target": {
+          "kind": "pod",
+          "name": "k8sbc638-node1-w6"
+        },
+        "affected_workers": [
+          "k8sbc638-node1-w6"
+        ],
+        "params": {},
+        "event_id": 1689,
+        "injected_at": "2026-11-03T10:39:17.073716+00:00",
+        "running_at_injection": 0,
+        "action": {
+          "signal": "SIGKILL",
+          "pid": 34913,
+          "replacement": "k8sbc638-node1-w8"
+        },
+        "error": null,
+        "cleared": false,
+        "clear": {}
+      },
+      {
+        "fault_id": "worker_stall-05",
+        "fault": "worker_stall",
+        "target": {
+          "kind": "pod",
+          "name": "k8sbc638-node1-w8"
+        },
+        "affected_workers": [
+          "k8sbc638-node1-w8"
+        ],
+        "params": {
+          "stall_seconds": 10.0
+        },
+        "event_id": 1733,
+        "injected_at": "2026-11-03T10:39:24.408145+00:00",
+        "running_at_injection": 1,
+        "action": {
+          "signal": "SIGSTOP",
+          "pid": 34929
+        },
+        "error": null,
+        "cleared": true,
+        "clear": {
+          "signal": "SIGCONT",
+          "pid": 34929
+        }
+      }
+    ],
+    "skipped": []
+  },
+  "analysis": {
+    "accounting": {
+      "trials_submitted": 400,
+      "results": 400,
+      "trials_with_exactly_one_result": 400,
+      "lost": 0,
+      "lost_trial_ids": [],
+      "failed": 0,
+      "failed_trial_ids": [],
+      "unfinished": 0,
+      "duplicate_results_recorded": 0,
+      "trials_with_multiple_accepted_events": 0,
+      "executions_started": 404,
+      "trials_executed_more_than_once": 3,
+      "re_executions": 4,
+      "submissions": 401,
+      "duplicate_executions_completed": 1,
+      "stale_submissions": 1,
+      "stale_results_accepted": 0,
+      "executions_per_trial": {
+        "1": 397,
+        "2": 2,
+        "3": 1
+      }
+    },
+    "latency": {
+      "e2e_s": {
+        "n": 400,
+        "min": 0.1583,
+        "p50": 17.6189,
+        "p95": 47.7191,
+        "p99": 50.1464,
+        "max": 51.6132,
+        "mean": 23.4627
+      },
+      "queue_wait_s": {
+        "n": 400,
+        "min": 0.041,
+        "p50": 16.8408,
+        "p95": 47.5245,
+        "p99": 49.7182,
+        "max": 50.1529,
+        "mean": 22.9798
+      },
+      "exec_s": {
+        "n": 400,
+        "min": 0.0368,
+        "p50": 0.2276,
+        "p95": 1.117,
+        "p99": 1.6232,
+        "max": 1.984,
+        "mean": 0.3218
+      },
+      "claim_to_result_s": {
+        "n": 400,
+        "min": 0.0407,
+        "p50": 0.2339,
+        "p95": 1.2871,
+        "p99": 2.0369,
+        "max": 10.6948,
+        "mean": 0.4142
+      }
+    },
+    "throughput": {
+      "results": 400,
+      "span_s": 51.5984,
+      "overall_trials_per_s": 7.7522
+    },
+    "faults": {
+      "injected": 5,
+      "injected_by_type": {
+        "pod_kill": 2,
+        "node_loss": 1,
+        "worker_stall": 2
+      },
+      "failed_injections": 0,
+      "interrupted_trials": 4,
+      "recovery_s": {
+        "overall": {
+          "n": 4,
+          "min": 6.0126,
+          "p50": 6.6035,
+          "p95": 6.7788,
+          "p99": 6.8006,
+          "max": 6.8061,
+          "mean": 6.5064
+        },
+        "by_type": {
+          "node_loss": {
+            "n": 2,
+            "min": 6.583,
+            "p50": 6.6035,
+            "p95": 6.6219,
+            "p99": 6.6235,
+            "max": 6.6239,
+            "mean": 6.6035
+          },
+          "pod_kill": {
+            "n": 1,
+            "min": 6.8061,
+            "p50": 6.8061,
+            "p95": 6.8061,
+            "p99": 6.8061,
+            "max": 6.8061,
+            "mean": 6.8061
+          },
+          "worker_stall": {
+            "n": 1,
+            "min": 6.0126,
+            "p50": 6.0126,
+            "p95": 6.0126,
+            "p99": 6.0126,
+            "max": 6.0126,
+            "mean": 6.0126
+          }
+        }
+      },
+      "recovery_from_effective_s": {
+        "n": 0,
+        "min": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "mean": null
+      },
+      "time_to_result_s": {
+        "overall": {
+          "n": 4,
+          "min": 6.7161,
+          "p50": 7.2902,
+          "p95": 13.5694,
+          "p99": 14.4541,
+          "max": 14.6753,
+          "mean": 8.9929
+        },
+        "by_type": {
+          "node_loss": {
+            "n": 2,
+            "min": 6.7161,
+            "p50": 6.9968,
+            "p95": 7.2494,
+            "p99": 7.2719,
+            "max": 7.2775,
+            "mean": 6.9968
+          },
+          "pod_kill": {
+            "n": 1,
+            "min": 14.6753,
+            "p50": 14.6753,
+            "p95": 14.6753,
+            "p99": 14.6753,
+            "max": 14.6753,
+            "mean": 14.6753
+          },
+          "worker_stall": {
+            "n": 1,
+            "min": 7.3028,
+            "p50": 7.3028,
+            "p95": 7.3028,
+            "p99": 7.3028,
+            "max": 7.3028,
+            "mean": 7.3028
+          }
+        }
+      },
+      "per_fault": [
+        {
+          "fault_id": "pod_kill-01",
+          "fault": "pod_kill",
+          "backend": "local",
+          "target": {
+            "kind": "pod",
+            "name": "k8sbc638-node0-w1"
+          },
+          "params": {},
+          "event_id": 1373,
+          "injected_at": "2026-11-03T10:38:56.146+00:00",
+          "applied_after_s": 0.0459,
+          "effective_after_s": null,
+          "cleared_after_s": null,
+          "error": null,
+          "affected_workers": [
+            "k8sbc638-node0-w1"
+          ],
+          "affected_trials": 1,
+          "already_finished_at_injection": 0,
+          "interrupted_trials": 1,
+          "finished_by_original_execution": 0,
+          "stale_original_won_after_reclaim": 0,
+          "affected_without_result": 0,
+          "requeue_causes": {
+            "lease_expired": 1
+          },
+          "recovery_s": {
+            "n": 1,
+            "min": 6.8061,
+            "p50": 6.8061,
+            "p95": 6.8061,
+            "p99": 6.8061,
+            "max": 6.8061,
+            "mean": 6.8061
+          },
+          "time_to_result_s": {
+            "n": 1,
+            "min": 14.6753,
+            "p50": 14.6753,
+            "p95": 14.6753,
+            "p99": 14.6753,
+            "max": 14.6753,
+            "mean": 14.6753
+          },
+          "trials": [
+            {
+              "trial_id": "k8sb-campaign-local-20261103T023847-c638/cpu-u8/r000072",
+              "worker_id": "k8sbc638-node0-w1",
+              "epoch": 1,
+              "reclaimed_by": "k8sbc638-node1-w2",
+              "recovery_s": 6.8061,
+              "recovery_from_effective_s": null,
+              "time_to_result_s": 14.6753,
+              "result_epoch": 3,
+              "requeue_cause": "lease_expired"
+            }
+          ],
+          "offset_s": 5.344
+        },
+        {
+          "fault_id": "node_loss-02",
+          "fault": "node_loss",
+          "backend": "local",
+          "target": {
+            "kind": "node",
+            "name": "node1"
+          },
+          "params": {
+            "mode": "kill",
+            "down_seconds": 8.0
+          },
+          "event_id": 1548,
+          "injected_at": "2026-11-03T10:39:03.544+00:00",
+          "applied_after_s": 0.0297,
+          "effective_after_s": null,
+          "cleared_after_s": 8.3773,
+          "error": null,
+          "affected_workers": [
+            "k8sbc638-node1-w2",
+            "k8sbc638-node1-w4"
+          ],
+          "affected_trials": 2,
+          "already_finished_at_injection": 0,
+          "interrupted_trials": 2,
+          "finished_by_original_execution": 0,
+          "stale_original_won_after_reclaim": 0,
+          "affected_without_result": 0,
+          "requeue_causes": {
+            "lease_expired": 2
+          },
+          "recovery_s": {
+            "n": 2,
+            "min": 6.583,
+            "p50": 6.6035,
+            "p95": 6.6219,
+            "p99": 6.6235,
+            "max": 6.6239,
+            "mean": 6.6035
+          },
+          "time_to_result_s": {
+            "n": 2,
+            "min": 6.7161,
+            "p50": 6.9968,
+            "p95": 7.2494,
+            "p99": 7.2719,
+            "max": 7.2775,
+            "mean": 6.9968
+          },
+          "trials": [
+            {
+              "trial_id": "k8sb-campaign-local-20261103T023847-c638/cpu-u8/r000072",
+              "worker_id": "k8sbc638-node1-w2",
+              "epoch": 2,
+              "reclaimed_by": "k8sbc638-node0-w5",
+              "recovery_s": 6.583,
+              "recovery_from_effective_s": null,
+              "time_to_result_s": 7.2775,
+              "result_epoch": 3,
+              "requeue_cause": "lease_expired"
+            },
+            {
+              "trial_id": "k8sb-campaign-local-20261103T023847-c638/env_hash_order/r000157",
+              "worker_id": "k8sbc638-node1-w4",
+              "epoch": 1,
+              "reclaimed_by": "k8sbc638-node0-w3",
+              "recovery_s": 6.6239,
+              "recovery_from_effective_s": null,
+              "time_to_result_s": 6.7161,
+              "result_epoch": 2,
+              "requeue_cause": "lease_expired"
+            }
+          ],
+          "offset_s": 12.741
+        },
+        {
+          "fault_id": "worker_stall-03",
+          "fault": "worker_stall",
+          "backend": "local",
+          "target": {
+            "kind": "pod",
+            "name": "k8sbc638-node0-w3"
+          },
+          "params": {
+            "stall_seconds": 10.0
+          },
+          "event_id": 1680,
+          "injected_at": "2026-11-03T10:39:10.806+00:00",
+          "applied_after_s": 0.0218,
+          "effective_after_s": null,
+          "cleared_after_s": 10.4624,
+          "error": null,
+          "affected_workers": [
+            "k8sbc638-node0-w3"
+          ],
+          "affected_trials": 1,
+          "already_finished_at_injection": 0,
+          "interrupted_trials": 0,
+          "finished_by_original_execution": 1,
+          "stale_original_won_after_reclaim": 0,
+          "affected_without_result": 0,
+          "requeue_causes": {},
+          "recovery_s": {
+            "n": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null,
+            "mean": null
+          },
+          "time_to_result_s": {
+            "n": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null,
+            "mean": null
+          },
+          "trials": [
+            {
+              "trial_id": "k8sb-campaign-local-20261103T023847-c638/dedupe_preserve_order/r000219",
+              "worker_id": "k8sbc638-node0-w3",
+              "epoch": 1,
+              "reclaimed_by": null,
+              "recovery_s": null,
+              "recovery_from_effective_s": null,
+              "time_to_result_s": 0.0012,
+              "result_epoch": 1,
+              "requeue_cause": null
+            }
+          ],
+          "offset_s": 20.002
+        },
+        {
+          "fault_id": "pod_kill-04",
+          "fault": "pod_kill",
+          "backend": "local",
+          "target": {
+            "kind": "pod",
+            "name": "k8sbc638-node1-w6"
+          },
+          "params": {},
+          "event_id": 1689,
+          "injected_at": "2026-11-03T10:39:17.073+00:00",
+          "applied_after_s": 0.0266,
+          "effective_after_s": null,
+          "cleared_after_s": null,
+          "error": null,
+          "affected_workers": [
+            "k8sbc638-node1-w6"
+          ],
+          "affected_trials": 0,
+          "already_finished_at_injection": 0,
+          "interrupted_trials": 0,
+          "finished_by_original_execution": 0,
+          "stale_original_won_after_reclaim": 0,
+          "affected_without_result": 0,
+          "requeue_causes": {},
+          "recovery_s": {
+            "n": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null,
+            "mean": null
+          },
+          "time_to_result_s": {
+            "n": 0,
+            "min": null,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null,
+            "mean": null
+          },
+          "trials": [],
+          "offset_s": 26.268
+        },
+        {
+          "fault_id": "worker_stall-05",
+          "fault": "worker_stall",
+          "backend": "local",
+          "target": {
+            "kind": "pod",
+            "name": "k8sbc638-node1-w8"
+          },
+          "params": {
+            "stall_seconds": 10.0
+          },
+          "event_id": 1733,
+          "injected_at": "2026-11-03T10:39:24.408+00:00",
+          "applied_after_s": 0.0267,
+          "effective_after_s": null,
+          "cleared_after_s": 10.3249,
+          "error": null,
+          "affected_workers": [
+            "k8sbc638-node1-w8"
+          ],
+          "affected_trials": 1,
+          "already_finished_at_injection": 0,
+          "interrupted_trials": 1,
+          "finished_by_original_execution": 0,
+          "stale_original_won_after_reclaim": 0,
+          "affected_without_result": 0,
+          "requeue_causes": {
+            "lease_expired": 1
+          },
+          "recovery_s": {
+            "n": 1,
+            "min": 6.0126,
+            "p50": 6.0126,
+            "p95": 6.0126,
+            "p99": 6.0126,
+            "max": 6.0126,
+            "mean": 6.0126
+          },
+          "time_to_result_s": {
+            "n": 1,
+            "min": 7.3028,
+            "p50": 7.3028,
+            "p95": 7.3028,
+            "p99": 7.3028,
+            "max": 7.3028,
+            "mean": 7.3028
+          },
+          "trials": [
+            {
+              "trial_id": "k8sb-campaign-local-20261103T023847-c638/cpu-u16/r000234",
+              "worker_id": "k8sbc638-node1-w8",
+              "epoch": 1,
+              "reclaimed_by": "k8sbc638-node0-w5",
+              "recovery_s": 6.0126,
+              "recovery_from_effective_s": null,
+              "time_to_result_s": 7.3028,
+              "result_epoch": 2,
+              "requeue_cause": "lease_expired"
+            }
+          ],
+          "offset_s": 33.606
+        }
+      ]
+    },
+    "invariants": {
+      "k8sb-campaign-local-20261103T023847-c638": {
+        "trials": 400,
+        "unfinished": 0,
+        "failed": 0,
+        "results": 400,
+        "stale_results_accepted": 0,
+        "lost_results": 0,
+        "completed_without_result": 0,
+        "result_on_unfinished_trial": 0,
+        "attempts_total": 404,
+        "executions_started": 404,
+        "accepted_events": 400,
+        "suppressed_events": 1,
+        "stale_submission_events": 1,
+        "duplicate_result_rows": 0,
+        "results_without_accepted_event": 0,
+        "results_without_claim": 0,
+        "double_claims": 0,
+        "epoch_mismatch": 0,
+        "accepted_events_mismatch": 0,
+        "executions_below_results": 0,
+        "violations": {},
+        "experiment_finished": true,
+        "ok": true
+      }
+    },
+    "checks": {
+      "zero_lost": true,
+      "one_result_per_finished_trial": true,
+      "all_trials_finished": true,
+      "safety_invariants_hold": true
+    },
+    "correct": true
+  },
+  "commands": []
+}

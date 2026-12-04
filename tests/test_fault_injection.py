@@ -1,5 +1,5 @@
 """Randomized fault injection against the real queue, judged by the same SQL
-invariants the chaos demo reports (breakwater.report.verify_invariants).
+invariants the chaos demo reports (breakwater.core.invariants.verify_invariants).
 
 16 simulated worker slots (asyncio tasks over 4 connection pools) run the real
 claim / heartbeat / release / submit protocol against Postgres with 250 ms
@@ -48,8 +48,8 @@ from collections import Counter
 
 import pytest
 
-from breakwater import db
-from breakwater.report import verify_invariants
+from breakwater.core import db
+from breakwater.core.invariants import verify_invariants
 
 LEASE = 0.25
 FAULTS = ("ok", "slow", "stall", "crash", "double", "late", "error")

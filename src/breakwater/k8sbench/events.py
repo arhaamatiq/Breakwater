@@ -3,7 +3,7 @@
 Fault events go into the platform's own `events` table so fault time and claim
 time share one clock (Postgres now()):
 
-  fault_injected          recorded immediately BEFORE the injecting action, in
+  fault_injected          recorded immediately before the injecting action, in
                           one transaction with a snapshot of the campaign's
                           trials running on the affected workers (trial id,
                           worker id, lease epoch). Recovery is measured from
@@ -71,7 +71,7 @@ def with_hostport(dsn: str, host: str, port: int) -> str:
 async def ensure_database(dsn: str) -> None:
     """Create the DSN's database if missing (via the server's `postgres` db) and
     apply the packaged schema (idempotent)."""
-    from .. import db as bwdb
+    from ..core import db as bwdb
     name = urlparse(dsn).path.lstrip("/")
     admin = await asyncpg.connect(with_database(dsn, "postgres"), timeout=5)
     try:

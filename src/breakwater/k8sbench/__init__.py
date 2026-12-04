@@ -12,7 +12,7 @@ Layout:
   analysis   every number in a report, computed from Postgres rows
   campaign   submit N trials, inject a fault schedule, drain, analyze
   scaling    pinned worker counts, steady-state throughput, scaling efficiency
-  reporting  environment metadata + reports/k8s/<run-id>/{report.json,report.md}
+  reporting  environment metadata + runs/queue/<run-id>/{report.json,report.md}
 
 See docs/failure-testing.md.
 """

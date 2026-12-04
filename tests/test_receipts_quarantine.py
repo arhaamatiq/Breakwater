@@ -1,16 +1,16 @@
 """Quarantined receipts must never read as confirmed benchmark defects.
 
-`receipts/quarantine/` holds findings triaged as harness/adapter false
+`studies/terminal-bench-classic/quarantine/` holds findings triaged as harness/adapter false
 positives. Replaying one still works (it is useful evidence of the harness
-behaviour), but the verdict line must not say VIOLATION CONFIRMED.
+behaviour), but the verdict line must not say "violation confirmed".
 """
 import glob
 import json
 import os
 
-from breakwater.tester import receipts
+from breakwater.audit import receipts
 
-QUARANTINE = os.path.join(os.path.dirname(__file__), "..", "receipts", "quarantine")
+QUARANTINE = os.path.join(os.path.dirname(__file__), "..", "studies", "terminal-bench-classic", "quarantine")
 
 
 def _receipt(tmp_path, **extra):
@@ -33,7 +33,7 @@ def _replay(path, monkeypatch):
 
 def test_normal_receipt_still_reports_violation_confirmed(tmp_path, monkeypatch):
     ok, out = _replay(_receipt(tmp_path), monkeypatch)
-    assert ok and "VIOLATION CONFIRMED" in out and "QUARANTINED" not in out
+    assert ok and "violation confirmed" in out and "quarantined" not in out
 
 
 def test_quarantined_receipt_is_flagged_and_not_confirmed(tmp_path, monkeypatch):
@@ -42,14 +42,14 @@ def test_quarantined_receipt_is_flagged_and_not_confirmed(tmp_path, monkeypatch)
                     triage={"classification": "ADAPTER_LIMITATION"})
     ok, out = _replay(path, monkeypatch)
     assert ok                       # the harness behaviour does reproduce...
-    assert "QUARANTINED [ADAPTER_LIMITATION]: adapter false positive" in out
-    assert "VIOLATION CONFIRMED" not in out    # ...but it is not a finding
+    assert "quarantined [ADAPTER_LIMITATION]: adapter false positive" in out
+    assert "violation confirmed" not in out    # ...but it is not a finding
     assert "not evidence of a benchmark defect" in out
 
 
 def test_every_quarantined_receipt_is_fully_annotated():
     paths = glob.glob(os.path.join(QUARANTINE, "*.json"))
-    assert paths, "receipts/quarantine/ should not be empty"
+    assert paths, "studies/terminal-bench-classic/quarantine/ should not be empty"
     allowed = {"ADAPTER_LIMITATION", "ADAPTER_BUG", "INFRA", "UNRESOLVED"}
     for path in paths:
         r = json.load(open(path))

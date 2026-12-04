@@ -5,20 +5,25 @@ logs/
 external/
 dist/
 *.egg-info/
-reports/conformance/harbor-jobs/
-reports/conformance/harbor-regrades/
-reports/trustdiff/v1-rejudge/bundles/*.tar
+runs/
+studies/terminal-bench/conformance/harbor-jobs/
+studies/terminal-bench/conformance/harbor-regrades/
+studies/terminal-bench/diff/v1-rejudge/bundles/*.tar
 demo-out/
-reports/upstream-prs/*/harbor/
+studies/terminal-bench/upstream-prs/*/harbor/
 # ComputeEval: files that copy, patch or quote the dataset's problems, sources or tests stay local
-reports/computeeval/*/drafts/
-reports/computeeval/*/findings/
-reports/computeeval/*/evidence/**/*.cu
-reports/computeeval/*/evidence/**/*.cpp
-reports/computeeval/*/upstream_cli_repro/**/representatives.json
-reports/computeeval/*/upstream_cli_repro/host/*solutions*
-reports/computeeval/*/results.jsonl.gz
-reports/computeeval/*/superseded_results*.jsonl.gz
-reports/computeeval/*/survivors.json
-reports/computeeval/*/evidence/*/
-!reports/computeeval/*/*.public.jsonl.gz
+studies/computeeval/*/drafts/
+studies/computeeval/*/findings/
+studies/computeeval/*/evidence/**/*.cu
+studies/computeeval/*/evidence/**/*.cpp
+studies/computeeval/*/upstream_cli_repro/**/representatives.json
+studies/computeeval/*/upstream_cli_repro/host/*solutions*
+studies/computeeval/*/results.jsonl.gz
+studies/computeeval/*/superseded_results*.jsonl.gz
+studies/computeeval/*/survivors.json
+studies/computeeval/*/evidence/*/
+!studies/computeeval/*/*.public.jsonl.gz
+# console and worker logs of published runs stay local: every reported number comes from the
+# result files beside them
+studies/**/*.log
+studies/**/worker-logs/

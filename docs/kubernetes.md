@@ -3,7 +3,7 @@
 This page covers the container image, the Helm chart, and the local
 multi-node kind cluster. The binding interface (image, processes, env vars,
 metric names, namespaces, KEDA and failure settings) is
-[`deploy/CONTRACT.md`](../deploy/CONTRACT.md); this page describes how the
+[`deploy/contract.md`](../deploy/contract.md); this page describes how the
 packaging implements it.
 
 | path | what |
@@ -58,13 +58,13 @@ It targets one pod per `BW_WORKER_CONCURRENCY` queued-or-running trials.
 
 ```
 kind-breakwater
-├── breakwater-control-plane   (tainted NoSchedule; infra tolerates it)
-│     Prometheus, Alertmanager, Grafana, Prometheus Operator, kube-state-metrics,
-│     KEDA, Argo controller + server, Chaos Mesh controller, OTel collector, Jaeger,
-│     bundled Postgres + MinIO, chaos-daemon
-├── breakwater-worker   breakwater.io/node=node-a ┐
-├── breakwater-worker2  breakwater.io/node=node-b ├ breakwater.io/pool=workers:
-└── breakwater-worker3  breakwater.io/node=node-c ┘ API replicas, worker pods, chaos-daemon
++-- breakwater-control-plane   (tainted NoSchedule; infra tolerates it)
+|     Prometheus, Alertmanager, Grafana, Prometheus Operator, kube-state-metrics,
+|     KEDA, Argo controller + server, Chaos Mesh controller, OTel collector, Jaeger,
+|     bundled Postgres + MinIO, chaos-daemon
++-- breakwater-worker   breakwater.io/node=node-a +
++-- breakwater-worker2  breakwater.io/node=node-b + breakwater.io/pool=workers:
++-- breakwater-worker3  breakwater.io/node=node-c + API replicas, worker pods, chaos-daemon
 ```
 
 Infra lives on the control-plane node on purpose. That node is outside the
@@ -90,7 +90,7 @@ CronWorkflow uses a dind sidecar and chaos-daemon is privileged.
 - Runtime stage: the same digest-pinned `python:3.11-slim`, plus `git` (for
   `breakwater nightly`) and the venv. It has no uv, no compilers, no source
   tree and no Docker daemon. It runs as uid/gid 10001 with `breakwater` on
-  `PATH`. Default command: `python -m breakwater.api`.
+  `PATH`. Default command: `python -m breakwater.core.api`.
 - Size: about 100 MB of venv on top of the slim base.
 
 ## The chart
@@ -101,8 +101,8 @@ name, so install one release per namespace.
 | object | notes |
 |---|---|
 | Deployment/Service `breakwater-api` | 2 replicas. Hard topology spread across nodes (tainted nodes ignored) plus soft anti-affinity. Readiness `/readyz`, liveness `/healthz`. PDB `minAvailable: 1`. |
-| Deployment `breakwater-worker` | `python -m breakwater.worker --id $(POD_NAME)`, env per contract. `POD_NAME`/`NODE_NAME` come from the downward API. Tolerates `node.kubernetes.io/{unreachable,not-ready}` for 10 s. `terminationGracePeriodSeconds: 20`. Soft topology spread. No `spec.replicas` while KEDA owns it. Headless Service for DNS discovery. |
-| Job `breakwater-schema` | `python -m breakwater.setup` as a Helm hook (`post-install,pre-upgrade`). It applies `schema.sql` (idempotent) and creates the bucket. |
+| Deployment `breakwater-worker` | `python -m breakwater.core.worker --id $(POD_NAME)`, env per contract. `POD_NAME`/`NODE_NAME` come from the downward API. Tolerates `node.kubernetes.io/{unreachable,not-ready}` for 10 s. `terminationGracePeriodSeconds: 20`. Soft topology spread. No `spec.replicas` while KEDA owns it. Headless Service for DNS discovery. |
+| Job `breakwater-schema` | `python -m breakwater.core.setup` as a Helm hook (`post-install,pre-upgrade`). It applies `schema.sql` (idempotent) and creates the bucket. |
 | init container `wait-for-schema` | api/worker pods wait in `Init` until the tables exist, instead of crash-looping before the hook has run. |
 | Secret `breakwater-db` (`dsn`) | Created when `db.dsn` is set or the bundled Postgres is enabled. Otherwise the chart expects an existing Secret with that name (e.g. from Terraform). |
 | Secret `breakwater-s3` (`accessKey`, `secretKey`) | Created for MinIO or explicit keys. Absent on AWS (EKS Pod Identity). There, `BW_S3_KEY`/`BW_S3_SECRET`/`BW_S3_ENDPOINT` are set to empty strings so boto3 uses its default chain and endpoint. |
@@ -142,13 +142,13 @@ group.
 
 ### Dashboards (Grafana folder "Breakwater")
 
-- **Breakwater / Overview**: trials by state, workers alive, scraped worker
+- Breakwater / Overview: trials by state, workers alive, scraped worker
   pods, DB up, active reapers. Queue depth by state, throughput by outcome
   plus accepted results and claims. Percentiles (p50/p95/p99) of end-to-end
   latency, queue wait, execution time and claim round-trip. Workers by DB
   state, worker pods and busy slots per node, KEDA/HPA desired vs available
   replicas, execution errors by kind.
-- **Breakwater / Reliability**: recovery percentiles
+- Breakwater / Reliability: recovery percentiles
   (`bw_worker_requeue_to_claim_seconds`) over the selected time range and over
   time, re-claims, duplicates suppressed (ledger), results in the ledger.
   Leases reaped and lost per minute, duplicate vs accepted submissions,
@@ -175,6 +175,11 @@ All are pinned in `scripts/k8s/lib.sh` and installed with `helm --repo`, so no
 
 ## Verified locally (2026-11-03, kind v0.33, node v1.34.3)
 
+These runs used the image and entry points of that date. The worker, API and
+setup commands have since moved to `python -m breakwater.core.worker`, `.api`
+and `.setup`. The chart was updated and renders with them (`helm lint`,
+`helm template`), but the image has not been rebuilt or deployed since.
+
 - All pods Ready. API replicas land on two different worker nodes, and infra
   runs on the control-plane. A second `up.sh` run took 17 s and recreated no
   pods (only the pre-upgrade schema Job).
@@ -192,7 +197,7 @@ All are pinned in `scripts/k8s/lib.sh` and installed with `helm --repo`, so no
   (breakwater-worker). Jaeger 2.22's query API is `/api/v3/...`;
   `/api/services` returns 404.
 - Footprint: Docker VM memory was about 3.1 GiB on the control-plane node and
-  250–380 MiB on each worker node at idle. The 12 worker pods peaked at about
+  250-380 MiB on each worker node at idle. The 12 worker pods peaked at about
   790 MiB together. Disk: the control-plane node's containerd uses about
   4.8 GB (Grafana alone is 454 MB compressed), and each worker node about
   1.7 GB. The whole cluster grows the Docker VM disk by roughly 10 GB, so

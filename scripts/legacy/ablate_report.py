@@ -1,6 +1,6 @@
 """Assemble mutation_report.json from every ablation trial in the result ledger.
 
-Reads across ALL ablation runs (trial ids are deterministic, so a mutant that
+Reads across all ablation runs (trial ids are deterministic, so a mutant that
 ran in an earlier sweep is the same row), rebuilds each mutant's metadata by
 re-deriving it from the same operator code, and emits the deliverable.
 
@@ -13,8 +13,8 @@ import base64
 import json
 import time
 
-from breakwater import db
-from breakwater.adapters import harbor
+from breakwater.core import db
+from breakwater.adapters.harbor import runtime as harbor
 from ablate import (_manifest_hash, _missing_for, _make_diff, build_operators,
                     fetch_verifier_stdout, env_image_state, _detail, _arts_from)
 
@@ -46,7 +46,7 @@ async def main_async(args):
             "scoring": "each task's own tests/test.sh, run verbatim; CTRF parsed",
             "no_llm_in_loop": True,
             "mutant_id_scheme":
-                "mut/<task>/<operator>/<sha8 of mutant artifact manifest> — "
+                "mut/<task>/<operator>/<sha8 of mutant artifact manifest> - "
                 "deterministic, so reruns dedupe through the exactly-once path",
         },
         "load_report": load_report,
@@ -74,7 +74,7 @@ async def main_async(args):
             continue
         if nop.get("outcome") == "pass":
             e["disposition"] = "quarantined"
-            e["reason"] = ("CONTROL VIOLATION: the empty/no-op solution PASSED "
+            e["reason"] = ("control violation: the empty/no-op solution passed "
                            "this task's verifier. Excluded from all mutation "
                            "statistics; needs review before any use.")
             report["quarantine"].append({"task": tid, **e})
@@ -128,7 +128,7 @@ async def main_async(args):
                    "exec_ms": row.get("exec_ms"),
                    "verifier_cases": det.get("cases"),
                    "reward_txt": det.get("reward_txt"),
-                   # Recorded per protocol; NOT used to classify anything.
+                   # Recorded per protocol; not used to classify anything.
                    "artifacts_differ_from_reference": mh != ref_hash}
 
             if extra.get("kind") == "ast_control":

@@ -1,83 +1,125 @@
-"""Adapter contract.
+"""The benchmark contract.
 
-An adapter converts one external benchmark's format into Breakwater's internal
-task representation. A converted task is a plain dict with the same fields the
-built-in suite uses, plus:
+A benchmark plugs into Breakwater as one subclass of `Benchmark`. The smallest
+useful one overrides `load` and nothing else:
 
-  capabilities : which tester instruments apply —
-                 "local_eval"    oracle is a Python solve(inp) the sandbox can
-                                 run (enables reference outputs + mutation
-                                 cross-examination)
-                 "value_outputs" outputs are semantic values (enables output-
-                                 form/equivalence perturbations)
-                 Absent field = both (built-in behavior). State-based tasks
-                 (terminal environments) declare neither.
-  runtime      : name of an execution runtime for tasks the built-in
-                 split-container Python flow cannot execute. Runtimes register
-                 here and are resolved lazily by module name, so workers need
-                 no adapter imports.
-  probe_solutions : task-language degenerate probes (state tasks can't run the
-                 Python probe portfolio). Reuses canonical probe names.
-  noop         : task-language no-op solution source.
-  source       : provenance {benchmark, task_id, path}.
+    class MyBench(Benchmark):
+        name = "mybench"
+        title = "My benchmark"
 
-Trials carry the full converted task as spec["task_blob"], so a trial is
-self-contained: any worker (and any receipt replay) can execute it without
-having loaded the adapter.
+        def load(self, source, ids=None):
+            return {task_id: task_dict, ...}
+
+    BENCHMARK = MyBench()
+
+That is enough for `breakwater audit --benchmark mybench --source PATH`: the
+shared falsification audit runs over the loaded tasks, and reports, receipts
+and replay work without further code.
+
+Task dicts
+----------
+`load` returns tasks in the internal representation: a plain, JSON-safe dict.
+
+  cases        [{"input": ..., "expected": ...}, ...]
+  verifier     source of `check(inp, out, expected) -> (ok, detail)`
+  oracle       reference solution source
+  noop         no-op solution source (optional; a Python no-op by default)
+  capabilities which audit instruments apply. "local_eval": the oracle is a
+               Python `solve(inp)` the sandbox can run, which enables
+               reference outputs and mutant cross-examination. "value_outputs":
+               outputs are values, which enables equivalence perturbations.
+               Leave the field out for both. Tasks whose output is a
+               container state declare neither.
+  runtime      name of the runtime that executes the task, for tasks the
+               built-in Python harness cannot run. See core/runtimes.py.
+  probe_solutions  degenerate solutions in the task's own language, for tasks
+               that cannot run the Python probes
+  source       provenance: {"benchmark": ..., "task_id": ..., ...}. A task with
+               a source travels inside every trial that uses it, so any worker
+               and any receipt replay can run it without loading the adapter.
+
+Beyond `load`
+-------------
+Override `audit` when the benchmark needs its own stages (ComputeEval does).
+Build them from breakwater.audit: `session`, `ledger`, `stages`, `runs`,
+`receipts`. Set `versions` to support `breakwater diff`. Add subcommands with
+`commands`. `breakwater.adapters.check` verifies an adapter against this
+contract.
 """
-import importlib
-
-_RUNTIMES = {}
+from __future__ import annotations
 
 
-def register_runtime(name: str, runtime) -> None:
-    _RUNTIMES[name] = runtime
+class Benchmark:
+    name: str = ""                 # registry key, value of --benchmark, runtime name
+    title: str = ""                # one line for `breakwater benchmarks`
+    source_help: str = "where the benchmark's tasks are"
+    default_source: str | None = None
+    default_run_id: str | None = None   # None: a timestamp
+    default_workers: int = 4       # local worker processes `audit` starts (0: use a running fleet)
+    worker_concurrency: int = 3    # trials each of those workers runs at once
+    versions = None                # a diff format (audit/diff/format.py) if tasks are versioned
 
+    # ---- tasks
 
-def runtime_for(task: dict):
-    name = task.get("runtime")
-    if not name:
-        return None
-    if name not in _RUNTIMES:
-        importlib.import_module(f"breakwater.adapters.{name}")  # self-registers
-    return _RUNTIMES[name]
+    def load(self, source: str | None, ids: list[str] | None = None) -> dict[str, dict]:
+        """Convert the benchmark's tasks. Return task_id -> task dict."""
+        raise NotImplementedError(f"{self.name}: load() is not implemented")
 
+    def skipped(self) -> dict[str, str]:
+        """task -> reason, for tasks the last load() could not convert."""
+        return {}
 
-def solution_from(task: dict, kind: str) -> str:
-    """Solution source for a task dict (blob-safe; no registry lookups)."""
-    if kind == "noop":
-        if task.get("noop") is not None:
-            return task["noop"]
-        from ..benchmarks.suite import NOOP_SOLUTION
-        return NOOP_SOLUTION
-    return task[kind]
+    # ---- audit lifecycle
 
+    def configure(self, parser) -> None:
+        """Add benchmark-specific flags to `breakwater audit --benchmark NAME`."""
 
-# ---- generic planted-flaw injectors (for validating the wiring on any
-# ---- value-semantics benchmark; state adapters plant at the format level)
+    async def prepare(self, run) -> None:
+        """Runs before workers start. Pin inputs, check services, start a fleet."""
 
-WEAK_VERIFIER = ("def check(inp, out, expected):\n"
-                 "    return True, 'accepted'   # PLANTED: accepts anything\n")
-FLAKY_WRAP = ("import random as _bw_random\n"
-              "{orig}\n"
-              "_bw_orig_check = check\n"
-              "def check(inp, out, expected):\n"
-              "    ok, d = _bw_orig_check(inp, out, expected)\n"
-              "    if ok and _bw_random.random() < 0.4:\n"
-              "        return False, 'PLANTED flaky rejection'\n"
-              "    return ok, d\n")
+    async def finish(self, run) -> None:
+        """Always runs after `audit`, even when it failed. Stop what `prepare` started."""
 
+    async def audit(self, run) -> None:
+        """Run the audit and record findings on `run`. `run.pool` is connected
+        and a lease reaper is running. Default: the shared falsification audit
+        over `load(...)`."""
+        from ..audit import falsify
+        args = run.args
+        ids = [t for t in (args.get("tasks") or "").split(",") if t] or None
+        tasks = self.load(args.get("source") or self.default_source, ids)
+        if args.get("limit"):
+            tasks = dict(list(tasks.items())[:args["limit"]])
+        for spec in args.get("plant") or []:
+            tid, _, kind = spec.partition(":")
+            if tid not in tasks:
+                raise SystemExit(f"--plant: task {tid!r} is not loaded")
+            tasks[f"{tid}__planted_{kind}"] = falsify.plant(tasks[tid], kind)
+        for task, why in sorted(self.skipped().items()):
+            run.log(f"[{self.name}] skip {task}: {why}")
+        run.log(f"[{self.name}] {len(tasks)} task(s) loaded")
+        results = await falsify.audit(run, tasks, parallel=args.get("parallel") or 3)
+        lines, score = falsify.scorecard(results, tasks)
+        run.meta["scorecard"] = score
+        run.meta["skipped"] = self.skipped()
+        run.meta["sections"] = ["## Tasks\n\n```\n" + "\n".join(lines) + "\n```"]
+        for line in lines:
+            run.log(line)
 
-def plant(task: dict, kind: str) -> dict:
-    """Return a labeled broken copy of a value-semantics task."""
-    t = dict(task)
-    if kind == "weak":
-        t["verifier"] = WEAK_VERIFIER
-        t["planted_flaw"] = "weak_verifier(planted)"
-    elif kind == "flaky":
-        t["verifier"] = FLAKY_WRAP.format(orig=task["verifier"])
-        t["planted_flaw"] = "nondeterministic_verifier(planted)"
-    else:
-        raise ValueError(f"unknown plant kind {kind}")
-    t["source"] = {**(task.get("source") or {}), "planted": kind}
-    return t
+    def report(self, run) -> str:
+        """Write the run's report from what is on disk. Returns its path."""
+        from ..audit import runs
+        return str(runs.write_report(run, run.meta.get("sections")))
+
+    def replay(self, receipt: dict, path: str, *, n: int | None = None, repo: str | None = None,
+               log=print) -> bool:
+        """Re-run the evidence behind one finding. True if it reproduces."""
+        from ..audit import receipts
+        return receipts.replay(path, log)
+
+    # ---- extra CLI surface
+
+    def commands(self) -> dict:
+        """Subcommands under `breakwater NAME ...`:
+        {command: (help, add_arguments(parser), handler(args))}."""
+        return {}

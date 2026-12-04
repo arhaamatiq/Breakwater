@@ -1,7 +1,7 @@
 """Deterministic ablation sweep over Harbor / Terminal-Bench v4 tasks.
 
 Mechanically damages a task's shipped reference solution (or the state that
-solution produces), re-runs the task's OWN verifier verbatim, and records
+solution produces), re-runs the task's own verifier verbatim, and records
 whether the verifier still returns pass. Nothing here judges a benchmark; it
 records verifier outcomes for review.
 
@@ -9,15 +9,15 @@ Execution model
 ---------------
 Harbor v4 `separate` mode: only the paths the task declares in `artifacts`
 cross from the solved environment into the verify container. So the state a
-verifier can possibly observe IS the declared artifact set. That makes two
+verifier can possibly observe is the declared artifact set. That makes two
 things possible:
 
-  * the reference solve runs ONCE per task (mode="full"), and its exact
+  * the reference solve runs once per task (mode="full"), and its exact
     artifact bytes are captured;
   * every artifact-level mutant then replays through the platform's existing
     verify_only path (`mode="verify_only"`, artifacts supplied in the spec),
     which calls the identical `HarborRuntime._verify`. Same verifier, same
-    image, same command — only the artifact bytes differ.
+    image, same command - only the artifact bytes differ.
 
 This touches no adapter, queue, lease, heartbeat or exactly-once code. It is a
 client of `db.create_experiment` like the auditor is.
@@ -42,9 +42,9 @@ import os
 import sys
 import time
 
-from breakwater import db
-from breakwater.adapters import harbor
-from breakwater.demo import start_worker
+from breakwater.core import db
+from breakwater.adapters.harbor import runtime as harbor
+from breakwater.chaos import start_worker
 
 TEXTISH = (".json", ".csv", ".tsv", ".txt", ".md", ".yaml", ".yml", ".xml",
            ".py", ".log", ".v", ".scala", ".cu", ".c", ".h", ".cpp", ".js",
@@ -79,7 +79,7 @@ def _missing_for(arts: dict, declared: list) -> list:
 
 
 # --------------------------------------------------------------- operators
-# Each returns a NEW {abs_path: bytes} dict, or None when the operator does not
+# Each returns a new {abs_path: bytes} dict, or None when the operator does not
 # apply to this task's artifacts (e.g. no digits to rotate). Applicability is an
 # experiment-validity gate, not a verdict.
 
@@ -174,9 +174,9 @@ def build_operators(declared: list, arts: dict, max_files: int, max_ast: int):
 
     # AST family: single-edit semantic mutations of Python artifacts. Each
     # mutated file is emitted via ast.unparse, so every AST mutant is compared
-    # against an `ast_identity` control (same unparse, no semantic edit) — if
+    # against an `ast_identity` control (same unparse, no semantic edit) - if
     # the control does not pass, that file's AST mutants carry no information.
-    from breakwater.tester.mutate import mutants as ast_mutants
+    from breakwater.audit.mutants import mutants as ast_mutants
     import ast as _ast
     for p in files:
         if not p.endswith(".py"):
@@ -224,7 +224,7 @@ async def submit_and_wait(pool, exp_id, name, trials, timeout, log):
     out = {r["trial_id"]: dict(r) for r in rows}
     # Execution errors are not a trials column; they are recorded as `released`
     # events carrying the reason. Attach the most recent one per trial so a
-    # skipped task can say WHY its reference failed.
+    # skipped task can say why its reference failed.
     errs = await pool.fetch(
         """SELECT DISTINCT ON (trial_id) trial_id, payload
            FROM events WHERE trial_id = ANY($1::text[]) AND kind = 'released'
@@ -264,7 +264,7 @@ def _arts_from(row):
 def env_image_state(task, declared):
     """Pre-solve content of the declared paths, straight from the environment
     image. Used by the unsolved_path operator."""
-    from breakwater.adapters.harbor import HarborRuntime
+    from breakwater.adapters.harbor.runtime import HarborRuntime
     rt = HarborRuntime()
     try:
         got, _ = rt._extract_artifacts(task["hb"]["env_image"], declared)
@@ -313,7 +313,7 @@ def _make_diff(opname, ref_arts, mut_arts, extra, max_chars=6000):
 
 def fetch_verifier_stdout(storage_refs, max_chars=8000):
     """Pull the verify container's stdout/stderr back out of the artifact store."""
-    from breakwater import storage
+    from breakwater.core import storage
     if not storage_refs:
         return None
     for ref in storage_refs:

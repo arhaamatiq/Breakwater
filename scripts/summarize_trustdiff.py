@@ -1,9 +1,9 @@
-"""Aggregate several Trust Diff runs into one summary (Markdown + JSON).
+"""Aggregate several verifier diff runs into one summary (Markdown + JSON).
 
 Usage: uv run python scripts/summarize_trustdiff.py OUT.md RUN_DIR [RUN_DIR ...]
 
 Counts tasks, bundles and verify cells per run, tallies change classes, and
-lists every reportable change with a link to its run's REPORT.md. When the
+lists every reportable change with a link to its run's report.md. When the
 same task appears in several runs, every run is listed (they answer different
 questions: base/head refs, corpora and fixtures differ).
 """
@@ -12,7 +12,7 @@ import json
 import os
 import sys
 
-from breakwater.trustdiff.report import EXPLAIN, REPORTABLE, SEV_ORDER
+from breakwater.audit.diff.report import EXPLAIN, REPORTABLE, SEV_ORDER
 
 
 def main(out, runs):
@@ -35,18 +35,18 @@ def main(out, runs):
             tasks.add(t["task"])
             c = collections.Counter(b["class"] for b in bs)
             classes.update(c)
-            rows.append((t["task"], f"{base} → {head}", len(bs), cells,
-                         ", ".join(f"{k}×{v}" for k, v in sorted(c.items()) if k != "unchanged") or "none",
-                         os.path.relpath(os.path.join(rd, "REPORT.md"), os.path.dirname(out))))
+            rows.append((t["task"], f"{base} -> {head}", len(bs), cells,
+                         ", ".join(f"{k} ({v})" for k, v in sorted(c.items()) if k != "unchanged") or "none",
+                         os.path.relpath(os.path.join(rd, "report.md"), os.path.dirname(out))))
             for b in bs:
                 if b["class"] in REPORTABLE:
                     changes.append((b["severity"], t["task"], b["label"], b["class"],
                                     f"{b['base']['pass']}/{b['base']['n']}",
                                     f"{b['head']['pass']}/{b['head']['n']}",
-                                    os.path.relpath(os.path.join(rd, "REPORT.md"), os.path.dirname(out))))
+                                    os.path.relpath(os.path.join(rd, "report.md"), os.path.dirname(out))))
     changes.sort(key=lambda c: (SEV_ORDER.index(c[0]), c[1], c[2]))
-    lines = ["# Trust Diff results", "",
-             f"{len(tasks)} tasks · {tot_bundles} bundles · {tot_cells} verify cells "
+    lines = ["# Verifier diff results", "",
+             f"{len(tasks)} tasks / {tot_bundles} bundles / {tot_cells} verify cells "
              f"(each cell = one bundle judged once by one verifier version)", "",
              "| task | versions | bundles | cells | changes | report |", "|---|---|---:|---:|---|---|"]
     lines += [f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | [link]({r[5]}) |" for r in rows]

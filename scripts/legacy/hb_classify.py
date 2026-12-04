@@ -1,5 +1,6 @@
-"""Static classification of all 66 harbor v4.0.0 tasks against the adapter's skip rules.
-Does NOT build images (fast). Mirrors harbor.load()'s skip predicates."""
+"""Static classification of the 66 Terminal-Bench v4.0.0 tasks against the first
+runtime's skip rules. Builds no images. Expects a v4.0.0 checkout at
+external/harbor-tb."""
 import os, re, tomllib, glob
 try:
     import yaml
@@ -7,9 +8,21 @@ except Exception:
     yaml = None
 
 ROOT = "external/harbor-tb/tasks"
-import sys as _sys
-_sys.path.insert(0, "src")
-from breakwater.adapters.harbor import _NET_INSTALL_RE, _BROWSER_RE  # noqa: E402
+
+# The first runtime's skip predicates, copied from it as they were when the
+# September classification ran. The current runtime has no such rules: it runs
+# solves with the network the task declares.
+_NET_INSTALL_RE = re.compile(
+    r"\b(?:apt-get|apt)\s+install\b|\bpip3?\s+install\b|\bpip3?\s+download\b|\bpipx\s+(?:install|run)\b|"
+    r"\buv\s+(?:pip\s+install|add|tool\s+install|sync)\b|\bnpm\s+(?:install|ci)\b|"
+    r"\bpnpm\s+(?:install|add)\b|\byarn\s+(?:install|add)\b|\bcargo\s+(?:install|add|fetch)\b|"
+    r"\bgo\s+(?:get|install)\b|\b(?:conda|mamba|micromamba)\s+install\b|"
+    r"\bcurl\b[^|]*\bhttps?://|\bwget\b|"
+    # `uv run --with pkg` / `uvx --with pkg` / `... --with-requirements f` pull
+    # from PyPI at solve time exactly like an install (the `--with` flag may sit
+    # on a continued line, so match across newlines).
+    r"\buvx?\b[\s\S]{0,400}?--with(?:-requirements)?[ =\t\n]|--with-requirements[ =\t]")
+_BROWSER_RE = re.compile(r"playwright|selenium|chromium|puppeteer", re.I)
 
 def service_count(env_dir):
     for name in ("docker-compose.yaml","docker-compose.yml","compose.yaml","compose.yml"):
@@ -82,7 +95,7 @@ for d in sorted(os.listdir(ROOT)):
 
 from collections import Counter
 cats = Counter(v[0] for v in rows.values())
-print("=== TOTAL:", len(rows), "tasks ===")
+print("total:", len(rows), "tasks")
 for c, n in cats.most_common():
     print(f"  {c:18} {n}")
 print()

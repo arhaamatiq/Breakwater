@@ -3,15 +3,15 @@
 For each task:
   1. `harbor run -a oracle` and `-a nop` produce real Harbor trials.
   2. Breakwater derives deterministic mutants from the oracle trial's bytes
-     (the same corpus a Trust Diff uses), writes each into a copy of the
+     (the same corpus a verifier diff uses), writes each into a copy of the
      oracle trial, and `harbor trial regrade` re-verifies it with Harbor's
      own verifier code.
-  3. `breakwater conform` re-verifies every one of those trials with
+  3. `breakwater harbor conform` re-verifies every one of those trials with
      Breakwater's runtime on the identical bytes and compares rewards and
      per-check verdicts.
 
 Usage: uv run python scripts/conformance.py --tasks-dir DIR --tasks a,b --harbor PATH/TO/harbor
-       [--max-mutants 6] [--out reports/conformance]
+       [--max-mutants 6] [--out studies/terminal-bench/conformance]
 Harbor must be installed separately (it needs Python >= 3.12), e.g.
 `uv tool install harbor==0.25.0`.
 """
@@ -22,10 +22,10 @@ import os
 import subprocess
 import sys
 
-from breakwater.adapters.harbor_task import artifact_paths, parse_task
-from breakwater.bundle import from_harbor_trial, to_harbor_trial
-from breakwater.runner import _isolated_docker_config
-from breakwater.trustdiff.corpus import mutants
+from breakwater.adapters.harbor.task import artifact_paths, parse_task
+from breakwater.adapters.harbor.trials import from_harbor_trial, to_harbor_trial
+from breakwater.core.runner import _isolated_docker_config
+from breakwater.audit.diff.corpus import mutants
 
 
 def sh(cmd, log):
@@ -46,7 +46,7 @@ def main():
     ap.add_argument("--tasks", required=True)
     ap.add_argument("--harbor", default="harbor")
     ap.add_argument("--max-mutants", type=int, default=6)
-    ap.add_argument("--out", default="reports/conformance")
+    ap.add_argument("--out", default="studies/terminal-bench/conformance")
     a = ap.parse_args()
     os.environ["DOCKER_CONFIG"] = _isolated_docker_config()
     out = os.path.abspath(a.out)
@@ -85,7 +85,7 @@ def main():
                 if new:
                     trials.append(new[-1])
         res = os.path.join(out, f"{task}.json")
-        rc = subprocess.run([sys.executable, "-m", "breakwater.cli", "conform", *trials,
+        rc = subprocess.run([sys.executable, "-m", "breakwater.cli", "harbor", "conform", *trials,
                              "--task-dir", tdir, "--json", res]).returncode
         summary[task] = {"trials": len(trials), "agree": rc == 0,
                          "rows": json.load(open(res))["rows"] if os.path.exists(res) else []}

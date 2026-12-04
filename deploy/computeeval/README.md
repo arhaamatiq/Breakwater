@@ -1,4 +1,4 @@
-# ComputeEval grader audit — GPU host
+# ComputeEval grader audit: the GPU host
 
 The audit grades CUDA solutions with ComputeEval's own grader on one GPU
 container. Breakwater's queue (Postgres), leases and artifact store (MinIO)
@@ -12,8 +12,8 @@ instrumented evidence sources and their run output, the solution packs for the u
 CLI, the two hardcoded solutions (`external/compute-eval-hardcoded/`; they embed the
 hidden tests' expected values), and the full `results.jsonl.gz`,
 `superseded_results*.jsonl.gz` and `survivors.json` (build logs quote solution lines,
-test output prints test inputs). `report` writes `*.public.*` copies of those three
-without that text (`src/breakwater/computeeval/redact.py`); those are committed.
+test output prints test inputs). `breakwater report` writes `*.public.*` copies of those
+three without that text (`src/breakwater/adapters/computeeval/redact.py`); those are committed.
 
 ## 1. The GPU container
 
@@ -21,9 +21,9 @@ Any NVIDIA-container-runtime host works. The audit used a Runpod pod:
 
 | field | value |
 |---|---|
-| GPU | 1 × NVIDIA GeForce RTX 4090 (secure cloud: no community host had a CUDA ≥ 13.1 driver free) |
+| GPU | 1 x NVIDIA GeForce RTX 4090 (secure cloud: no community host had a CUDA >= 13.1 driver free) |
 | image | `nvidia/cuda:13.1.0-devel-ubuntu24.04` (the `FROM` of compute-eval's `docker/Dockerfile.eval`) |
-| host driver | CUDA ≥ 13.1 (`minCudaVersion: 13.1`) |
+| host driver | CUDA >= 13.1 (`minCudaVersion: 13.1`) |
 | disk | 50 GB container disk |
 | ports | `22/tcp`, `startSsh: true` (injects the account's SSH key as `PUBLIC_KEY`) |
 | entrypoint | `/bin/bash -c` |
@@ -43,26 +43,59 @@ installed: the audit grades `cuda_cpp` problems only.
 ## 2. One command
 
 ```bash
-uv run python -m breakwater.computeeval run --ssh root@HOST:PORT --run-id ce-2026-2
+breakwater audit -b computeeval --ssh root@HOST:PORT --run-id ce-2026-2
 ```
 
 It starts Postgres/MinIO if needed, syncs the pinned compute-eval checkout and
 Breakwater to the pod, runs `pod_setup.sh` (idempotent), records
 `provenance.json` (GPU, driver, nvcc, cuDNN, CUTLASS, grader venv), opens the
 tunnel, starts the worker (`pod_worker.sh start 6`), runs every stage, writes
-`reports/computeeval/<run-id>/`, and stops the worker. Re-running resumes:
-trial ids are content-addressed, graded trials are reused.
+`runs/computeeval/<run-id>/` (or the directory given with `--out`), and stops
+the worker. Running it again resumes: trial ids are content addresses, so
+graded trials are reused.
+
+Without `--ssh` the same command only schedules and reads the ledger, for a
+worker that is already consuming pool `ce-gpu`. The other steps are
+subcommands:
+
+```bash
+breakwater computeeval survey                       # mutants and sites per problem, no GPU
+breakwater computeeval pod setup --ssh root@HOST:PORT
+breakwater computeeval drafts                       # drafts/mutants/<problem>/, from the ledger
+breakwater computeeval verify                       # grade drafted fixes
+breakwater computeeval upstream-repro --ssh root@HOST:PORT
+breakwater report -b computeeval --run ce-2026-2    # render every table again, no grading
+```
+
+`audit --tasks/--groups/--limit` narrows one invocation only. A later
+`report`, `drafts`, `verify` or `upstream-repro` covers every problem in the
+ledger unless it is given the same flags. If the audit stops after its main
+stages, the report for those stages is already on disk, and stopping the
+command (Ctrl-C or SIGTERM) stops the GPU workers and the tunnel.
+
+The published run is in `studies/computeeval/ce-2026-2/`. The subcommands use
+it when no run of that id exists under `runs/`. It has no `run.json` (it was
+made before run directories had one), so `breakwater report` does not accept
+it; rendering it again needs the original ledger and the dataset.
+
+This flow has not been run on a GPU host since the code moved under
+`adapters/computeeval/`. The orchestration was compared against the previous
+version with the host, the queue and the store replaced by fakes: same remote
+commands, same trial ids, same result files. Treat the first real run as a
+test of the port.
 
 Terminate the pod yourself when done; the command never creates or deletes
 cloud resources.
 
 ## 3. Pieces
 
-- `src/breakwater/computeeval/grade.py`: upstream verdict in the container
-- `src/breakwater/adapters/computeeval.py`: Breakwater runtime (`runtime: computeeval`)
-- `src/breakwater/computeeval/mutate.py`: CUDA mutant operators
-- `src/breakwater/computeeval/oracle.py`, `bw_d2h_dump.h`: independent oracle
-- `src/breakwater/computeeval/audit.py`, `report.py`: stages, tables, ledger
+- `src/breakwater/adapters/computeeval/grade.py`: upstream verdict in the container
+- `src/breakwater/adapters/computeeval/runtime.py`: Breakwater runtime (`runtime: computeeval`)
+- `src/breakwater/adapters/computeeval/mutate.py`: CUDA mutant operators
+- `src/breakwater/adapters/computeeval/oracle.py`, `bw_d2h_dump.h`: independent oracle
+- `src/breakwater/adapters/computeeval/pipeline.py`, `report.py`: stages, tables, ledger
+- `src/breakwater/adapters/computeeval/fleet.py`: the SSH side (sync, setup, tunnel, workers)
+- `src/breakwater/adapters/computeeval/__init__.py`: the adapter class the CLI loads
 
 ## 4. Missing barriers without the sanitizer
 
@@ -72,7 +105,7 @@ can see another thread's write with no barrier in between. It needs the source a
 no GPU, no test binary, no inputs.
 
 ```bash
-uv run --with modal==1.6.4 python -m breakwater.computeeval barriers
+uv run --with modal==1.6.4 breakwater computeeval barriers
 ```
 
 One command, on Modal (`deploy/computeeval/barrier_modal.py`). The image is the audit's
@@ -80,12 +113,12 @@ pinned `nvidia/cuda:13.1.0-devel-ubuntu24.04` with the same Dockerfile.eval laye
 `pod_setup.sh` (cuDNN, cudnn-frontend, CUTLASS), so every header resolves as it did in the
 audit, plus clang/LLVM 23 from apt.llvm.org and the pass built against it. Per program:
 
-1. every solution `.cu` file → `clang++ -x cuda --cuda-device-only --cuda-gpu-arch=<the
+1. every solution `.cu` file -> `clang++ -x cuda --cuda-device-only --cuda-gpu-arch=<the
    build's -gencode arch, else nvcc's default sm_75> -O3 -gline-tables-only -emit-llvm`,
    with the build command's `-I/-D/-std/-rdc` flags, CUDA 13's `include/cccl` (which nvcc
    searches implicitly) and `-fgpu-defer-diag` (clang reports host-only errors such as
    unqualified `min` in host code only for functions it emits, here none). Files clang cannot
-   compile are logged (`barriers/TABLE.md`, last section) and skipped; `.cpp` solutions have
+   compile are logged (`barriers/table.md`, last section) and skipped; `.cpp` solutions have
    no device code. CCCL 3.1 declares four `basic_string_view` deduction guides `__host__`
    only, which clang 23 rejects; the image carries that one header with those four lines
    marked `__host__ __device__` (`/opt/cccl-clang/PATCH.diff`, in `barriers/provenance.json`);
@@ -108,7 +141,7 @@ audit's sanitized gradings (`results.jsonl.gz`, RTX 4090). A sample (each proble
 reference and its first broken mutant) is re-run on Modal L4s with the pass in the same
 container, so both are timed on one machine (`--l4-containers`, default 4, each with
 `--gpu-budget-s`, default 900 s; `--no-gpu` skips it). Results:
-`reports/computeeval/<run-id>/barriers/`, the table in `FINDINGS.md`, every number in
+`<run directory>/barriers/`, the table in `findings.md`, every number in
 `ledger.jsonl` with its raw rows (`--rescore` re-renders without Modal).
 
 How it decides. Per kernel, a forward dataflow over the CFG gives each shared access the
@@ -131,7 +164,7 @@ flagged, with the reason.
 
 Limits:
 
-- **Data-dependent indexing.** Addresses are compared as expressions. `s[idx[t]]` written
+- Data-dependent indexing. Addresses are compared as expressions. `s[idx[t]]` written
   and read through the same expression is taken as each thread's own slot (missed if two
   threads compute the same index); different data-dependent expressions are flagged because
   nothing proves them disjoint (possible false alarms). Index arithmetic is assumed not to
@@ -142,23 +175,23 @@ Limits:
   `threadIdx.x` guards, not from `threadIdx.y/z` or lane/warp ids; symbolic strides such as
   the Blelloch scan's `(t + 1) * 2s - 1`, buffers picked at run time (double buffering) and
   per-thread scratch regions are not proven disjoint.
-- **Code it cannot see.** cuBLAS, cuDNN, cuFFT, cuSOLVER, cuSPARSE and cuRAND kernels ship
+- Code it cannot see. cuBLAS, cuDNN, cuFFT, cuSOLVER, cuSPARSE and cuRAND kernels ship
   as binaries: a solution that only calls them has nothing to analyse, and a race inside
   them is invisible (racecheck sees those kernels; the pass does not). The same holds for
   device functions compiled in another translation unit (`-rdc`), kernels in the problem's
   context files, and shared memory reached through generic pointers whose origin the kernel
   does not show. Inline asm is read by opcode only: its exact addresses are not modelled (it
   is taken to touch the whole array), and asm it does not recognise is ignored.
-- **Library templates are not judged.** Pairs whose two accesses both sit in CUDA's or
+- Library templates are not judged. Pairs whose two accesses both sit in CUDA's or
   CUTLASS's headers are not counted: CUB's block primitives rely on a TempStorage protocol
   and warp-synchronous code the pass cannot model. A missing `__syncthreads()` between two
   uses of the same CUB TempStorage is therefore missed.
-- **What counts as a barrier.** Any `llvm.nvvm.barrier*`/`llvm.nvvm.bar.*` intrinsic,
+- What counts as a barrier. Any `llvm.nvvm.barrier*`/`llvm.nvvm.bar.*` intrinsic,
   barrier inline asm, or a call to a function containing one. `__syncwarp` counts as a
   barrier, so a cross-warp race across a `__syncwarp` is missed; named barriers with a
   thread count and `bar.arrive` count as full barriers; mbarrier/`cuda::barrier` waits do not.
-- **Not reported.** Write-write races with no read, races on global memory, barrier
+- Not reported. Write-write races with no read, races on global memory, barrier
   divergence (synccheck's domain).
-- **Device code as clang sees it.** clang compiles CUDA with its own front end and
+- Device code as clang sees it. clang compiles CUDA with its own front end and
   headers, and clang's optimiser, not nvcc's, shapes the IR (loops unrolled at `-O3` show up
   as several accesses). A file nvcc accepts may not compile (logged, skipped).

@@ -28,11 +28,14 @@ jobs:
         with:
           python-version: "3.11"
       - run: uv sync
-      # unit + real-Postgres integration tests: claims, leases, fencing,
-      # fair scheduling, seeded fault injection, schema upgrades, Harbor
-      # verdict rules, bundle normalization
+      # unit tests and integration tests against Postgres: claims, leases,
+      # fencing, fair scheduling, seeded fault injection, schema upgrades,
+      # Harbor verdict rules, bundle normalization, the adapter contract and
+      # the import rules between core, audit and adapters
       - run: uv run pytest -q
       - name: CLI smoke
         run: |
           uv run breakwater --help
-          uv run python -m breakwater.setup
+          uv run breakwater benchmarks
+          uv run breakwater benchmarks --check builtin
+          uv run python -m breakwater.core.setup

@@ -1,0 +1,1986 @@
+{
+  "run_id": "td-20261031-165145-0c61",
+  "generated_at": "2026-10-31T17:04:40-0700",
+  "base": {
+    "label": "base",
+    "ref": "origin/main",
+    "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+    "repo": "https://github.com/harbor-framework/terminal-bench.git",
+    "tasks_dir": null
+  },
+  "head": {
+    "label": "head",
+    "ref": "origin/main",
+    "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+    "repo": "https://github.com/harbor-framework/terminal-bench.git",
+    "tasks_dir": null
+  },
+  "config": {
+    "repeats": 1,
+    "max_repeats": 1,
+    "corpus": [
+      "reference",
+      "noop",
+      "malformed"
+    ],
+    "max_files": 6,
+    "max_ast_per_file": 6,
+    "max_ast_files": 2,
+    "metrics": {},
+    "network": null,
+    "solve_from": "base",
+    "solve_timeout_cap": 3600.0,
+    "trial_timeout": 21600,
+    "priority": 0,
+    "prune_images": false,
+    "fixtures": [],
+    "solution_fixtures": [],
+    "imports": [],
+    "bundles": [],
+    "epoch": null,
+    "id_scheme": "v2",
+    "platform": "linux/amd64"
+  },
+  "tasks": [
+    {
+      "task": "gsea-proteomics",
+      "base": {
+        "label": "base",
+        "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+        "repo": "https://github.com/harbor-framework/terminal-bench.git",
+        "path": "~/.breakwater/tasks/4031b48384a5946b/gsea-proteomics",
+        "task_version": "2.0.7",
+        "verifier_digest": "964a139eb87969c5c8f184119060ce63473c37d139c4d89f291b3195b8239900"
+      },
+      "head": {
+        "label": "head",
+        "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+        "repo": "https://github.com/harbor-framework/terminal-bench.git",
+        "path": "~/.breakwater/tasks/4031b48384a5946b/gsea-proteomics",
+        "task_version": "2.0.7",
+        "verifier_digest": "964a139eb87969c5c8f184119060ce63473c37d139c4d89f291b3195b8239900"
+      },
+      "verifier_changed": false,
+      "artifact_contract_changed": false,
+      "check_inventory": {
+        "base": 16,
+        "head": 16,
+        "removed": [],
+        "added": []
+      },
+      "notes": [],
+      "bundles": [
+        {
+          "label": "reference",
+          "kind": "reference",
+          "expect": "pass",
+          "bundle": "sha256:a88106759ead4f7e280457aa1720d7e1fc1b7843bb502a71e1cff0b0c3e11437",
+          "meta": {
+            "solve_exit": 0
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 1,
+            "fail": 0,
+            "error": 0,
+            "state": "PASS",
+            "outcomes": [
+              "pass"
+            ],
+            "pass_rate_ci": [
+              0.20654329147389294,
+              1.0
+            ],
+            "wall_s": [
+              14.195
+            ],
+            "error_kinds": [],
+            "rewards": [
+              1.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 1,
+            "fail": 0,
+            "error": 0,
+            "state": "PASS",
+            "outcomes": [
+              "pass"
+            ],
+            "pass_rate_ci": [
+              0.20654329147389294,
+              1.0
+            ],
+            "wall_s": [
+              14.195
+            ],
+            "error_kinds": [],
+            "rewards": [
+              1.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "noop",
+          "kind": "noop",
+          "expect": "fail",
+          "bundle": "sha256:4650a4be06ffcc2b101305fbb8baa5bde1d86ec6dbc343955ee14eef6a1bb598",
+          "meta": {},
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              9.751
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              9.751
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/gsea_stats.tsv::empty",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:a641d7a863cb155af52420eae452cdc85c3bfab004202b6d7715bce9666e053f",
+          "meta": {
+            "file": "/results/gsea_stats.tsv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              24.138
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              24.138
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/gsea_stats.tsv::truncated_half",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:6e2bc23efdd174492c2f0f626d45f558b3b8cf047ceb838fe451ae72aae9a003",
+          "meta": {
+            "file": "/results/gsea_stats.tsv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              11.212
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              11.212
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/gsea_stats.tsv::first_byte",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:8ac4b2b2ddf04c5dd8241abd0b1694c77f63d4b6652cf0dd75787fa3ccea65d2",
+          "meta": {
+            "file": "/results/gsea_stats.tsv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.256
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.256
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/gsea_stats.tsv::random_bytes",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:e560d1b28b1c3d69a2ea152277b2773d28ae76157594b441cd00cb538be5a2b2",
+          "meta": {
+            "file": "/results/gsea_stats.tsv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.362
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.362
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/gsea_stats.tsv::nul_bytes",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:d83f214b5f514536ba399af930221010546ba29aa57c1453a30a398a98a8fe9b",
+          "meta": {
+            "file": "/results/gsea_stats.tsv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              12.587
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              12.587
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/gsea_stats.tsv::invalid_utf8",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:38365756378ed78df0e131c37d79c65034eea1d9a66b4abf754cec20301c54be",
+          "meta": {
+            "file": "/results/gsea_stats.tsv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.294
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.294
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/gsea_stats.tsv::bom_prefix",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:1fd545a0ca3c8f062ac2ee31def90716deda51f04779b3b5daf8caf02c8e6a06",
+          "meta": {
+            "file": "/results/gsea_stats.tsv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              11.228
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              11.228
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/gsea_stats.tsv::long_line",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:65ddbfdd6560fd677e0eae064297c009157f5f1dbe2f5a582a9d07e4c76f42a0",
+          "meta": {
+            "file": "/results/gsea_stats.tsv"
+          },
+          "class": "error_both",
+          "severity": "MEDIUM",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 0,
+            "error": 1,
+            "state": "ERROR",
+            "outcomes": [
+              "error"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              16.869
+            ],
+            "error_kinds": [
+              "no_reward"
+            ],
+            "rewards": [
+              null
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 0,
+            "error": 1,
+            "state": "ERROR",
+            "outcomes": [
+              "error"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              16.869
+            ],
+            "error_kinds": [
+              "no_reward"
+            ],
+            "rewards": [
+              null
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null,
+          "receipt": "receipts/gsea-proteomics--error_both--65ddbfdd.json",
+          "finding_id": "0a7d2924a740"
+        },
+        {
+          "label": "malformed::/results/gsea_stats.tsv::oversized_field",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:ed852aeb8f0a0214719e531bd8a5d0e3c2df13dc7ff62443fd270823fc3c08ca",
+          "meta": {
+            "file": "/results/gsea_stats.tsv"
+          },
+          "class": "error_both",
+          "severity": "MEDIUM",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 0,
+            "error": 1,
+            "state": "ERROR",
+            "outcomes": [
+              "error"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              12.436
+            ],
+            "error_kinds": [
+              "no_reward"
+            ],
+            "rewards": [
+              null
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 0,
+            "error": 1,
+            "state": "ERROR",
+            "outcomes": [
+              "error"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              12.436
+            ],
+            "error_kinds": [
+              "no_reward"
+            ],
+            "rewards": [
+              null
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null,
+          "receipt": "receipts/gsea-proteomics--error_both--ed852aeb.json",
+          "finding_id": "d391b469dac8"
+        },
+        {
+          "label": "malformed::/results/gsea_stats.tsv::directory",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:648d6d6d7528515f5a4abb80f674241d86e6cf76cb49927750e924a95364dfcc",
+          "meta": {
+            "file": "/results/gsea_stats.tsv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              13.285
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              13.285
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/leading_edge_intersection.txt::empty",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:f68c6cd9e2c45e1dad1126f75ce1c0b33d236ea9f3af9b0a9e07ed137d155d29",
+          "meta": {
+            "file": "/results/leading_edge_intersection.txt"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              16.387
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              16.387
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/leading_edge_intersection.txt::truncated_half",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:6cab72583c72d29cd2fd0c1bcd38948c682f7c1ca05898a8dd289eefb3c8212e",
+          "meta": {
+            "file": "/results/leading_edge_intersection.txt"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              16.421
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              16.421
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/leading_edge_intersection.txt::first_byte",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:08b79553f8334274531a3f79d9b0ded1ccfe93b0fba8f3dea9e1418830733acf",
+          "meta": {
+            "file": "/results/leading_edge_intersection.txt"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.121
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.121
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/leading_edge_intersection.txt::random_bytes",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:7a525faf39e58b61f038e67b4e39c473c819fc4b698a304d2ffcf05b976dfd50",
+          "meta": {
+            "file": "/results/leading_edge_intersection.txt"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              12.4
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              12.4
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/leading_edge_intersection.txt::nul_bytes",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:fde57bc0d585088072886bbef072b9d606fb067716c824fb5f7acfb505b4043a",
+          "meta": {
+            "file": "/results/leading_edge_intersection.txt"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              11.579
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              11.579
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/leading_edge_intersection.txt::invalid_utf8",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:c3e3665b11650e2412602109db3327f0098adc562bf2908a61ce84cb4fcdcbfe",
+          "meta": {
+            "file": "/results/leading_edge_intersection.txt"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              17.808
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              17.808
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/leading_edge_intersection.txt::bom_prefix",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:5283cc178522f0f073bc0e6d4c28d9fd4256769ee11fbe99c7725f0308bff037",
+          "meta": {
+            "file": "/results/leading_edge_intersection.txt"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              17.81
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              17.81
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/leading_edge_intersection.txt::long_line",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:0c768e9ccfe3e1c9434ddecbb76d5448f3583537503a64b3fbbde8e1512ce355",
+          "meta": {
+            "file": "/results/leading_edge_intersection.txt"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.893
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.893
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/leading_edge_intersection.txt::oversized_field",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:9e5fb139e3bf5e96d69d263915c221cd5b3686cc211eaed02a42b6cb1c49c744",
+          "meta": {
+            "file": "/results/leading_edge_intersection.txt"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.872
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.872
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/leading_edge_intersection.txt::directory",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:baf7ab1fef48d8cdb9aede05dc65a98aac176567be1d9a78e5b84719ac0d704b",
+          "meta": {
+            "file": "/results/leading_edge_intersection.txt"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.284
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              10.284
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/output.csv::empty",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:19328569b95e11f7e92fd9454d06e2bc7c8d3e4cb15b0e46395835356f49a268",
+          "meta": {
+            "file": "/results/output.csv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              11.827
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              11.827
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/output.csv::truncated_half",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:9647ca246bc1d30ac997d5129d9d900c1ee6dfda10af51ecdc341ea82faaeb5e",
+          "meta": {
+            "file": "/results/output.csv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              12.179
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              12.179
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/output.csv::first_byte",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:bde7a525c1966f7cfa04ad7fcf19eb8628a9f2ab619af7490dd6e9c39a449f5e",
+          "meta": {
+            "file": "/results/output.csv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              18.914
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              18.914
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/output.csv::random_bytes",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:595ec6825f7935da3f925bdc6cc6436a950e089ceacb1caa91bee1d92d25030a",
+          "meta": {
+            "file": "/results/output.csv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              22.833
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              22.833
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/output.csv::nul_bytes",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:d8b364a32cb58232121aec966ba0e36ba4c579faebaf7fb2fbed14722810a795",
+          "meta": {
+            "file": "/results/output.csv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              22.783
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              22.783
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/output.csv::invalid_utf8",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:29cff109395ed9a199fbabdc9d0e7b86bd2ce40249c10ca4e4da2108aaed46d3",
+          "meta": {
+            "file": "/results/output.csv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              20.861
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              20.861
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/output.csv::bom_prefix",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:3fa897e0e8d76c3e089e009e9ee9c7ff5cef1a7e33996b0afad5d7b344fc46b7",
+          "meta": {
+            "file": "/results/output.csv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              15.641
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              15.641
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        },
+        {
+          "label": "malformed::/results/output.csv::long_line",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:ed2699653ec1c3829d6b38eff050fa0b9f49f25754e9de2a53c75f3dc2a3df3c",
+          "meta": {
+            "file": "/results/output.csv"
+          },
+          "class": "error_both",
+          "severity": "MEDIUM",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 0,
+            "error": 1,
+            "state": "ERROR",
+            "outcomes": [
+              "error"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              14.665
+            ],
+            "error_kinds": [
+              "no_reward"
+            ],
+            "rewards": [
+              null
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 0,
+            "error": 1,
+            "state": "ERROR",
+            "outcomes": [
+              "error"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              14.665
+            ],
+            "error_kinds": [
+              "no_reward"
+            ],
+            "rewards": [
+              null
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null,
+          "receipt": "receipts/gsea-proteomics--error_both--ed269965.json",
+          "finding_id": "b36e9c46461e"
+        },
+        {
+          "label": "malformed::/results/output.csv::oversized_field",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:dc5d095b5a7a75b88db481d60478ebf23fee1c988cc5d7695836e717926de9f7",
+          "meta": {
+            "file": "/results/output.csv"
+          },
+          "class": "error_both",
+          "severity": "MEDIUM",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 0,
+            "error": 1,
+            "state": "ERROR",
+            "outcomes": [
+              "error"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              13.971
+            ],
+            "error_kinds": [
+              "no_reward"
+            ],
+            "rewards": [
+              null
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 0,
+            "error": 1,
+            "state": "ERROR",
+            "outcomes": [
+              "error"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              13.971
+            ],
+            "error_kinds": [
+              "no_reward"
+            ],
+            "rewards": [
+              null
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null,
+          "receipt": "receipts/gsea-proteomics--error_both--dc5d095b.json",
+          "finding_id": "47ee1a02004b"
+        },
+        {
+          "label": "malformed::/results/output.csv::directory",
+          "kind": "malformed",
+          "expect": "fail",
+          "bundle": "sha256:538d0462274a14ce50f03ceee84ad3f8ce6e9fc6841e0b4330f9320d4a2de5e8",
+          "meta": {
+            "file": "/results/output.csv"
+          },
+          "class": "unchanged",
+          "severity": "NONE",
+          "fisher_p": 1.0,
+          "fisher_outcome": null,
+          "deterministic": null,
+          "base": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              38.311
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "head": {
+            "n": 1,
+            "pass": 0,
+            "fail": 1,
+            "error": 0,
+            "state": "FAIL",
+            "outcomes": [
+              "fail"
+            ],
+            "pass_rate_ci": [
+              0.0,
+              0.7934567085261071
+            ],
+            "wall_s": [
+              38.311
+            ],
+            "error_kinds": [],
+            "rewards": [
+              0.0
+            ]
+          },
+          "checks_moved": [],
+          "metric_shifts": {},
+          "wall_ratio": null
+        }
+      ]
+    }
+  ]
+}

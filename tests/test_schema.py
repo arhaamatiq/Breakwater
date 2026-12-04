@@ -7,8 +7,8 @@ import re
 import uuid
 from importlib import resources
 
-from breakwater import db
-from breakwater.report import verify_invariants
+from breakwater.core import db
+from breakwater.core.invariants import verify_invariants
 
 from conftest import create_database, drop_database
 
@@ -18,13 +18,13 @@ LEASE = 30.0
 
 def test_schema_ships_as_package_data():
     sql = db.schema_sql()
-    assert sql == resources.files("breakwater").joinpath("schema.sql").read_text()
+    assert sql == resources.files("breakwater.core").joinpath("schema.sql").read_text()
     assert not (ROOT / "db" / "schema.sql").exists()   # one source of truth
 
 
 def test_schema_is_idempotent_by_construction():
     """Every statement must be safe to re-run on a live database: that is what
-    lets `breakwater.setup` double as the migration."""
+    lets `breakwater.core.setup` double as the migration."""
     sql = re.sub(r"--[^\n]*", "", db.schema_sql())
     statements = [s.strip() for s in sql.split(";") if s.strip()]
     for s in statements:
@@ -57,7 +57,7 @@ def test_every_column_added_after_v1_has_an_upgrade_statement():
 
 
 def test_packaged_compose_matches_repo_compose():
-    packaged = resources.files("breakwater").joinpath("compose.yml").read_text()
+    packaged = resources.files("breakwater.core").joinpath("compose.yml").read_text()
     assert packaged == (ROOT / "docker-compose.yml").read_text()
 
 

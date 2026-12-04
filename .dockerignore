@@ -1,5 +1,5 @@
 # Allowlist: the image needs only the package metadata, the lockfile and src/.
-# Everything else (external/ is ~11 GB, .venv, reports, receipts, .git) stays out
+# Everything else (external/ is ~11 GB, .venv, studies, runs, .git) stays out
 # of the build context.
 *
 !pyproject.toml

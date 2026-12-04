@@ -1,5 +1,5 @@
 // Self-check kernels for barrier-race: each kernel name says whether the pass must flag it
-// (flag_*) or must stay quiet (ok_*). Run by `python -m breakwater.computeeval barriers`
+// (flag_*) or must stay quiet (ok_*). Run by `breakwater computeeval barriers`
 // before the audit targets.
 #define N 256
 

@@ -4,21 +4,21 @@ A t-bench task is an environment (Dockerfile), a shell oracle (solution.sh),
 and a pytest suite that judges the resulting container state. Mapping:
 
   case      = one pytest test function ({"input": {"test": name}})
-  solve     = run a shell solution in the task container, then `docker commit`
-              — the committed image id IS the trial's output value
+  solve     = run a shell solution in the task container, then `docker commit`.
+              The committed image id is the trial's output value
   verify    = fresh container from that image, inject tests, run the task's
               own pytest per selected case, parse per-test verdicts
-  verify_only replays re-judge the SAME committed state (isolates flaky tests
+  verify_only replays re-judge the same committed state (isolates flaky tests
               from flaky solutions); case subsets/reordering probe inter-test
               dependence; env deltas reach the pytest process.
 
-Capabilities: none of local_eval/value_outputs — the tester skips value-based
+Capabilities: none of local_eval/value_outputs, so the audit skips value-based
 stages and reports why. Probes reuse canonical names in shell form.
 
 Faithfulness deltas (documented, deliberate):
   - pytest + any extra packages `run-tests.sh` pip-installs are prepared at
     image build instead of verify time (no network at verify), but they live in
-    a dedicated venv (PXTEST_VENV) that tests run from — so neither they nor
+    a dedicated venv (TEST_VENV) that tests run from - so neither they nor
     pytest are importable by the solution during solve, matching the official
     `uv venv .tbench-testing` isolation. Resolved versions are recorded in
     tb["deps_lock"] and in each trial's meta.json, so a receipt still pins what
@@ -28,18 +28,18 @@ Faithfulness deltas (documented, deliberate):
     /etc/hosts empty and makes `localhost` unresolvable
   - tests run via `python -m pytest --junitxml` rather than the uv-venv
     ceremony in run-tests.sh; parser_name: pytest is the declared contract
-  - tests are staged at /tests (the harness's own convention — some official
+  - tests are staged at /tests (the harness's own convention - some official
     test files hardcode absolute /tests/<fixture> paths for sibling fixtures);
     fixtures a test names by bare filename are additionally copied into the
     task workdir, since those resolve against pytest's cwd
   - single-service tasks only (multi-service docker-compose.yaml is detected
-    and skipped, not silently mis-run); no network at solve or verify time —
-    a task whose reference solution installs/fetches at solve time
+    and skipped, not silently mis-run); no network at solve or verify time.
+    A task whose reference solution installs or fetches at solve time
     (`solve_network`) or whose tests fetch remote resources at verify time
     (`verify_network`) cannot run faithfully here and is skipped at load time
     (conservatively: an install the image would satisfy offline is skipped
     too). Before these skips existed, such tasks produced false
-    REFERENCE_REJECTED receipts (see receipts/quarantine/README.md)
+    REFERENCE_REJECTED receipts (see studies/terminal-bench-classic/quarantine/README.md)
   - state crosses solve -> verify via `docker commit`, which does not carry
     POSIX ACLs or `user.*` xattrs (measured on Docker Desktop 29.4 / containerd
     snapshotter), so a solution whose effect is an ACL/xattr cannot be judged
@@ -62,19 +62,19 @@ import xml.etree.ElementTree as ET
 
 import yaml
 
-from ..config import CFG
-from .. import storage
-from ..runner import docker_client, TrialExecutionError, _tar_bytes
-from . import base
+from ..core import storage
+from ..core.runner import docker_client, TrialExecutionError, _tar_bytes
+from ..core import runtimes
+from .base import Benchmark
 
 # Test dependencies go in a dedicated venv, never system-wide. The official
 # harness installs them at verify time inside `uv venv .tbench-testing`, so a
-# solution must NOT be able to import them (or pytest) during solve — installing
+# solution must not be able to import them (or pytest) during solve - installing
 # them system-wide made every task measurably easier than the real benchmark.
 # --system-site-packages keeps whatever the task's own Dockerfile installed
 # visible to the tests, which is what the pre-venv behavior effectively gave them.
-PXTEST_VENV = "/opt/pxtest"
-DEPS_LOCK = f"{PXTEST_VENV}/requirements.lock"
+TEST_VENV = "/opt/pxtest"
+DEPS_LOCK = f"{TEST_VENV}/requirements.lock"
 
 TEST_DEPS_LAYER = """
 RUN (python3 -m venv --system-site-packages {venv} || \\
@@ -85,8 +85,8 @@ RUN (python3 -m venv --system-site-packages {venv} || \\
 """
 
 # No external network, but a working loopback. The Docker API's `NetworkDisabled`
-# flag (docker-py `network_disabled=True`) is NOT the same thing: it leaves
-# /etc/hosts EMPTY, so even `localhost` fails to resolve — which broke every
+# flag (docker-py `network_disabled=True`) is not the same thing: it leaves
+# /etc/hosts EMPTY, so even `localhost` fails to resolve - which broke every
 # verifier that reaches a local service by name (selenium/chromedriver, `curl
 # localhost:...`) and produced false REFERENCE_REJECTED receipts. `none` keeps
 # lo up and populates /etc/hosts while still giving the container no route out.
@@ -133,7 +133,7 @@ def _parse_requirements_file(task_dir: str, ref: str) -> list[str] | None:
 
 
 def _extra_test_deps(task_dir: str) -> tuple[list[str], list[str]]:
-    """Packages the task's OWN run-tests.sh pip-installs beyond pytest itself —
+    """Packages the task's own run-tests.sh pip-installs beyond pytest itself,
     e.g. csv-to-parquet needs pandas+pyarrow at verify time. Missing these
     produced false VERIFIER_CRASH findings until this parser was added.
 
@@ -215,7 +215,7 @@ def _service_count(task_dir: str) -> int:
 # ---- up-front detection of conditions this runtime cannot reproduce ---------
 #
 # Each of these produced a false REFERENCE_REJECTED receipt before it was
-# detected (receipts/quarantine/README.md). They are scope boundaries, not
+# detected (studies/terminal-bench-classic/quarantine/README.md). They are scope boundaries, not
 # findings: skipping can only shrink the audit set, never fabricate a verdict.
 # All matching is conservative in the skip direction.
 
@@ -240,14 +240,14 @@ _OFFLINE_FLAG_RE = re.compile(r"--no-index\b|--offline\b")
 # image already satisfies an install (e.g. `apt-get install -y curl` when curl is
 # baked in), so it also skips tasks that would run fine offline. Set this to 1 to
 # load them anyway; a REFERENCE_REJECTED on such a task must then be treated as
-# an adapter suspect until re-run with network (receipts/quarantine/README.md).
+# an adapter suspect until re-run with network (studies/terminal-bench-classic/quarantine/README.md).
 ALLOW_SOLVE_NETWORK_ENV = "BW_TBENCH_ALLOW_SOLVE_NETWORK"
 
 # The only effect `docker commit` is known to drop that tasks actually rely on
 # (measured, see module docstring). Deliberately narrow: only what was observed.
 _STATE_LOSS_RE = re.compile(r"\b(?:setfacl|setfattr)\b")
 
-# Test code that fetches a remote resource. Needs BOTH a fetching call and a
+# Test code that fetches a remote resource. Needs both a fetching call and a
 # non-local, dotted-hostname URL literal, so tests that hit `localhost` or merely
 # mention a URL as data are not caught by either half alone.
 _TEST_FETCH_RE = re.compile(
@@ -308,7 +308,7 @@ def _build_image(task_dir: str, tag: str, extra_pkgs: list[str]) -> str:
             d = os.path.join(ctx, entry)
             (shutil.copytree if os.path.isdir(s) else shutil.copy2)(s, d)
         with open(os.path.join(ctx, "Dockerfile"), "a") as f:
-            f.write(TEST_DEPS_LAYER.format(venv=PXTEST_VENV, lock=DEPS_LOCK,
+            f.write(TEST_DEPS_LAYER.format(venv=TEST_VENV, lock=DEPS_LOCK,
                                            pkgs=" ".join(extra_pkgs)))
         image, _ = client.images.build(path=ctx, tag=tag, rm=True)
     return image.id
@@ -357,7 +357,7 @@ def load(root: str, ids: list[str] | None = None) -> dict:
         if n_services > 1:
             skip("multi_service", name,
                  f"multi-service task ({n_services} services in docker-compose.yaml) "
-                 f"— single-container runtime can't start sidecars, would silently "
+                 f" - single-container runtime can't start sidecars, would silently "
                  f"mis-run rather than skip")
             continue
         meta = yaml.safe_load(open(os.path.join(task_dir, "task.yaml")))
@@ -374,13 +374,13 @@ def load(root: str, ids: list[str] | None = None) -> dict:
             skip("solve_network", name,
                  f"reference solution installs/fetches at solve time ({net_line!r}); "
                  f"solve runs with networking disabled, so the reference cannot run "
-                 f"faithfully — skipping rather than report a false REFERENCE_REJECTED")
+                 f"faithfully - skipping rather than report a false REFERENCE_REJECTED")
             continue
         loss_line = _state_loss_use(solution_src)
         if loss_line:
             skip("state_fidelity", name,
                  f"reference solution sets state that `docker commit` does not carry "
-                 f"({loss_line!r}: POSIX ACL/xattr) — the committed state would be "
+                 f"({loss_line!r}: POSIX ACL/xattr) - the committed state would be "
                  f"judged without it, a false REFERENCE_REJECTED")
             continue
         test_sources = {}
@@ -392,7 +392,7 @@ def load(root: str, ids: list[str] | None = None) -> dict:
         if fetch:
             skip("verify_network", name,
                  f"tests fetch a remote resource at verify time ({fetch}); verify "
-                 f"runs with networking disabled — skipping rather than report a "
+                 f"runs with networking disabled - skipping rather than report a "
                  f"false REFERENCE_REJECTED")
             continue
 
@@ -400,7 +400,7 @@ def load(root: str, ids: list[str] | None = None) -> dict:
         if unresolved:
             skip("unresolved_deps", name,
                  f"cannot reproduce the verify environment ({'; '.join(unresolved)}) "
-                 f"— skipping rather than risk a false VERIFIER_CRASH")
+                 f" - skipping rather than risk a false VERIFIER_CRASH")
             continue
 
         tag = f"breakwater-tb-{name}"
@@ -448,10 +448,10 @@ def load(root: str, ids: list[str] | None = None) -> dict:
     n_skipped = sum(len(v) for v in skipped.values())
     if n_skipped:
         tally = " ".join(f"{k}:{len(v)}" for k, v in sorted(skipped.items()))
-        print(f"[tbench] loaded {len(tasks)} task(s); skipped {n_skipped} — {tally}")
+        print(f"[tbench] loaded {len(tasks)} task(s); skipped {n_skipped} - {tally}")
         for category in _INFRA_SKIPS:
             for nm, detail in skipped.get(category, []):
-                print(f"[tbench] WARNING audit scope reduced by infrastructure "
+                print(f"[tbench] warning audit scope reduced by infrastructure "
                       f"({category}): {nm}: {detail}")
     return tasks
 
@@ -497,7 +497,7 @@ class TBenchRuntime:
         # Tests run from the test venv, which is where their dependencies live.
         # The presence check (not an error-retry) keeps receipts whose images
         # predate the venv replayable.
-        cmd = (f"PY={PXTEST_VENV}/bin/python; [ -x \"$PY\" ] || PY=python3; "
+        cmd = (f"PY={TEST_VENV}/bin/python; [ -x \"$PY\" ] || PY=python3; "
                f"cd {tb['workdir']} && TEST_DIR=/tests $PY -m pytest "
                f"{selectors} -q -p no:cacheprovider --junitxml=/tests/px-report.xml")
         container = client.containers.create(
@@ -507,8 +507,8 @@ class TBenchRuntime:
         try:
             # Stage at the harness's own /tests convention (some official tests
             # hardcode absolute /tests/<fixture> paths). Fixtures a test names by
-            # bare filename resolve against pytest's cwd instead, so those — and
-            # only those — are also copied into the workdir, keeping writes out of
+            # bare filename resolve against pytest's cwd instead, so those - and
+            # only those - are also copied into the workdir, keeping writes out of
             # state the tests may enumerate. Older receipts lack the precomputed
             # list; fall back to their original all-fixtures behavior.
             workdir_rel = tb["workdir"].lstrip("/")
@@ -580,7 +580,7 @@ class TBenchRuntime:
         uploads = {}
 
         if mode == "full":
-            src = spec.get("solution_source") or base.solution_from(
+            src = spec.get("solution_source") or runtimes.solution_from(
                 task, spec.get("solution", "agent"))
             state_ref, solve_logs, exit_code = self._solve(task, src, env)
             uploads["solve.log"] = solve_logs
@@ -611,4 +611,23 @@ class TBenchRuntime:
                 "exec_ms": exec_ms, "artifacts": artifacts}
 
 
-base.register_runtime("tbench", TBenchRuntime())
+runtimes.register_runtime("tbench", TBenchRuntime())
+
+
+class TBench(Benchmark):
+    name = "tbench"
+    title = "Terminal-Bench classic tasks (task.yaml, container state judged by pytest)"
+    source_help = "directory of task directories"
+
+    def load(self, source, ids=None):
+        if not source:
+            raise SystemExit("tbench: pass --source DIR (the directory of task directories)")
+        return load(source, ids)
+
+    def skipped(self):
+        return {name: f"{cat}: {detail}"
+                for cat, items in (LAST_LOAD_REPORT.get("skipped") or {}).items()
+                for name, detail in items}
+
+
+BENCHMARK = TBench()

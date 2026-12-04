@@ -10,10 +10,9 @@ import os
 import tarfile
 import textwrap
 
-from breakwater.adapters.harbor import (_align, _criteria, _empty_dirs_cmd, _pytest_ids,
-                                        _verdict, discover_cases, primary_reward)
-from breakwater.adapters.harbor_task import NET_FETCH_RE, parse_task, unsupported_reason
-from breakwater.bundle import Bundle, Entry, add_archive, upload_tar
+from breakwater.adapters.harbor.runtime import (_align, _criteria, _empty_dirs_cmd, _pytest_ids, _verdict, discover_cases, primary_reward)
+from breakwater.adapters.harbor.task import NET_FETCH_RE, parse_task, unsupported_reason
+from breakwater.core.bundle import Bundle, Entry, add_archive, upload_tar
 
 
 # --- reward is authoritative ------------------------------------------------
@@ -127,7 +126,7 @@ def test_network_defaults_public_and_allow_internet_false(tmp_path):
     """))
     assert s.agent_env.network == "public"            # Harbor default
     assert s.verifier_env.network == "no_network"
-    # [verifier.environment] is used whole: memory does NOT fall back
+    # [verifier.environment] is used whole: memory does not fall back
     assert s.verifier_env.cpus == 1 and s.verifier_env.memory_mb is None
 
 

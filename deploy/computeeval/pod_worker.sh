@@ -20,7 +20,7 @@ case "${1:-status}" in
     export BW_LEASE_SECONDS=120 BW_HEARTBEAT_SECONDS=10
     export BW_CE_GRADER_PYTHON=/opt/grader-venv/bin/python
     cd /tmp
-    nohup /opt/bw-venv/bin/python -m breakwater.worker --id "runpod-${RUNPOD_POD_ID:-gpu}${NAME:+-$NAME}" \
+    nohup /opt/bw-venv/bin/python -m breakwater.core.worker --id "runpod-${RUNPOD_POD_ID:-gpu}${NAME:+-$NAME}" \
         --concurrency "${2:-6}" </dev/null >>$LOG 2>&1 &
     echo $! > $PIDF; sleep 3; tail -3 $LOG ;;
   stop)

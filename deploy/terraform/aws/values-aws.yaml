@@ -27,7 +27,7 @@ serviceAccount:
 config:
   executor: subprocess # the pod is the sandbox; no Docker daemon on EKS nodes
   workerConcurrency: 1 # 1 pod = 1 worker = 1 trial slot
-  # Failure settings behind every recovery number (deploy/CONTRACT.md).
+  # Failure settings behind every recovery number (deploy/contract.md).
   leaseSeconds: 6
   heartbeatSeconds: 2
   reaperInterval: 1
@@ -63,7 +63,7 @@ api:
 worker:
   terminationGracePeriodSeconds: 20
   # Pods tolerate node.kubernetes.io/{unreachable,not-ready}:NoExecute for 10 s (the chart renders both
-  # tolerations from this value; deploy/CONTRACT.md "Failure settings").
+  # tolerations from this value; deploy/contract.md "Failure settings").
   nodeFailureTolerationSeconds: 10
   # Pause container as PID 1, so k8sbench worker_stall can SIGSTOP the worker via kubectl exec.
   shareProcessNamespace: true

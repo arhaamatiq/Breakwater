@@ -2,7 +2,7 @@
 # and did any verifier get weaker, stricter or flakier?  See deploy/argo/README.md.
 #
 #   detect  git ls-remote + state.json; lists the changed tasks          (no Docker, no DB)
-#   audit   Trust Diff of those tasks, base SHA vs new SHA               (Docker sidecar + Postgres)
+#   audit   verifier diff of those tasks, base SHA vs new SHA               (Docker sidecar + Postgres)
 #   report  compare with last night, upload the report, advance state    (no Docker, no DB)
 #
 # The steps hand over through the artifact store (nightly/<run-key>/...) plus Argo output

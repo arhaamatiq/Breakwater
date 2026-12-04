@@ -1,4 +1,4 @@
-"""Core runtime for Kubernetes (deploy/CONTRACT.md): the subprocess executor,
+"""Core runtime for Kubernetes (deploy/contract.md): the subprocess executor,
 graceful SIGTERM, the leader-elected reaper, requeued_at, Prometheus metrics
 and OpenTelemetry trace propagation.
 
@@ -18,11 +18,11 @@ import urllib.request
 import asyncpg
 import pytest
 
-from breakwater import db, metrics, runner, storage, tracing, worker
-from breakwater.config import CFG
-from breakwater.report import verify_invariants
-from breakwater.runner import TrialExecutionError, run_trial
-from breakwater.tester.probes import RAISE_PROBE
+from breakwater.core import db, metrics, runner, storage, tracing, worker
+from breakwater.core.config import CFG
+from breakwater.core.invariants import verify_invariants
+from breakwater.core.runner import TrialExecutionError, run_trial
+from breakwater.audit.falsify.probes import RAISE_PROBE
 
 LEASE = 30.0
 CONTRACT_WORKER_METRICS = [
@@ -233,7 +233,7 @@ def test_requeued_at_lifecycle(pg):
 def test_reaper_failover_via_advisory_lock(pg):
     """Two API replicas' reapers: exactly one leads; only the leader reaps; kill
     the leader's lock connection and the other takes over within ~1 interval."""
-    from breakwater.api import Reaper
+    from breakwater.core.api import Reaper
     interval = 0.2
 
     async def body(pool):
@@ -340,7 +340,7 @@ def test_sigterm_releases_inflight_trial_immediately(pg, tmp_path):
     async def body(pool):
         await db.create_experiment(pool, "S", "x", {},
                                    trials("S", 1, spec={"solution_source": SLEEPY}))
-        proc = subprocess.Popen([sys.executable, "-m", "breakwater.worker"], env=env,
+        proc = subprocess.Popen([sys.executable, "-m", "breakwater.core.worker"], env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         try:
             await _wait_state(pool, "S/000", "running")
@@ -392,7 +392,7 @@ def test_sigkill_still_relies_on_lease_expiry(pg, tmp_path):
 
     async def body(pool):
         await db.create_experiment(pool, "K", "x", {}, trials("K", 1, spec={"solution_source": sleepy}))
-        proc = subprocess.Popen([sys.executable, "-m", "breakwater.worker"], env=env,
+        proc = subprocess.Popen([sys.executable, "-m", "breakwater.core.worker"], env=env,
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             await _wait_state(pool, "K/000", "running")
@@ -483,7 +483,7 @@ def test_worker_metrics_endpoint(pg, artifacts):
 
 def test_api_health_ready_and_metrics(pg):
     from fastapi.testclient import TestClient
-    from breakwater import api
+    from breakwater.core import api
 
     api.app.state.dsn = pg
     try:
@@ -525,8 +525,8 @@ TRACEPARENT = re.compile(r"^00-([0-9a-f]{32})-([0-9a-f]{16})-[0-9a-f]{2}$")
 
 
 def test_tracing_off_imports_nothing():
-    code = ("import sys, breakwater.api, breakwater.worker, breakwater.db, breakwater.runner\n"
-            "from breakwater import tracing\n"
+    code = ("import sys, breakwater.core.api, breakwater.core.worker, breakwater.core.db, breakwater.core.runner\n"
+            "from breakwater.core import tracing\n"
             "assert tracing.enabled() is False\n"
             "with tracing.span('x') as s: assert s is None\n"
             "assert tracing.context_from('00-' + '1'*32 + '-' + '2'*16 + '-01') is None\n"
@@ -540,7 +540,7 @@ def test_tracing_off_imports_nothing():
 def test_traceparent_persisted_and_continued_by_worker(pg, artifacts):
     from fastapi.testclient import TestClient
     from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
-    from breakwater import api
+    from breakwater.core import api
 
     api_spans, worker_spans = InMemorySpanExporter(), InMemorySpanExporter()
     tracing.setup("test-api", exporter=api_spans)

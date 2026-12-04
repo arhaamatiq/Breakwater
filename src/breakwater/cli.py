@@ -1,212 +1,268 @@
-"""breakwater — verifier regression testing for agent benchmarks.
+"""breakwater: verifier testing for agent benchmarks.
 
-  breakwater up                      start Postgres (+ schema) for the queue
+  breakwater benchmarks              list the benchmarks that can be audited here
+  breakwater up                      start Postgres (and the schema) for the queue
   breakwater doctor                  check Docker, Postgres, disk
-  breakwater tasks  DIR|REPO@REF     what this runtime can run, and why not
-  breakwater check  TASK_DIR         oracle + no-op through the real verifier
-  breakwater diff   --repo R --base A --head B [--tasks ...]
-                                     Verifier Trust Diff across two versions
-  breakwater replay RECEIPT          re-run the evidence behind a finding
-  breakwater conform TRIAL... --task-dir D
-                                     agree with official Harbor on recorded trials?
-  breakwater audit  ...              single-version falsification audit
+  breakwater worker                  run a worker against the queue
+
+  breakwater tasks  SOURCE           what this runtime can run, and why not
+  breakwater check  TASK_DIR         reference must pass, no-op must fail
+  breakwater audit  -b NAME ...      audit one version of a benchmark's verifiers
+  breakwater diff   --repo R --base A --head B
+                                     did any verdict change between two verifier versions?
+  breakwater nightly                 scheduled diff: did upstream change, did a verifier regress?
+
+  breakwater runs                    list recorded runs
+  breakwater report [--run latest]   re-render a run's report
+  breakwater replay ID|RECEIPT       re-run the evidence behind a finding
+
   breakwater chaos                   fault-injection demo of the queue
-  breakwater nightly                 scheduled audit: upstream changed? did a verifier regress?
+  breakwater NAME ...                a benchmark's own commands (see `breakwater NAME -h`)
+
+-b / --benchmark selects the adapter. `audit` defaults to the built-in suite,
+`tasks`, `check` and `diff` to harbor.
 """
 from __future__ import annotations
 
 import argparse
 import asyncio
-import contextlib
 import json
 import os
 import shutil
-import subprocess
+import signal
 import sys
-import time
 
-from . import cas
+from . import adapters
+from .audit import runs, session
+from .core import cas
 
 
-def _p(*a):
+def say(*a):
     print(*a, flush=True)
 
 
-# ------------------------------------------------------------------ workers
-
-@contextlib.contextmanager
-def worker_pool(n: int, concurrency: int = 1, prefix: str = "bw"):
-    """Spawn n worker processes (each claims `concurrency` trials at a time).
-    Workers are ordinary queue clients: they can be killed at any point and
-    their leased trials are reaped and re-run elsewhere."""
-    log_dir = os.path.join(cas.BW_HOME, "logs")
-    os.makedirs(log_dir, exist_ok=True)
-    # Benchmark trials hold a worker for minutes (image builds, verifiers), and a
-    # Python thread streaming a large build log can starve the worker's event
-    # loop past a 6 s lease; the ledger keeps that safe, but every missed
-    # heartbeat re-runs a trial. Long leases for long work; the chaos demo
-    # keeps the 6 s default to show fast recovery.
-    env = {"BW_LEASE_SECONDS": "60", "BW_HEARTBEAT_SECONDS": "5", **os.environ,
-           "BW_WORKER_CONCURRENCY": str(concurrency)}
-    stamp = time.strftime("%H%M%S")
-    procs = [subprocess.Popen([sys.executable, "-m", "breakwater.worker", "--id",
-                               f"{prefix}-{stamp}-w{i}", "--concurrency", str(concurrency)],
-                              stdout=open(os.path.join(log_dir, f"{prefix}-{stamp}-w{i}.log"), "w"),
-                              stderr=subprocess.STDOUT, env=env)
-             for i in range(1, n + 1)]
-    try:
-        yield procs
-    finally:
-        for p in procs:
-            if p.poll() is None:
-                p.terminate()
-        for p in procs:
-            with contextlib.suppress(Exception):
-                p.wait(timeout=20)
+def _json_safe(ns) -> dict:
+    return {k: v for k, v in vars(ns).items()
+            if isinstance(v, (str, int, float, bool, list, type(None)))}
 
 
-async def _reaper(pool):
-    from . import db
-    while True:
-        with contextlib.suppress(Exception):
-            await db.reap_expired_leases(pool)
-        await asyncio.sleep(1.0)
+def _interrupt_on_term():
+    """SIGTERM (and SIGINT, even when a background launch left it ignored)
+    unwinds like Ctrl-C, so a stopped audit still stops the workers and
+    tunnels it started."""
+    def interrupt(signum, frame):
+        raise KeyboardInterrupt(f"signal {signum}")
+    signal.signal(signal.SIGTERM, interrupt)
+    signal.signal(signal.SIGINT, interrupt)
 
 
-# ------------------------------------------------------------------ commands
+# ------------------------------------------------------------------ services
 
 def cmd_up(args):
-    from . import setup
-    if args.schema_only:          # Postgres provided elsewhere (CI service, managed DB)
+    from .core import setup
+    if args.schema_only:          # Postgres provided elsewhere (CI service, managed database)
         setup.main()
         return
-    from importlib import resources
-    compose = None
-    with contextlib.suppress(Exception):
-        compose = str(resources.files("breakwater") / "compose.yml")
-    if not compose or not os.path.exists(compose):
-        compose = os.path.join(os.path.dirname(__file__), "..", "..", "docker-compose.yml")
-    services = ["postgres"] + (["minio"] if args.s3 else [])
-    subprocess.run(["docker", "compose", "-f", compose, "-p", "breakwater", "up", "-d",
-                    "--wait", *services], check=True)
+    setup.start_services(["postgres"] + (["minio"] if args.s3 else []))
     setup.main()
 
 
 def cmd_doctor(args):
     ok = True
     try:
-        from .runner import docker_client
+        from .core.runner import docker_client
         info = docker_client().info()
-        _p(f"docker      ok  server {info.get('ServerVersion')}, {info.get('NCPU')} cpus, "
-           f"{info.get('MemTotal', 0) / 2**30:.1f} GiB")
+        say(f"docker      ok  server {info.get('ServerVersion')}, {info.get('NCPU')} cpus, "
+            f"{info.get('MemTotal', 0) / 2**30:.1f} GiB")
     except Exception as e:
         ok = False
-        _p(f"docker      FAIL {e}")
+        say(f"docker      FAIL {e}")
     try:
         import asyncpg
-        from .config import CFG
+        from .core.config import CFG
 
         async def ping():
             c = await asyncpg.connect(CFG.dsn, timeout=5)
             v = await c.fetchval("select version()")
             await c.close()
             return v
-        _p(f"postgres    ok  {asyncio.run(ping())[:40]}")
+        say(f"postgres    ok  {asyncio.run(ping())[:40]}")
     except Exception as e:
         ok = False
-        _p(f"postgres    FAIL {type(e).__name__}: {e}  (run `breakwater up`)")
+        say(f"postgres    FAIL {type(e).__name__}: {e}  (run `breakwater up`)")
     free = shutil.disk_usage(os.path.expanduser("~")).free / 2**30
-    _p(f"disk        {'ok ' if free > 20 else 'LOW'} {free:.0f} GiB free (benchmark images are large)")
-    _p(f"state dir   {cas.BW_HOME}")
+    say(f"disk        {'ok ' if free > 20 else 'LOW'} {free:.0f} GiB free (benchmark images are large)")
+    say(f"state dir   {cas.BW_HOME}")
+    say(f"runs        {runs.root().resolve()}")
     sys.exit(0 if ok else 1)
 
 
-def _source(spec: str, label: str):
-    from .trustdiff.versions import Source
+def cmd_benchmarks(args):
+    if args.check:
+        from .adapters.check import check
+        ids = [t for t in (args.tasks or "").split(",") if t] or None
+        problems = check(adapters.get(args.check), args.source, ids)
+        for p in problems:
+            say(f"  {p}")
+        say(f"{args.check}: " + (f"{len(problems)} problem(s)" if problems else "conforms"))
+        sys.exit(1 if problems else 0)
+    rows = []
+    for name in adapters.names():
+        try:
+            b = adapters.get(name)
+            rows.append({"name": name, "title": b.title, "diff": b.versions is not None,
+                         "commands": sorted(b.commands())})
+        except Exception as e:
+            rows.append({"name": name, "title": f"failed to load: {e}", "diff": False,
+                         "commands": []})
+    if args.json:
+        print(json.dumps(rows, indent=2))
+        return
+    for r in rows:
+        say(f"{r['name']:13} {r['title']}")
+        extra = (["diff"] if r["diff"] else []) + r["commands"]
+        if extra:
+            say(f"{'':13} also: {', '.join(extra)}")
+
+
+# ------------------------------------------------------------------ tasks
+
+def _source(spec: str, label: str, fmt):
+    from .audit.diff.versions import Source
     if "@" in spec and not os.path.isdir(spec):
         repo, ref = spec.rsplit("@", 1)
-        return Source(label, repo=repo, ref=ref)
-    return Source(label, tasks_dir=spec)
+        return Source(label, fmt=fmt, repo=repo, ref=ref)
+    return Source(label, fmt=fmt, tasks_dir=spec)
+
+
+def _diff_format(bench):
+    if bench.versions is None:
+        sys.exit(f"{bench.name} has no versioned task format, so it cannot be diffed "
+                 f"(it would need Benchmark.versions; see audit/diff/format.py)")
+    return bench.versions
 
 
 def cmd_tasks(args):
-    from .adapters.harbor_task import unsupported_reason
-    src = _source(args.source, "tasks")
+    bench = adapters.get(args.benchmark)
     rows, tally = [], {}
-    for t in src.list_tasks():
-        v = src.version(t)
-        s = v.spec
-        why = unsupported_reason(s)
-        cat = why[0] if why else "supported"
-        tally[cat] = tally.get(cat, 0) + 1
-        rows.append({"task": t, "status": cat, "detail": why[1] if why else "",
-                     "verifier": s.digests["verifier"][:12], "version": s.version,
-                     "network": [s.agent_env.network, s.verifier_env.network if s.verifier_env else None]})
+    if bench.versions is not None:
+        fmt = bench.versions
+        src = _source(args.source, "tasks", fmt)
+        for t in src.list_tasks():
+            s = src.version(t).spec
+            why = fmt.unsupported(s)
+            cat = why[0] if why else "supported"
+            tally[cat] = tally.get(cat, 0) + 1
+            rows.append({"task": t, "status": cat, "detail": why[1] if why else "",
+                         "verifier": s.digests["verifier"][:12], "version": s.version,
+                         "network": [s.agent_env.network,
+                                     s.verifier_env.network if s.verifier_env else None]})
+    else:
+        tasks = bench.load(args.source)
+        skipped = bench.skipped()
+        rows = ([{"task": t, "status": "supported", "detail": ""} for t in sorted(tasks)]
+                + [{"task": t, "status": "skipped", "detail": why}
+                   for t, why in sorted(skipped.items())])
+        tally = {"supported": len(tasks), "skipped": len(skipped)}
     if args.json:
-        print(json.dumps({"tasks": rows, "tally": tally}, indent=2))
+        print(json.dumps({"benchmark": bench.name, "tasks": rows, "tally": tally}, indent=2))
         return
     for r in rows:
-        _p(f"{r['task']:34} {r['status']:16} {r['detail'][:70]}")
-    _p("\n" + "  ".join(f"{k}: {v}" for k, v in sorted(tally.items())))
+        say(f"{r['task']:34} {r['status']:16} {r['detail'][:70]}")
+    say("\n" + "  ".join(f"{k}: {v}" for k, v in sorted(tally.items())))
 
 
 def cmd_check(args):
-    """Oracle and no-op of one task through the real verifier, no queue."""
-    from .adapters import harbor
+    """Reference and no-op of one task through the real verifier, no queue."""
+    from .core.runner import run_trial
+    bench = adapters.get(args.benchmark)
     d = os.path.abspath(args.task_dir)
-    tasks = harbor.load(os.path.dirname(d), [os.path.basename(d)])
+    tasks = bench.load(os.path.dirname(d), [os.path.basename(d)])
     if not tasks:
-        sys.exit(f"cannot run {d}: {harbor.LAST_LOAD_REPORT.get('skipped')}")
-    task = next(iter(tasks.values()))
+        sys.exit(f"cannot run {d}: {bench.skipped() or 'no task found'}")
+    tid, task = next(iter(tasks.items()))
     bad = 0
     for sol, want in (("oracle", "pass"), ("noop", "fail")):
         for k in range(args.repeats):
-            r = harbor.RUNTIME.run_trial({"trial_id": f"check/{sol}/{k}", "experiment_id": "check",
-                                          "task_id": os.path.basename(d), "attempts": 1,
-                                          "spec": {"mode": "full", "solution": sol}}, task)
+            r = run_trial({"trial_id": f"check/{sol}/{k}", "experiment_id": "check",
+                           "task_id": tid, "attempts": 1,
+                           "spec": {"mode": "full", "solution": sol, "task_blob": task}})
             dd = r["detail"]
             ok = r["outcome"] == want
             bad += not ok
-            _p(f"{sol:6} #{k}: {r['outcome']:5} reward={dd.get('primary_reward')} "
-               f"({dd.get('reward_source')}) verify {dd.get('verifier_wall_s')}s "
-               f"{'' if ok else '<-- expected ' + want}")
+            extra = "".join(f" {label}={dd[key]}" for key, label in
+                            (("primary_reward", "reward"), ("reward_source", "from"),
+                             ("verifier_wall_s", "verify_s")) if dd.get(key) is not None)
+            say(f"{sol:6} #{k}: {r['outcome']:5}{extra}{'' if ok else '  <-- expected ' + want}")
     sys.exit(1 if bad else 0)
 
 
+# ------------------------------------------------------------------ audit
+
+def cmd_audit(args):
+    _interrupt_on_term()
+    bench = adapters.get(args.benchmark)
+    run = runs.Run.create(bench.name, args.run_id or bench.default_run_id, args.out,
+                          method="audit", args=_json_safe(args), log=say)
+    workers = bench.default_workers if args.workers is None else args.workers
+    concurrency = args.concurrency or bench.worker_concurrency
+
+    async def go():
+        try:
+            await bench.prepare(run)
+            async with session.start(workers=workers, concurrency=concurrency,
+                                     prefix=f"audit-{bench.name}") as pool:
+                run.pool = pool
+                await bench.audit(run)
+        finally:
+            run.pool = None
+            await bench.finish(run)
+
+    asyncio.run(go())
+    run.save(finished=True)
+    path = bench.report(run)
+    say(f"\nreport   -> {path}\nfindings -> {run.dir / runs.FINDINGS_FILE} ({len(run.findings)})")
+    worst = [f for f in run.findings if f["severity"] in ("CRITICAL", "HIGH")]
+    sys.exit(2 if (worst and args.fail_on_high) else 0)
+
+
+# ------------------------------------------------------------------ diff
+
 def _fixtures(specs: list[str]) -> list:
-    """TASK:NAME:EXPECT:PATCH_FILE -> (task, name, expect|None, patch text)."""
+    """TASK:NAME:EXPECT:PATCH_FILE -> (task, name, expect or None, patch text)."""
     out = []
     for s in specs:
         task, name, expect, path = s.split(":", 3)
-        out.append((task, name, None if expect in ("", "unknown") else expect,
-                    open(path).read()))
+        with open(path) as f:
+            out.append((task, name, None if expect in ("", "unknown") else expect, f.read()))
     return out
 
 
 def cmd_diff(args):
-    from . import db
-    from .trustdiff import engine, report
-    from .trustdiff.versions import changed_verifiers
+    _interrupt_on_term()
+    from .audit.diff import engine, report
+    from .audit.diff.versions import changed_verifiers
 
+    bench = adapters.get(args.benchmark)
+    fmt = _diff_format(bench)
     if args.repo:
-        base = _source(f"{args.repo}@{args.base}", "base")
-        head = _source(f"{args.repo}@{args.head}", "head")
+        base = _source(f"{args.repo}@{args.base}", "base", fmt)
+        head = _source(f"{args.repo}@{args.head}", "head", fmt)
     else:
-        base, head = _source(args.base, "base"), _source(args.head, "head")
+        base, head = _source(args.base, "base", fmt), _source(args.head, "head", fmt)
     tasks = [t for t in (args.tasks or "").split(",") if t]
     if not tasks:
         tasks = changed_verifiers(base, head)
-        _p(f"[diff] {len(tasks)} task(s) with a changed verifier")
+        say(f"[diff] {len(tasks)} task(s) with a changed verifier")
     if args.exclude:
         tasks = [t for t in tasks if t not in set(args.exclude.split(","))]
     if not args.keep_unsupported:
-        from .adapters.harbor_task import unsupported_reason
         keep = []
         for t in tasks:
             bv, hv = base.version(t), head.version(t)
-            why = (bv and unsupported_reason(bv.spec)) or (hv and unsupported_reason(hv.spec))
+            why = (bv and fmt.unsupported(bv.spec)) or (hv and fmt.unsupported(hv.spec))
             if why:
-                _p(f"[diff] skip {t}: {why[0]} — {why[1]}")
+                say(f"[diff] skip {t}: {why[0]}: {why[1]}")
             else:
                 keep.append(t)
         tasks = keep
@@ -222,182 +278,151 @@ def cmd_diff(args):
         imports=[tuple(x.split(":", 1)) for x in args.import_trials],
         bundles=[(t, n, None if e in ("", "unknown") else e, p) for t, n, e, p in
                  (x.split(":", 3) for x in args.bundle)])
-    out = args.out or os.path.join("reports", "trustdiff", time.strftime("%Y%m%d-%H%M%S"))
-    os.makedirs(out, exist_ok=True)
+    run = runs.Run.create(bench.name, args.run_id, args.out, method="diff",
+                          args=_json_safe(args), log=say)
 
-    async def main():
-        pool = await db.make_pool(max_size=10)
-        reaper = asyncio.create_task(_reaper(pool))
-        try:
+    async def go():
+        # --workers 0: submit to the queue and let a fleet that is already
+        # running (another diff's workers, `breakwater worker` on any host) do the work
+        async with session.start(workers=args.workers, concurrency=args.concurrency,
+                                 prefix="diff") as pool:
             return await engine.run_diff(pool, base, head, tasks, cfg, parallel=args.parallel,
-                                         log=_p)
-        finally:
-            reaper.cancel()
-            await pool.close()
+                                         log=say)
 
-    # --workers 0: submit to the shared queue and let an existing fleet
-    # (other diffs' workers, `python -m breakwater.worker` on any host) run it
-    with (worker_pool(args.workers, args.concurrency, "diff") if args.workers
-          else contextlib.nullcontext()):
-        result = asyncio.run(main())
-    meta = report.export(result, out)
-    _p(f"\nreport  -> {out}/REPORT.md\nresults -> {out}/trustdiff.json\n"
-       f"receipts: {len(meta['receipts'])} in {out}/receipts/")
+    result = asyncio.run(go())
+    run.pin(base=base.commit or base.tasks_dir, head=head.commit or head.tasks_dir)
+    meta = report.export(result, str(run.dir), run=run)
+    run.save(finished=True)
+    say(f"\nreport  -> {run.dir}/{runs.REPORT_FILE}\nresults -> {run.dir}/{report.RESULT_FILE}\n"
+        f"receipts: {len(meta['receipts'])} in {run.dir}/{runs.RECEIPTS_DIR}/")
     worst = [b for t in result["tasks"] for b in t.get("bundles", [])
              if b["severity"] in ("CRITICAL", "HIGH")]
     sys.exit(2 if (worst and args.fail_on_high) else 0)
 
 
+# ------------------------------------------------------------------ runs, report, replay
+
+def cmd_runs(args):
+    known = runs.list_runs(args.benchmark)
+    if args.json:
+        print(json.dumps(known, indent=2, default=str))
+        return
+    if not known:
+        say(f"no runs under {runs.root()}")
+    for m in known:
+        say(f"{m['benchmark']:12} {m['run_id']:22} {m.get('method', 'audit'):6} "
+            f"{m.get('findings', 0):4} finding(s)  {m.get('finished') or 'unfinished':26} {m['dir']}")
+
+
 def cmd_report(args):
-    """Re-classify and re-render a saved Trust Diff (e.g. after the rules improve)."""
-    from .trustdiff import engine, report
-    path = os.path.join(args.run_dir, "trustdiff.json")
-    result = json.load(open(path))
-    from .trustdiff import stats
-    for t in result["tasks"]:
-        for b in t.get("bundles", []):
-            b["class"], b["severity"] = engine._transition(b["expect"], b["base"]["state"],
-                                                           b["head"]["state"])
-            if b["meta"].get("version") in ("base", "head"):
-                own = b["base" if b["meta"]["version"] == "base" else "head"]["state"]
-                b["class"], b["severity"] = (("reference_changed", "INFO") if own == "PASS"
-                                             else ("reference_rejected", "HIGH"))
-            p, cat = 1.0, None
-            for c in ("pass", "fail", "error"):
-                x, y = b["base"], b["head"]
-                pc = stats.fisher_exact(x[c], x["n"] - x[c], y[c], y["n"] - y[c])
-                if x["n"] and y["n"] and pc < p:
-                    p, cat = pc, c
-            b["fisher_p"], b["fisher_outcome"] = p, cat
-    meta = report.export(result, args.run_dir)
-    _p(f"re-rendered {args.run_dir}/REPORT.md ({len(meta['receipts'])} receipts)")
+    from .audit.diff import report as diff_report
+    ref = args.run_dir or args.run
+    if os.path.isdir(ref) and not os.path.exists(os.path.join(ref, runs.RUN_FILE)):
+        if diff_report.has_result(ref):      # a diff directory from before run.json existed
+            n = diff_report.rerender(ref)
+            say(f"re-rendered {ref}/{runs.REPORT_FILE} ({n} receipts)")
+            return
+        sys.exit(f"{ref} is not a run directory")
+    run = runs.Run.load(runs.resolve(ref, args.benchmark))
+    run.log = say
+    if run.method == "diff":
+        n = diff_report.rerender(str(run.dir), run=run)
+        run.save()
+        say(f"re-rendered {run.dir}/{runs.REPORT_FILE} ({n} receipts)")
+        return
+    say(f"report -> {adapters.get(run.benchmark).report(run)}")
 
 
 def cmd_replay(args):
-    rec = json.load(open(args.receipt))
-    if rec.get("kind") != "trustdiff":
-        from .tester.receipts import replay
-        sys.exit(0 if replay(args.receipt) else 1)
-    from .adapters import harbor
-    from .bundle import Bundle
-    from .adapters.harbor_task import artifact_paths, parse_task
-    from .trustdiff.versions import Source
-    rdir = os.path.dirname(os.path.dirname(os.path.abspath(args.receipt)))
-    raw = open(os.path.join(rdir, rec["bundle"]["file"]), "rb").read()
-    if cas.put(raw) != rec["bundle"]["digest"]:
-        sys.exit("bundle file does not match the receipt digest")
-    _p(f"receipt: {rec['task']} [{rec['class']}] {rec['label']} — {rec['claim']}")
-    n = args.n or rec["replay"]["n"]
-    ok_all = True
-    for label in ("base", "head"):
-        v = rec["versions"][label]
-        path = v.get("path")
-        if not (path and os.path.isfile(os.path.join(path, "task.toml"))):
-            if not args.repo:
-                sys.exit(f"task version {label}@{v['commit']} not cached; pass --repo <clone of {v['repo']}>")
-            path = Source(label, repo=args.repo, ref=v["commit"]).version(rec["task"]).path
-        spec = parse_task(path)
-        if spec.digests["verifier"] != v["verifier_digest"]:
-            sys.exit(f"{label}: verifier digest mismatch — not the version in the receipt")
-        task = harbor.task_dict(spec)
-        bundle = Bundle.from_tar(raw, artifact_paths(spec))
-        outs = []
-        for k in range(n):
-            vr = harbor.RUNTIME.verify(spec, bundle, {}, {}, None, {})
-            outs.append(vr["outcome"])
-        want = rec["replay"]["expect"][label]
-        state = ("PASS" if all(o == "pass" for o in outs) else "FAIL" if all(o == "fail" for o in outs)
-                 else "ERROR" if all(o == "error" for o in outs) else "MIXED")
-        ok = state == want or (want == "MIXED" and len(set(outs)) > 1)
-        ok_all &= ok
-        _p(f"  {label:4} @{(v.get('commit') or '')[:10]} {outs} -> {state} "
-           f"(recorded {want}) {'REPRODUCED' if ok else 'DID NOT REPRODUCE'}")
-        del task
-    _p(f"  => {'CONFIRMED' if ok_all else 'NOT CONFIRMED'}")
-    sys.exit(0 if ok_all else 1)
+    path = runs.find_receipt(args.receipt)
+    with open(path) as f:
+        rec = json.load(f)
+    name = rec.get("benchmark") or ("harbor" if rec.get("kind") == "trustdiff" else None)
+    if name is None:
+        from .audit.receipts import replay
+        ok = replay(str(path), say)
+    else:
+        ok = adapters.get(name).replay(rec, str(path), n=args.n, repo=args.repo, log=say)
+    sys.exit(0 if ok else 1)
 
 
-def cmd_conform(args):
-    """Differential conformance against the official harness: for each recorded
-    Harbor trial, re-verify the exact artifact bytes with Breakwater's runtime
-    and compare the reward (and per-check verdicts) Harbor recorded."""
-    from .adapters import harbor
-    from .adapters.harbor_task import artifact_paths, parse_task
-    from .bundle import from_harbor_trial
-    spec = parse_task(args.task_dir)
-    rows, mismatches = [], 0
-    for tdir in args.trials:
-        res = json.load(open(os.path.join(tdir, "result.json")))
-        h_rewards = (res.get("verifier_result") or {}).get("rewards")
-        h_pr = harbor.primary_reward(h_rewards or {})
-        if h_pr is None:
-            exc = (res.get("exception_info") or {}).get("exception_type")
-            rows.append({"trial": os.path.basename(tdir.rstrip("/")), "harbor_reward": None,
-                         "harbor_exception": exc, "agree": None})
-            _p(f"{os.path.basename(tdir.rstrip('/'))[:40]:40} harbor recorded no reward "
-               f"({exc}); not comparable")
-            continue
-        h_checks = {}
-        ctrf = os.path.join(tdir, "verifier", "ctrf.json")
-        if os.path.exists(ctrf):
-            for t in json.load(open(ctrf)).get("results", {}).get("tests", []):
-                h_checks[t.get("name", "").split("::")[-1]] = t.get("status") == "passed"
-        bundle = from_harbor_trial(tdir, artifact_paths(spec))
-        for k in range(args.n):
-            v = harbor.RUNTIME.verify(spec, bundle, {}, {}, None, {})
-            b_checks = {c["name"].split("::")[-1]: c["status"] == "passed" for c in v["checks"]}
-            diff = sorted(n for n in set(h_checks) | set(b_checks) if h_checks.get(n) != b_checks.get(n))
-            same = (v["primary_reward"] == h_pr) and not diff
-            mismatches += not same
-            row = {"trial": os.path.basename(tdir.rstrip("/")), "bundle": bundle.digest,
-                   "harbor_reward": h_pr, "breakwater_reward": v["primary_reward"],
-                   "breakwater_outcome": v["outcome"], "checks_compared": len(set(h_checks) | set(b_checks)),
-                   "check_mismatches": diff, "agree": same}
-            rows.append(row)
-            _p(f"{row['trial'][:40]:40} harbor={h_pr} breakwater={v['primary_reward']} "
-               f"checks={row['checks_compared']} {'AGREE' if same else 'MISMATCH ' + str(diff[:5])}")
-    if args.json:
-        with open(args.json, "w") as f:
-            json.dump({"task": spec.name, "verifier_digest": spec.digests["verifier"],
-                       "rows": rows}, f, indent=2)
-    scored = [r for r in rows if r["agree"] is not None]
-    _p(f"{len(scored) - mismatches}/{len(scored)} verifications agree with Harbor"
-       f" ({len(rows) - len(scored)} Harbor trials unscored)")
-    sys.exit(1 if mismatches else 0)
+# ------------------------------------------------------------------ parser
+
+def _peek(argv: list[str], default: str) -> str:
+    """The value of -b/--benchmark, read before the real parse so the chosen
+    benchmark can add its own flags."""
+    for i, a in enumerate(argv):
+        if a in ("-b", "--benchmark") and i + 1 < len(argv):
+            return argv[i + 1]
+        if a.startswith("--benchmark="):
+            return a.split("=", 1)[1]
+    return default
 
 
-def cmd_audit(args, rest):
-    sys.argv = ["breakwater audit", "audit", *rest]
-    from .tester.__main__ import main
-    main()
+def _bench_arg(p, default: str):
+    p.add_argument("-b", "--benchmark", default=default,
+                   help=f"benchmark adapter (default: {default})")
 
 
-def cmd_chaos(args, rest):
-    sys.argv = ["breakwater chaos", *rest]
-    from .demo import main
-    main()
-
-
-def main(argv=None):
+def build_parser(argv: list[str]) -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="breakwater", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    b = sub.add_parser("benchmarks", help="list benchmark adapters")
+    b.add_argument("--json", action="store_true")
+    b.add_argument("--check", metavar="NAME", help="check an adapter against the contract")
+    b.add_argument("--source", help="with --check: tasks to load")
+    b.add_argument("--tasks", help="with --check: comma-separated task ids")
+    b.set_defaults(func=cmd_benchmarks)
+
     u = sub.add_parser("up", help="start Postgres and apply the schema")
     u.add_argument("--s3", action="store_true", help="also start MinIO")
     u.add_argument("--schema-only", action="store_true",
                    help="only apply the schema to BW_DSN (no containers)")
-    sub.add_parser("doctor", help="check the local environment")
-    t = sub.add_parser("tasks", help="list tasks and runtime support")
-    t.add_argument("source", help="tasks dir, or REPO@REF")
+    u.set_defaults(func=cmd_up)
+    sub.add_parser("doctor", help="check the local environment").set_defaults(func=cmd_doctor)
+    sub.add_parser("worker", help="run a worker (see `worker -h`)", add_help=False)
+
+    t = sub.add_parser("tasks", help="list tasks and whether this runtime can run them")
+    t.add_argument("source", help="tasks directory, or REPO@REF")
+    _bench_arg(t, "harbor")
     t.add_argument("--json", action="store_true")
-    c = sub.add_parser("check", help="oracle + no-op of one task")
+    t.set_defaults(func=cmd_tasks)
+
+    c = sub.add_parser("check", help="reference and no-op of one task through its verifier")
     c.add_argument("task_dir")
+    _bench_arg(c, "harbor")
     c.add_argument("--repeats", type=int, default=1)
-    d = sub.add_parser("diff", help="Verifier Trust Diff between two task versions")
-    d.add_argument("--repo", help="git repo containing tasks/ (then --base/--head are refs)")
+    c.set_defaults(func=cmd_check)
+
+    a = sub.add_parser("audit", help="audit one version of a benchmark's verifiers")
+    _bench_arg(a, "builtin")
+    bench = adapters.get(_peek(argv, "builtin")) if argv[:1] == ["audit"] else None
+    a.add_argument("--source", help=bench.source_help if bench else "where the tasks are")
+    a.add_argument("--tasks", help="comma-separated task ids (default: all)")
+    a.add_argument("--limit", type=int, help="audit at most N tasks")
+    a.add_argument("--plant", action="append", default=[], metavar="TASK:KIND",
+                   help="also audit a copy of TASK with a planted flaw (weak or flaky), to "
+                        "check the audit catches it")
+    a.add_argument("--run-id", help="name of the run (default: a timestamp)")
+    a.add_argument("--out", help="run directory (default: $BW_RUNS/BENCHMARK/RUN_ID)")
+    a.add_argument("--workers", type=int, default=None,
+                   help="local worker processes to start (0: use a fleet that is already running)")
+    a.add_argument("--concurrency", type=int, default=None, help="trials per worker")
+    a.add_argument("--parallel", type=int, default=3, help="tasks audited at once")
+    a.add_argument("--fail-on-high", action="store_true", help="exit 2 on CRITICAL/HIGH (CI)")
+    if bench:
+        bench.configure(a)
+    a.set_defaults(func=cmd_audit)
+
+    d = sub.add_parser("diff", help="compare two verifier versions on the same outputs")
+    _bench_arg(d, "harbor")
+    d.add_argument("--repo", help="git repo containing the tasks (then --base/--head are refs)")
     d.add_argument("--base", required=True)
     d.add_argument("--head", required=True)
-    d.add_argument("--tasks", help="comma-separated task names (default: every task whose verifier changed)")
+    d.add_argument("--tasks",
+                   help="comma-separated task names (default: every task whose verifier changed)")
     d.add_argument("--exclude")
     d.add_argument("--repeats", type=int, default=2)
     d.add_argument("--max-repeats", type=int, default=5)
@@ -419,8 +444,8 @@ def main(argv=None):
     d.add_argument("--bundle", action="append", default=[], metavar="TASK:LABEL:EXPECT:TAR",
                    help="a saved bundle tar (e.g. from a report's bundles/) to judge")
     d.add_argument("--import", dest="import_trials", action="append", default=[],
-                   metavar="TASK:DIR", help="recorded Harbor trial dir(s) to judge with both "
-                   "versions (e.g. from `harbor trial download`); expected = recorded reward")
+                   metavar="TASK:DIR", help="recorded trial dir(s) of the official harness to "
+                   "judge with both versions; expected = the recorded reward")
     d.add_argument("--network", choices=["on", "off"], default=None,
                    help="override the task's network policy for every container")
     d.add_argument("--solve-from", choices=["base", "head"], default="base")
@@ -429,41 +454,70 @@ def main(argv=None):
                                       "(tasks with x86-64-only binaries on an arm64 host)")
     d.add_argument("--id-scheme", choices=["v2", "legacy"], default="v2",
                    help="legacy: rebuild a report from cells of a pre-hb2 run")
-    d.add_argument("--epoch", help="namespace for verify cells: re-measure instead of reusing "
-                                   "cached verdicts (timing studies)")
+    d.add_argument("--epoch", help="namespace for verify cells: measure again instead of reusing "
+                                   "stored verdicts (timing studies)")
     d.add_argument("--workers", type=int, default=3,
-                   help="worker processes to spawn (0 = use an already-running fleet)")
+                   help="worker processes to start (0: use a fleet that is already running)")
     d.add_argument("--concurrency", type=int, default=1)
-    d.add_argument("--parallel", type=int, default=3, help="tasks diffed concurrently")
+    d.add_argument("--parallel", type=int, default=3, help="tasks diffed at once")
     d.add_argument("--keep-unsupported", action="store_true")
     d.add_argument("--prune-images", action="store_true",
                    help="remove each task's images when its diff finishes (saves disk)")
     d.add_argument("--fail-on-high", action="store_true", help="exit 2 on CRITICAL/HIGH (CI)")
-    d.add_argument("--out")
-    rp = sub.add_parser("report", help="re-classify and re-render a saved Trust Diff")
-    rp.add_argument("run_dir")
-    r = sub.add_parser("replay", help="re-run a receipt")
-    r.add_argument("receipt")
+    d.add_argument("--run-id", help="name of the run (default: a timestamp)")
+    d.add_argument("--out", help="run directory (default: $BW_RUNS/BENCHMARK/RUN_ID)")
+    d.set_defaults(func=cmd_diff)
+
+    ls = sub.add_parser("runs", help="list recorded runs")
+    ls.add_argument("-b", "--benchmark")
+    ls.add_argument("--json", action="store_true")
+    ls.set_defaults(func=cmd_runs)
+
+    rp = sub.add_parser("report", help="re-render a run's report from what is stored")
+    rp.add_argument("run_dir", nargs="?", help="a run directory (same as --run DIR)")
+    rp.add_argument("--run", default="latest", help="latest (default), a run id, or a directory")
+    rp.add_argument("-b", "--benchmark")
+    rp.set_defaults(func=cmd_report)
+
+    r = sub.add_parser("replay", help="re-run the evidence behind a finding")
+    r.add_argument("receipt", help="finding id (a unique prefix is enough) or receipt file")
     r.add_argument("--repo", help="local clone of the benchmark repo")
     r.add_argument("-n", type=int, default=None)
-    cf = sub.add_parser("conform", help="re-verify recorded Harbor trials; compare rewards")
-    cf.add_argument("trials", nargs="+", help="Harbor trial directories (harbor run / download)")
-    cf.add_argument("--task-dir", required=True, help="the task version Harbor verified with")
-    cf.add_argument("-n", type=int, default=1)
-    cf.add_argument("--json")
-    sub.add_parser("audit", help="single-version falsification audit (see `audit -h`)",
-                   add_help=False)
-    sub.add_parser("chaos", help="fault-injection demo of the queue", add_help=False)
-    from . import nightly
-    nightly.add_parser(sub)
+    r.set_defaults(func=cmd_replay)
 
+    sub.add_parser("chaos", help="fault-injection demo of the queue", add_help=False)
+    from .audit import nightly
+    n = nightly.add_parser(sub)
+    _bench_arg(n, "harbor")
+    n.set_defaults(func=lambda a: nightly.cmd_nightly(
+        a, fmt=_diff_format(adapters.get(a.benchmark))))
+
+    # a benchmark's own commands: `breakwater NAME COMMAND ...`
+    if argv[:1] and argv[0] in adapters.names():
+        own_bench = adapters.get(argv[0])
+        own = sub.add_parser(own_bench.name, help=own_bench.title).add_subparsers(
+            dest="subcmd", required=True)
+        for cmd, (help_, add_arguments, handler) in own_bench.commands().items():
+            p = own.add_parser(cmd, help=help_)
+            add_arguments(p)
+            p.set_defaults(func=handler)
+    return ap
+
+
+def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    if argv and argv[0] in ("audit", "chaos"):
-        return {"audit": cmd_audit, "chaos": cmd_chaos}[argv[0]](None, argv[1:])
-    args = ap.parse_args(argv)
-    return {"up": cmd_up, "doctor": cmd_doctor, "tasks": cmd_tasks, "check": cmd_check,
-            "diff": cmd_diff, "replay": cmd_replay, "conform": cmd_conform,
-            "report": cmd_report, "nightly": nightly.cmd_nightly}[args.cmd](args)
+    if argv[:1] == ["worker"]:        # these two parse their own arguments
+        from .core import worker
+        return worker.cli(argv[1:], prog="breakwater worker")
+    if argv[:1] == ["chaos"]:
+        from . import chaos
+        sys.argv = ["breakwater chaos", *argv[1:]]
+        return chaos.main()
+    args = build_parser(argv).parse_args(argv)
+    try:
+        return args.func(args)
+    except KeyboardInterrupt:
+        sys.exit(130)
 
 
 if __name__ == "__main__":

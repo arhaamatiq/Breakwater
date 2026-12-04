@@ -193,7 +193,7 @@ EOF
     kc patch storageclass gp2 -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"false"}}}' >/dev/null
   fi
 
-  # Secret breakwater-db / key dsn (deploy/CONTRACT.md). The DSN is read from Terraform and handed to
+  # Secret breakwater-db / key dsn (deploy/contract.md). The DSN is read from Terraform and handed to
   # kubectl through a 0600 temp file, so the RDS password never appears in argv or in Helm values.
   tf_out db_dsn >"$GEN_DIR/dsn" || die "terraform output db_dsn failed"
   for ns in breakwater argo; do

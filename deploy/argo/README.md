@@ -1,14 +1,14 @@
 # Nightly benchmark audit on Argo Workflows
 
 Every night at 03:00 UTC a `CronWorkflow` checks whether upstream Terminal-Bench moved since
-the last audit. If it did, it runs a Verifier Trust Diff (`breakwater diff`'s engine) on up to
+the last audit. If it did, it runs a verifier diff (`breakwater diff`'s engine) on up to
 five changed tasks between the last audited commit and the new one, compares the result with the
 previous night, and publishes a Markdown + JSON report. If nothing changed it publishes a
 "no change" report and stops. How the logic works: [docs/nightly-audits.md](../../docs/nightly-audits.md).
 
 | file | what |
 |---|---|
-| `nightly-audit.yaml` | `WorkflowTemplate breakwater-nightly-audit` (steps `detect` → `audit` → `report`) and `CronWorkflow breakwater-nightly-audit` (`0 3 * * *`, UTC) |
+| `nightly-audit.yaml` | `WorkflowTemplate breakwater-nightly-audit` (steps `detect` -> `audit` -> `report`) and `CronWorkflow breakwater-nightly-audit` (`0 3 * * *`, UTC) |
 | `rbac.yaml` | `ServiceAccount breakwater-argo`, `Role`, `RoleBinding` in namespace `breakwater` |
 | `network-policy.yaml` | denies all ingress to audit pods (the Docker sidecar's API is unauthenticated) |
 
@@ -19,7 +19,7 @@ previous night, and publishes a Markdown + JSON report. If nothing changed it pu
 - The Breakwater release in `breakwater`: Secret `breakwater-db` (key `dsn`), the schema applied,
   the artifact bucket created, and for MinIO the Secret `breakwater-s3` (keys `accessKey`,
   `secretKey`). `deploy/helm/breakwater` provides all of them.
-- **The image must contain `git`.** `breakwater nightly` shells out to it (`ls-remote`, partial
+- The image must contain `git`. `breakwater nightly` shells out to it (`ls-remote`, partial
   clone, `archive`). The slim Python base image does not ship it: add
   `apt-get install -y --no-install-recommends git` to the runtime stage of the `Dockerfile`.
 - A namespace that admits one privileged container: the audit step runs `docker:dind`
@@ -92,7 +92,7 @@ nightly/latest-audit.md              newest night that actually audited somethin
 nightly/state.json                   last audited SHA; written last, only after a good night
 nightly/<date>-<head12>/report.md    the night's report (and report.json)
 nightly/<date>-<head12>/detect.json  what was found and chosen (hand-off between the steps)
-nightly/<date>-<head12>/trustdiff/   REPORT.md, trustdiff.json, receipts/, bundles/
+nightly/<date>-<head12>/trustdiff/   report.md, trustdiff.json, receipts/, bundles/
 ```
 
 Read them on the local kind cluster (MinIO):
@@ -128,6 +128,9 @@ The pods of a failed run are kept (`podGC: OnWorkflowSuccess`) for `argo logs` a
 
 ## Limits
 
+- The workflow's three `breakwater nightly` command lines parse against the
+  current CLI, but no night has run since the package was reorganised on
+  2026-12-03.
 - Tasks beyond `max-tasks` are listed in the report as not audited, and the state still moves
   past them. The report prints the `breakwater diff` command for the dropped ones.
 - One audit pod, two local workers: it is a nightly batch, not a fleet job. The queue workers

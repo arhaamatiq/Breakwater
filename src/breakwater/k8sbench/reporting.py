@@ -1,4 +1,4 @@
-"""reports/k8s/<run-id>/{report.json,report.md}.
+"""runs/queue/<run-id>/{report.json,report.md}.
 
 report.json is the record; report.md is rendered from it and shows measured
 values only (counts, seconds, rates) next to the environment that produced
@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import os
 import platform
 import subprocess
 import sys
@@ -42,9 +41,8 @@ def git_info() -> dict:
 
 
 def harness_info(argv: list[str] | None = None) -> dict:
-    return {"python": sys.version.split()[0], "host": platform.node(),
-            "platform": platform.platform(), "argv": argv if argv is not None else sys.argv,
-            "cwd": os.getcwd()}
+    return {"python": sys.version.split()[0], "platform": platform.platform(),
+            "argv": argv if argv is not None else sys.argv}
 
 
 # ---------------------------------------------------------------- writers
@@ -72,7 +70,7 @@ def _fmt(v, digits=3):
     if v is None:
         return "-"
     if isinstance(v, bool):
-        return "yes" if v else "NO"
+        return "yes" if v else "no"
     if isinstance(v, float):
         return f"{v:.{digits}f}"
     return str(v)
@@ -148,7 +146,7 @@ def render_campaign_md(r: dict) -> str:
              f"Executions per trial: `{json.dumps(acc.get('executions_per_trial'))}`\n"]
     inv = a.get("invariants") or {}
     for exp, v in inv.items():
-        lines.append(f"Safety invariants (`breakwater.report.verify_invariants`, `{exp}`): "
+        lines.append(f"Safety invariants (`breakwater.core.invariants.verify_invariants`, `{exp}`): "
                      f"violations = `{json.dumps(v.get('violations'))}`, "
                      f"ok = {_fmt(v.get('ok'))}\n")
     lines += ["## Faults\n",

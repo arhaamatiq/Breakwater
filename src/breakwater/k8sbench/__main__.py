@@ -13,11 +13,10 @@ import random
 import sys
 from pathlib import Path
 
-from ..config import CFG
+from ..core.config import CFG
 from . import events
 from .backends import AwsBackend, KindBackend, LocalBackend, WORKER_SELECTOR
-from .campaign import (CampaignConfig, analyze_run, build_schedule, log, new_run_id, parse_mix,
-                       run_campaign)
+from .campaign import (CampaignConfig, analyze_run, build_schedule, log, new_run_id, parse_mix, run_campaign)
 from .faults import DEFAULT_PARAMS, FAULT_TYPES, make_injector
 from .reporting import harness_info, iso, utcnow, write_report
 from .scaling import ScaleConfig, run_scaling
@@ -172,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
         backend_args(p)
         p.add_argument("--run-id")
         p.add_argument("--out-dir", help="default: <reports-root>/<run-id>")
-        p.add_argument("--reports-root", default="reports/k8s")
+        p.add_argument("--reports-root", default="runs/queue")
         p.add_argument("--seed", type=int, default=0)
 
     c = sub.add_parser("campaign", help="submit N trials, inject faults, account for all")

@@ -53,7 +53,7 @@ spec:
         - name: worker
           image: {{ include "bw.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          command: ["python", "-m", "breakwater.worker", "--id", "$(POD_NAME)"]
+          command: ["python", "-m", "breakwater.core.worker", "--id", "$(POD_NAME)"]
           ports:
             - {name: metrics, containerPort: {{ .Values.config.metricsPort }}, protocol: TCP}
           env:

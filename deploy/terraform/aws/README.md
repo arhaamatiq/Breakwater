@@ -21,7 +21,7 @@ credential helper are never touched.
 
 | Piece | Details |
 |---|---|
-| VPC | 2-3 AZs (those that offer the node type), /20 private subnets for nodes + pods, /24 public subnets, **one** NAT gateway (`single_nat_gateway`), free S3 gateway endpoint so artifact and ECR-layer traffic skips the NAT |
+| VPC | 2-3 AZs (those that offer the node type), /20 private subnets for nodes + pods, /24 public subnets, one NAT gateway (`single_nat_gateway`), free S3 gateway endpoint so artifact and ECR-layer traffic skips the NAT |
 | EKS | `kubernetes_version` 1.33, public+private endpoint, access entries, EKS Pod Identity. Add-ons: `vpc-cni` (network policy enforcement on), `kube-proxy`, `eks-pod-identity-agent`, `coredns`, `aws-ebs-csi-driver`. No IRSA: **Pod Identity is the one identity mechanism** (EBS CSI, Breakwater, Argo), so no IAM OIDC provider is needed (some organization policies deny creating one) |
 | Nodes | One managed node group, exactly `node_count` = 6 x `c6i.2xlarge` (8 vCPU / 16 GiB), 100 GiB gp3 encrypted root, AL2023, IMDSv2, SSM access. `ON_DEMAND` or `SPOT` (then `spot_additional_instance_types` adds 4 pools of the same size) |
 | RDS | PostgreSQL 16, `db.t4g.medium`, single-AZ (`db_multi_az`), gp3 50 GiB (autoscaling to 200), encrypted, private subnets, security group open to the **node security group only**, `rds.force_ssl=1`, `max_connections=600`, idle-in-transaction timeout, TCP keepalives. Master password from `random_password`, stored with the DSN in Secrets Manager (`<name>/rds/master`) |
@@ -115,9 +115,9 @@ aws fis start-experiment --experiment-template-id "$(terraform -chdir=deploy/ter
   `config.extraEnv` gets `AWS_REGION`, `AWS_DEFAULT_REGION`, `BW_REPORTS=s3://<reports bucket>` (informational).
 * `api.replicas=3`, `worker.resources`, `worker.nodeFailureTolerationSeconds=10` (the chart renders the `unreachable` / `not-ready`
   tolerations), `keda.{minReplicas 1, maxReplicas 64, pollingInterval 5, cooldownPeriod 60}`, `monitoring.*` on.
-* The schema Job keeps the chart default (`post-install,pre-upgrade` hook), so the release is installed **without** `--wait`
+* The schema Job keeps the chart default (`post-install,pre-upgrade` hook), so the release is installed without `--wait`
   and `up.sh` waits with `kubectl rollout status` afterwards.
-* Dashboards live in the `breakwater` namespace; Grafana's sidecar searches `ALL` namespaces and Prometheus selects all
+* Dashboards live in the `breakwater` namespace; Grafana's sidecar searches all namespaces (`searchNamespace: ALL`) and Prometheus selects all
   ServiceMonitors / PodMonitors / PrometheusRules regardless of labels.
 
 Argo: `controller.workflowNamespaces` = `argo_workflow_namespaces` (default `argo`, `breakwater`); a ServiceAccount `argo-workflow` is created
@@ -125,10 +125,8 @@ in each, annotated with the `<name>-argo` role; artifacts (and logs) go to the r
 
 ## Known gaps
 
-* Never planned or applied against a real account (no credentials where this was written): `terraform validate`, chart renders
-  and stubbed script runs only. Expect to fix small provider/API details on the first real `up.sh --yes`.
-* `src/breakwater/storage.py` `s3_client()` currently passes `BW_S3_ENDPOINT`/`BW_S3_KEY`/`BW_S3_SECRET` straight to boto3. The contract
-  says empty means "default credential chain (EKS Pod Identity)"; the runtime must map empty strings to `None`, or S3 access fails on AWS.
+* Applied once, on 2026-11-04 in us-east-2; the results are in `studies/queue/k8s/`. Not planned or applied since the package
+  was reorganised on 2026-12-03 (new entry points in the chart, see `docs/kubernetes.md`).
 * API, workers and the schema job share one Pod Identity role (single chart ServiceAccount).
 * Jaeger stores traces in memory (lost on restart); Prometheus is a single replica on an EBS volume in one AZ.
 * No ingress / load balancer / TLS: access is `kubectl port-forward` only.

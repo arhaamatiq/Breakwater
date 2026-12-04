@@ -11,9 +11,9 @@ import json
 import asyncio
 from collections import Counter
 
-from breakwater import db
-from breakwater.config import CFG
-from breakwater.report import compute_report, verify_invariants
+from breakwater.core import db
+from breakwater.core.config import CFG
+from breakwater.core.invariants import compute_report, verify_invariants
 
 LEASE = 30.0  # nothing expires unless a test makes it
 
@@ -295,7 +295,7 @@ def test_workers_claim_only_their_own_pool(pg):
 
 
 def test_claims_follow_insertion_order_within_an_experiment(pg):
-    """Clients rely on insertion order (the Trust Diff interleaves base/head
+    """Clients rely on insertion order (the verifier diff interleaves base/head
     arms); a batch shares one transaction, so created_at must not be now()."""
     async def body(pool):
         ids = [f"I/{tag}{i}" for i in range(4) for tag in ("z", "a")]   # z0 a0 z1 a1 ...

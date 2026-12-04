@@ -1,7 +1,7 @@
 """Nightly audit logic without network, Docker or Postgres.
 
 The upstream is a throwaway local git repository (two commits); the artifact
-store is a temp directory; the Trust Diff engine is replaced by a canned result.
+store is a temp directory; the verifier diff engine is replaced by a canned result.
 What is pinned here: which tasks are picked, that an unchanged upstream does
 nothing, that a failed night never moves state.json, and what the report says.
 """
@@ -14,10 +14,11 @@ import types
 
 import pytest
 
-from breakwater import cli, nightly, storage
-from breakwater.nightly import (AuditFailed, Config, Detection, NightlyError, StateConflict,
-                                TaskChange)
-from breakwater.storage import FileStore
+from breakwater import cli
+from breakwater.audit import nightly
+from breakwater.core import storage
+from breakwater.audit.nightly import (AuditFailed, Config, Detection, NightlyError, StateConflict, TaskChange)
+from breakwater.core.storage import FileStore
 
 NOW = dt.datetime(2026, 11, 3, 3, 0, 5, tzinfo=dt.timezone.utc)
 DIGEST = "sha256:" + hashlib.sha256(b"bundle bytes").hexdigest()
@@ -77,7 +78,7 @@ def store(tmp_path):
 
 @pytest.fixture
 def cas_store(tmp_path):
-    """Trust Diff evidence bundles are read from the content-addressed store."""
+    """Verifier diff evidence bundles are read from the content-addressed store."""
     storage.configure(f"file://{tmp_path / 'cas'}")
     assert storage.put_blob(b"bundle bytes") == DIGEST
     yield DIGEST
@@ -385,7 +386,7 @@ def test_full_night_audits_compares_and_advances_state(upstream, store, tmp_path
     prefix = f"nightly/2026-11-03-{upstream.head[:12]}/"
     keys = _all_keys(store)
     for k in (prefix + "report.md", prefix + "report.json", prefix + "detect.json",
-              prefix + "trustdiff/REPORT.md", prefix + "trustdiff/trustdiff.json",
+              prefix + "trustdiff/report.md", prefix + "trustdiff/trustdiff.json",
               nightly.LATEST_MD, nightly.LATEST_JSON, nightly.LATEST_AUDIT_MD, nightly.STATE_KEY):
         assert k in keys, k
     assert any(k.startswith(prefix + "trustdiff/receipts/") for k in keys)   # CRITICAL ships evidence
@@ -559,13 +560,13 @@ def test_render_report_for_an_audit_with_alerts(cas_store):
                                "nightly/2026-11-03-aaaaaaaaaaaa/", NOW)
     md = nightly.render_markdown(doc)
     assert md.startswith("# Nightly benchmark audit 2026-11-03")
-    assert "ATTENTION: 1 new alert(s), 1 CRITICAL/HIGH." in md
-    assert "| CRITICAL | alpha | `noop/noop` | false_pass_introduced | FAIL (0/2) → PASS (2/2) |" in md
+    assert "Attention: 1 new alert(s), 1 CRITICAL/HIGH." in md
+    assert "| CRITICAL | alpha | `noop/noop` | false_pass_introduced | FAIL (0/2) -> PASS (2/2) |" in md
     assert "(`cccccccccccc`)" in md                            # previous head, short
     assert "https://github.com/harbor-framework/terminal-bench/compare/" + "b" * 40 + "..." + "a" * 40 in md
     assert "| zed | over the --max-tasks cap (1) |" in md and "| doc | verifier files untouched |" in md
     assert "--tasks zed" in md                                 # how to audit what the cap dropped
-    assert "trustdiff/REPORT.md" in md
+    assert "trustdiff/report.md" in md
     assert json.loads(json.dumps(doc))["results"]["tasks"]["alpha"]["bundles"]["noop/noop"]["head"] == "PASS"
     assert doc["status"] == "alerts" and doc["results"]["head_sha"] == "a" * 40
 

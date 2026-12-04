@@ -5,7 +5,7 @@
 # already installed). values-local.yaml flips on the bundled Postgres + MinIO
 # and caps autoscaling for the kind cluster in deploy/kind/.
 #
-# Resource names are fixed by deploy/CONTRACT.md and do not depend on the
+# Resource names are fixed by deploy/contract.md and do not depend on the
 # release name: breakwater-api, breakwater-worker, breakwater-postgres,
 # breakwater-minio, Secret breakwater-db. Install one release per namespace.
 
@@ -48,7 +48,7 @@ securityContext:
 
 # ---------------------------------------------------------------- runtime config
 # Rendered as BW_* environment variables on the api, worker and schema job
-# (see the env table in deploy/CONTRACT.md; defaults live in src/breakwater/config.py).
+# (see the env table in deploy/contract.md; defaults live in src/breakwater/core/config.py).
 config:
   # docker (local dev, needs a daemon) | subprocess (the pod is the sandbox).
   executor: subprocess
@@ -192,7 +192,7 @@ waitForSchema:
     limits: {cpu: 200m, memory: 128Mi}
 
 # ---------------------------------------------------------------- schema job
-# `python -m breakwater.setup`: applies schema.sql (idempotent; also the
+# `python -m breakwater.core.setup`: applies schema.sql (idempotent; also the
 # upgrade path for new columns) and creates the artifact bucket.
 schemaJob:
   enabled: true
@@ -204,7 +204,7 @@ schemaJob:
   # Note: with post-install, do not pass --wait on the first install (the pods
   # wait for the schema, which the hook only applies after the wait).
   hooks: post-install,pre-upgrade
-  command: ["python", "-m", "breakwater.setup"]
+  command: ["python", "-m", "breakwater.core.setup"]
   backoffLimit: 6
   activeDeadlineSeconds: 600
   resources:

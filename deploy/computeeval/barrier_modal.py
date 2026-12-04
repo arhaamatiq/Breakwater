@@ -1,4 +1,4 @@
-"""Modal side of the missing-barrier check (`python -m breakwater.computeeval barriers`).
+"""Modal side of the missing-barrier check (`breakwater computeeval barriers`).
 
 One image: the audit's pinned base `nvidia/cuda:13.1.0-devel-ubuntu24.04` plus the same
 Dockerfile.eval layers pod_setup.sh replays (cuDNN 9.20.0.48-1, cudnn-frontend v1.23.0,
@@ -12,7 +12,7 @@ clang/LLVM from apt.llvm.org and the barrier-race pass plugin built against it.
             same job in the same container, so both are timed on one machine
   probe     tool versions (and, with gpu=True, the GPU and driver)
 
-This file is loaded by src/breakwater/computeeval/barriers.py and never imports Breakwater.
+This file is loaded by src/breakwater/adapters/computeeval/barriers.py and never imports Breakwater.
 """
 from __future__ import annotations
 

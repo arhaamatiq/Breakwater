@@ -11,10 +11,11 @@ Usage: uv run python scripts/make_fixture_bundle.py TASK FILE MODE OUT.tar [--re
 import argparse
 import asyncio
 
-from breakwater import cas, db
-from breakwater.adapters.harbor_task import artifact_paths
-from breakwater.bundle import Bundle
-from breakwater.trustdiff.versions import Source
+from breakwater.core import cas, db
+from breakwater.adapters.harbor.format import FORMAT
+from breakwater.adapters.harbor.task import artifact_paths
+from breakwater.core.bundle import Bundle
+from breakwater.audit.diff.versions import Source
 
 
 def edit(data: bytes, mode: str) -> bytes:
@@ -33,7 +34,7 @@ def edit(data: bytes, mode: str) -> bytes:
 
 
 async def main(a):
-    spec = Source("base", repo="external/harbor-tb", ref=a.ref).version(a.task).spec
+    spec = Source("base", fmt=FORMAT, repo="external/harbor-tb", ref=a.ref).version(a.task).spec
     pool = await db.make_pool()
     row = await pool.fetchrow(
         "SELECT detail->>'bundle' b FROM results WHERE trial_id LIKE $1 "

@@ -18,9 +18,10 @@ import json
 import os
 import subprocess
 
-from breakwater.adapters.harbor_task import artifact_paths, parse_task
-from breakwater.bundle import Bundle, to_harbor_trial
-from breakwater.runner import _isolated_docker_config
+from breakwater.adapters.harbor.task import artifact_paths, parse_task
+from breakwater.adapters.harbor.trials import to_harbor_trial
+from breakwater.core.bundle import Bundle
+from breakwater.core.runner import _isolated_docker_config
 
 
 def newest(pattern):

@@ -1,0 +1,56 @@
+{
+  "receipt_version": 2,
+  "kind": "trustdiff",
+  "id": "37d852f5f85f",
+  "benchmark": "harbor",
+  "task": "fin-saccr-rwa",
+  "class": "error_both",
+  "severity": "MEDIUM",
+  "label": "malformed::/app/inputs/portfolio.csv::long_line",
+  "bundle_kind": "malformed",
+  "expect": "fail",
+  "claim": "no reward under either version - check the harness and platform before reading anything else about this task",
+  "bundle": {
+    "digest": "sha256:5e940e4911d8ec350cd55470d99c59abd4b0b962d4fb9d491f84c9084067e7b1",
+    "file": "bundles/5e940e4911d8ec35.tar"
+  },
+  "versions": {
+    "base": {
+      "label": "base",
+      "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+      "repo": "https://github.com/harbor-framework/terminal-bench.git",
+      "path": "~/.breakwater/tasks/4031b48384a5946b/fin-saccr-rwa",
+      "task_version": "3.0.5",
+      "verifier_digest": "67838347acbc3ea3c2896a18f39d5b91614da15922467ce02ea01437b94a92e1"
+    },
+    "head": {
+      "label": "head",
+      "commit": "4031b48384a5946ba2c5b3c5fa59246ce8d47d92",
+      "repo": "https://github.com/harbor-framework/terminal-bench.git",
+      "path": "~/.breakwater/tasks/4031b48384a5946b/fin-saccr-rwa",
+      "task_version": "3.0.5",
+      "verifier_digest": "67838347acbc3ea3c2896a18f39d5b91614da15922467ce02ea01437b94a92e1"
+    }
+  },
+  "observed": {
+    "base": [
+      "error"
+    ],
+    "head": [
+      "error"
+    ],
+    "fisher_p": 1.0
+  },
+  "checks_moved": [],
+  "metric_shifts": {},
+  "meta": {
+    "file": "/app/inputs/portfolio.csv"
+  },
+  "replay": {
+    "expect": {
+      "base": "ERROR",
+      "head": "ERROR"
+    },
+    "n": 3
+  }
+}

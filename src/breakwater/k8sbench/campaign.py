@@ -16,8 +16,8 @@ import time
 import uuid
 from dataclasses import dataclass, field
 
-from .. import db as bwdb
-from ..report import verify_invariants
+from ..core import db as bwdb
+from ..core.invariants import verify_invariants
 from . import analysis, events, workload
 from .backends import Backend
 from .faults import FAULT_TYPES, FaultRecord, make_injector
@@ -145,7 +145,7 @@ async def run_campaign(cfg: CampaignConfig, backend: Backend) -> dict:
         report["environment"] = {"before": await environment(backend, rundb)}
         other = await rundb.other_pending()
         if other:
-            log(f"WARNING: {other} queued/running trials of other experiments share this fleet")
+            log(f"warning: {other} queued/running trials of other experiments share this fleet")
         report["other_pending_trials_at_start"] = other
 
         trials = workload.build_trials(

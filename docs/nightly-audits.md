@@ -1,7 +1,7 @@
 # Nightly audits
 
-`breakwater nightly` answers one question each night: **did upstream Terminal-Bench change, and
-did any task's verifier get weaker, stricter or flakier because of it?** It is the scheduled
+`breakwater nightly` answers one question each night: did upstream Terminal-Bench change, and
+did any task's verifier get weaker, stricter or flakier because of it? It is the scheduled
 version of `breakwater diff`: same engine, same corpus, same classification, but it decides
 by itself which two commits and which tasks to compare, remembers what it already audited, and
 tells you only what is new since last night.
@@ -12,38 +12,38 @@ Deployment (Argo CronWorkflow, RBAC, the Docker sidecar) is in
 ## One night
 
 ```
-git ls-remote ──► same SHA as state.json? ──yes──► "no change" report, exit 0
-        │no
-        ▼
-partial clone (filter=blob:none) ─► tasks changed under tasks/ between the two SHAs
-        ▼
+git ls-remote --> same SHA as state.json? --yes--> "no change" report, exit 0
+        |no
+        v
+partial clone (filter=blob:none) -> tasks changed under tasks/ between the two SHAs
+        v
 cap at --max-tasks (verifier edits first, then by name)
-        ▼
-Trust Diff per task, base SHA vs new SHA ─► compare with the previous nightly
-        ▼
-upload report ─► nightly/<date>-<head12>/ and nightly/latest.md ─► write state.json (last)
+        v
+Verifier diff per task, base SHA vs new SHA -> compare with the previous nightly
+        v
+upload report -> nightly/<date>-<head12>/ and nightly/latest.md -> write state.json (last)
 ```
 
-1. **Detect.** The upstream branch tip comes from `git ls-remote` (no clone). The last audited
+1. Detect. The upstream branch tip comes from `git ls-remote` (no clone). The last audited
    SHA comes from `nightly/state.json` in the artifact store (`BW_ARTIFACTS`: an S3/MinIO bucket,
    or a directory for `file://` stores). Equal: write the no-change report and stop, without
    cloning. Different: make a bare partial clone (every commit and tree, no file contents) and
    run `git diff --name-status` between the two SHAs, which needs trees only.
-2. **Select.** A task is a directory under `tasks/`. Only tasks present at both commits can be
+2. Select. A task is a directory under `tasks/`. Only tasks present at both commits can be
    diffed; added and removed tasks are reported, not audited. By default only tasks whose
-   `tests/**` or `task.toml` changed qualify (the verifier is what a Trust Diff measures;
+   `tests/**` or `task.toml` changed qualify (the verifier is what a verifier diff measures;
    `--all-changed` lifts that, and a task whose verifier *digest* is unchanged is skipped at audit
    time). Candidates are ordered verifier-edit first, then by name, and the first `--max-tasks`
    (default 5, `0` = all) are audited. The order depends only on the two commits, so reruns pick
    the same tasks.
-3. **Audit.** The calls are the ones `cmd_diff` makes: `engine.run_diff` over a `Source` pair
-   (base and head commit of the clone), `report.export` for `REPORT.md`, `trustdiff.json`,
+3. Audit. The calls are the ones `cmd_diff` makes: `engine.run_diff` over a `Source` pair
+   (base and head commit of the clone), `report.export` for `report.md`, `trustdiff.json`,
    receipts and bundles. Defaults: corpus `reference,noop,degenerate`, `--repeats 2` (contested
    bundles are topped up to `--max-repeats 5`, as in `diff`), two local worker processes. Before
    the first trial all blobs of the audited tasks at both commits are fetched in one batched
    request (best effort; `git archive` otherwise fetches them one by one). It needs a Docker
    daemon (`DOCKER_HOST`; a `docker:dind` sidecar in Argo) and Postgres (`BW_DSN`).
-4. **Compare.** The summary of the previous audited night (`state.json` points at it) is compared
+4. Compare. The summary of the previous audited night (`state.json` points at it) is compared
    with tonight's, per task and bundle:
 
    | | meaning |
@@ -54,7 +54,7 @@ upload report ─► nightly/<date>-<head12>/ and nightly/latest.md ─► write
 
    The first audit has nothing to compare with, so every alert is new and the report says so.
    Persisting alerts are not new: they are in the per-task table but do not trigger tonight.
-5. **Publish.** `report.md`, `report.json` (which embeds the compact results the next night
+5. Publish. `report.md`, `report.json` (which embeds the compact results the next night
    compares against), `latest.md`, `latest.json` and, for nights that audited, `latest-audit.md`.
    Last, `state.json`.
 
@@ -66,7 +66,7 @@ diffed, a failed upload) leaves it as it was, so the next night covers the same 
 
 - The engine records a per-task infrastructure exception as a note (`diff failed: ...`) and
   carries on. `nightly` treats any such note as a failed night (exit 1) unless
-  `--allow-task-failures` is set; the Trust Diff output is still uploaded for diagnosis, but no
+  `--allow-task-failures` is set; the verifier diff output is still uploaded for diagnosis, but no
   report is published and no state moves.
 - Before writing, the report step re-reads `state.json` and refuses to continue if it changed
   since detect (a concurrent run won).
@@ -84,7 +84,7 @@ nightly/latest.md|json               newest report of any kind
 nightly/latest-audit.md              newest night that audited
 nightly/<date>-<head12>/detect.json  detection record; the hand-off between Argo steps
 nightly/<date>-<head12>/report.md|json
-nightly/<date>-<head12>/trustdiff/   REPORT.md, trustdiff.json, receipts/, bundles/
+nightly/<date>-<head12>/trustdiff/   report.md, trustdiff.json, receipts/, bundles/
 ```
 
 `last_run` is the prefix of the last night that audited, i.e. the comparison baseline; nights

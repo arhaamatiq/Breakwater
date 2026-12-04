@@ -1,17 +1,15 @@
 """ComputeEval audit: mutant operators, oracle pieces, trial ids, runtime mapping.
 No GPU, no network: the runtime test points the grader at a stub script."""
 import json
-import os
 import struct
 import sys
 import textwrap
 import zlib
-from pathlib import Path
 
 import pytest
 
-from breakwater.computeeval import mutate, oracle
-from breakwater.computeeval import problems as pr
+from breakwater.adapters.computeeval import mutate, oracle
+from breakwater.adapters.computeeval import problems as pr
 
 KERNEL = textwrap.dedent("""\
     #include "k.h"
@@ -129,7 +127,7 @@ def _raw(recs):
 
 
 def T(*arrays):
-    from breakwater.adapters.computeeval import pack_d2h
+    from breakwater.adapters.computeeval.runtime import pack_d2h
     return oracle.records(zlib.compress(pack_d2h(_raw([struct.pack(f"<{len(x)}f", *x) for x in arrays]))))
 
 
@@ -146,7 +144,7 @@ def test_transcript_compare():
 
 
 def test_large_copies_are_sampled_but_compared_exactly(monkeypatch):
-    from breakwater.adapters import computeeval as rt
+    from breakwater.adapters.computeeval import runtime as rt
     monkeypatch.setattr(rt, "D2H_FULL_BYTES", 64)
     big = list(range(100))
     a, b = T(big), T(big[:-1] + [0])          # differs only in the last word
@@ -173,10 +171,10 @@ def test_runnable_filter():
 def test_runtime_maps_grader_output(tmp_path, monkeypatch):
     monkeypatch.setenv("BW_ARTIFACTS", f"file://{tmp_path}/art")
     import importlib
-    from breakwater import config, storage
+    from breakwater.core import config, storage
     importlib.reload(config)
     monkeypatch.setattr(storage, "CFG", config.Config(), raising=False)
-    from breakwater.adapters import computeeval as rt
+    from breakwater.adapters.computeeval import runtime as rt
     stub = tmp_path / "stub.py"
     stub.write_text(textwrap.dedent("""\
         import json, sys
@@ -209,7 +207,7 @@ def test_pinned_dataset_and_survey_counts():
 
 def test_public_copies_drop_dataset_text(tmp_path):
     import gzip
-    from breakwater.computeeval import redact
+    from breakwater.adapters.computeeval import redact
     row = {"trial_id": "t", "outcome": "fail", "artifacts": ["s3://x"],
            "last_error": "execution error: grader exit=1: b'Traceback ... test_main.cu'",
            "detail": {"phase": "test", "passed": False, "wall_s": 1.0, "label": "orig", "env": {},
@@ -238,3 +236,28 @@ def test_public_copies_drop_dataset_text(tmp_path):
     assert pub["detail"]["sanitizer"]["tools"][0]["status"] == "failed"
     surv = json.loads((tmp_path / "survivors.public.json").read_text())[0]
     assert surv["class"] == "confirmed_wrong" and surv["evidence"][1]["reason"].startswith("memcheck")
+
+
+def test_problem_scope_belongs_to_one_invocation(tmp_path):
+    from breakwater.adapters import computeeval as ce
+    from breakwater.audit import runs
+    run = runs.Run.create("computeeval", "r", tmp_path / "r",
+                          args={"limit": 2, "tasks": "CUDA/1", "reps": 3})
+    opts = ce.options(runs.Run.load(run.dir))    # a later report: everything in the ledger
+    assert (opts.limit, opts.tasks, opts.reps) == (None, None, 3)
+    ce.scope(run, run.args)                      # the audit that was narrowed
+    opts = ce.options(run)
+    assert (opts.limit, opts.tasks) == (2, ["CUDA/1"])
+
+
+def test_commands_find_a_published_run_and_do_not_invent_one(tmp_path, monkeypatch):
+    import argparse
+    from breakwater.adapters.computeeval import commands
+    monkeypatch.setenv("BW_RUNS", str(tmp_path / "runs"))
+    monkeypatch.chdir(tmp_path)
+    args = argparse.Namespace(run_id="ce-x", out=None)
+    with pytest.raises(SystemExit):
+        commands._run(args)
+    (tmp_path / "studies" / "computeeval" / "ce-x").mkdir(parents=True)
+    run = commands._run(args)
+    assert run.dir.name == "ce-x" and not (run.dir / "run.json").exists()

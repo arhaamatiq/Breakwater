@@ -6,7 +6,7 @@
     await inj.finish(rec)                # undo (if the fault has an undo) + fault_cleared
 
 inject() always records `fault_injected` (Postgres now(), snapshot of the
-campaign's trials running on the affected workers) BEFORE acting, so recovery
+campaign's trials running on the affected workers) before acting, so recovery
 time includes the action's own latency, and `fault_applied` (second snapshot)
 after the action returned, which catches a claim that committed just after the
 first snapshot. If the action raises, a `fault_failed` event is recorded and the

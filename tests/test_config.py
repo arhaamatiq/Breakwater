@@ -1,5 +1,5 @@
 """Config parsing; no services needed."""
-from breakwater.config import Config
+from breakwater.core.config import Config
 
 
 def test_defaults(monkeypatch):

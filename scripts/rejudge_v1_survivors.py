@@ -1,6 +1,6 @@
 """Re-judge the September (v1-runtime) ablation survivors under the v2 runtime.
 
-reports/mut_run_20260910 lists 43 mutants of Terminal-Bench v4.0.0 reference
+studies/terminal-bench/v1-runtime/mutation-run-2026-09-10 lists 43 mutants of Terminal-Bench v4.0.0 reference
 outputs that the v1 runtime reported as passing their verifier. v1 overlaid
 artifact directories instead of emptying them, forced offline solves and took
 verdicts from CTRF instead of the reward file, so each "survivor" is suspect.
@@ -21,12 +21,13 @@ import subprocess
 import sys
 import tempfile
 
-from breakwater import cas, db
-from breakwater.adapters.harbor_task import artifact_paths
-from breakwater.bundle import Bundle
-from breakwater.trustdiff.versions import Source
+from breakwater.core import cas, db
+from breakwater.adapters.harbor.format import FORMAT
+from breakwater.adapters.harbor.task import artifact_paths
+from breakwater.core.bundle import Bundle
+from breakwater.audit.diff.versions import Source
 
-REPORT = "reports/mut_run_20260910/mutation_report.json"
+REPORT = "studies/terminal-bench/v1-runtime/mutation-run-2026-09-10/mutation_report.json"
 
 
 def apply_unparsed_diff(src: str, diff: str) -> str:
@@ -45,7 +46,7 @@ def apply_unparsed_diff(src: str, diff: str) -> str:
 async def main(out):
     os.makedirs(out, exist_ok=True)
     rep = json.load(open(REPORT))
-    base = Source("base", repo="external/harbor-tb", ref="v4.0.0")
+    base = Source("base", fmt=FORMAT, repo="external/harbor-tb", ref="v4.0.0")
     pool = await db.make_pool()
     args, rows = [], []
     for s in rep["surviving"]:

@@ -1,5 +1,5 @@
-"""Re-verify every recorded Harbor trial under reports/conformance with
-Breakwater's runtime and write reports/conformance/SUMMARY.md.
+"""Re-verify every recorded Harbor trial under studies/terminal-bench/conformance with
+Breakwater's runtime and write studies/terminal-bench/conformance/summary.md.
 
 Harbor's own verdicts come from `harbor run` (oracle, nop) and `harbor trial
 regrade` (Breakwater mutants written into copies of the oracle trial). Trials
@@ -14,7 +14,7 @@ import os
 import subprocess
 import sys
 
-ROOT = "reports/conformance"
+ROOT = "studies/terminal-bench/conformance"
 
 
 def main(tasks_dir):
@@ -27,7 +27,7 @@ def main(tasks_dir):
     rows = []
     for task, ds in sorted(by_task.items()):
         out = f"{ROOT}/{task}.json"
-        subprocess.run([sys.executable, "-m", "breakwater.cli", "conform", *ds,
+        subprocess.run([sys.executable, "-m", "breakwater.cli", "harbor", "conform", *ds,
                         "--task-dir", os.path.join(tasks_dir, task), "--json", out])
         if os.path.exists(out):
             rows += [dict(r, task=task) for r in json.load(open(out))["rows"]]
@@ -45,12 +45,12 @@ def main(tasks_dir):
              "|---|---|---:|---:|---:|---|"]
     for r in rows:
         if r.get("agree") is None:
-            lines.append(f"| {r['task']} | {r['trial']} | — ({r.get('harbor_exception')}) | — | — | n/a |")
+            lines.append(f"| {r['task']} | {r['trial']} | - ({r.get('harbor_exception')}) | - | - | n/a |")
         else:
             lines.append(f"| {r['task']} | {r['trial']} | {r['harbor_reward']} | "
                          f"{r['breakwater_reward']} | {r['checks_compared']} | "
-                         f"{'yes' if r['agree'] else 'NO ' + ', '.join(r['check_mismatches'][:3])} |")
-    with open(f"{ROOT}/SUMMARY.md", "w") as f:
+                         f"{'yes' if r['agree'] else 'no: ' + ', '.join(r['check_mismatches'][:3])} |")
+    with open(f"{ROOT}/summary.md", "w") as f:
         f.write("\n".join(lines) + "\n")
     print(lines[2])
 

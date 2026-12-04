@@ -1,4 +1,4 @@
-{{/* Fixed resource names (deploy/CONTRACT.md): independent of the release name. */}}
+{{/* Fixed resource names (deploy/contract.md): independent of the release name. */}}
 {{- define "bw.dbSecret" -}}breakwater-db{{- end -}}
 {{- define "bw.s3Secret" -}}breakwater-s3{{- end -}}
 

@@ -38,7 +38,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY README.md LICENSE ./
 COPY src ./src
 RUN uv sync --frozen --no-dev --no-editable \
- && /opt/venv/bin/python -c "import breakwater.api, breakwater.worker, breakwater.setup" \
+ && /opt/venv/bin/python -c "import breakwater.core.api, breakwater.core.worker, breakwater.core.setup" \
  && test -x /opt/venv/bin/breakwater
 
 
@@ -71,5 +71,5 @@ USER 10001:10001
 EXPOSE 8400 9100
 
 # API + reaper by default; the worker Deployment overrides the command with
-# `python -m breakwater.worker --id $(POD_NAME)`.
-CMD ["python", "-m", "breakwater.api"]
+# `python -m breakwater.core.worker --id $(POD_NAME)`.
+CMD ["python", "-m", "breakwater.core.api"]
