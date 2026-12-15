@@ -1,0 +1,30 @@
+[package]
+name = "bw-exec"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "breakwater-exec"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+bw-cas = { workspace = true }
+bw-proto = { workspace = true }
+bw-reapi = { workspace = true }
+bw-sandbox = { workspace = true }
+bw-scheduler = { workspace = true }
+bytes = { workspace = true }
+clap = { workspace = true }
+futures = { workspace = true }
+prost = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+tonic = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+uuid = { workspace = true }

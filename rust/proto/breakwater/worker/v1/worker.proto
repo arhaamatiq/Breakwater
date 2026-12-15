@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package breakwater.worker.v1;
+
+import "build/bazel/remote/execution/v2/remote_execution.proto";
+import "google/rpc/status.proto";
+
+// Internal scheduler <-> worker protocol with lease-epoch fencing and
+// exactly-once completion arbitration.
+service WorkerCoordinator {
+  rpc RegisterWorker(RegisterWorkerRequest) returns (RegisterWorkerResponse);
+  rpc ClaimWork(ClaimWorkRequest) returns (ClaimWorkResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  rpc CompleteWork(CompleteWorkRequest) returns (CompleteWorkResponse);
+  rpc ReleaseWork(ReleaseWorkRequest) returns (ReleaseWorkResponse);
+}
+
+message RegisterWorkerRequest {
+  string worker_id = 1;
+  string node_name = 2;
+  uint32 concurrency = 3;
+  map<string, string> properties = 4;
+}
+
+message RegisterWorkerResponse {
+  bool ok = 1;
+  uint64 lease_ttl_ms = 2;
+  uint64 heartbeat_interval_ms = 3;
+}
+
+message ClaimWorkRequest {
+  string worker_id = 1;
+  uint64 wait_timeout_ms = 2;
+  map<string, string> properties = 3;
+}
+
+message WorkAssignment {
+  string operation_id = 1;
+  string instance_name = 2;
+  build.bazel.remote.execution.v2.Digest action_digest = 3;
+  build.bazel.remote.execution.v2.DigestFunction.Value digest_function = 4;
+  uint64 lease_epoch = 5;
+  uint32 attempt = 6;
+  uint64 lease_ttl_ms = 7;
+  bool do_not_cache = 8;
+  bool skip_cache_lookup = 9;
+  int32 priority = 10;
+  string client_id = 11;
+}
+
+message ClaimWorkResponse {
+  WorkAssignment assignment = 1; // absent when no work available before wait_timeout_ms
+}
+
+message HeartbeatRequest {
+  string worker_id = 1;
+  string operation_id = 2;
+  uint64 lease_epoch = 3;
+}
+
+message HeartbeatResponse {
+  bool lease_valid = 1;
+  uint64 lease_ttl_ms = 2;
+}
+
+message CompleteWorkRequest {
+  string worker_id = 1;
+  string operation_id = 2;
+  uint64 lease_epoch = 3;
+  uint32 attempt = 4;
+  build.bazel.remote.execution.v2.ActionResult action_result = 5;
+  google.rpc.Status status = 6;
+  bool cached_result = 7;
+}
+
+message CompleteWorkResponse {
+  bool accepted = 1;
+  bool stale = 2;
+}
+
+message ReleaseWorkRequest {
+  string worker_id = 1;
+  string operation_id = 2;
+  uint64 lease_epoch = 3;
+  string reason = 4;
+}
+
+message ReleaseWorkResponse {
+  bool released = 1;
+}

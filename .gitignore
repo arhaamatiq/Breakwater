@@ -27,3 +27,6 @@ studies/computeeval/*/evidence/*/
 # result files beside them
 studies/**/*.log
 studies/**/worker-logs/
+priv/
+target/
+buck-out/
