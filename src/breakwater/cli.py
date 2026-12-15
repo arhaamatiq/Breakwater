@@ -2,8 +2,9 @@
 
   breakwater benchmarks              list the benchmarks that can be audited here
   breakwater up                      start Postgres (and the schema) for the queue
-  breakwater doctor                  check Docker, Postgres, disk
+  breakwater doctor                  check Docker, Postgres, REAPI engine, disk
   breakwater worker                  run a worker against the queue
+  breakwater exec ...                run the Rust/Tokio REAPI v2 execution engine
 
   breakwater tasks  SOURCE           what this runtime can run, and why not
   breakwater check  TASK_DIR         reference must pass, no-op must fail
@@ -92,6 +93,18 @@ def cmd_doctor(args):
         say(f"postgres    FAIL {type(e).__name__}: {e}  (run `breakwater up`)")
     free = shutil.disk_usage(os.path.expanduser("~")).free / 2**30
     say(f"disk        {'ok ' if free > 20 else 'LOW'} {free:.0f} GiB free (benchmark images are large)")
+    from .core import reapi
+    from .core.config import CFG
+    re_bin = reapi.find_binary()
+    try:
+        caps = reapi.get_client().get_capabilities(timeout=1.5)
+        say(f"reapi       ok  {CFG.reapi_endpoint} (api {caps['low_api']}-{caps['high_api']}, "
+            f"exec={'on' if caps['exec_enabled'] else 'off'})")
+    except Exception:
+        if re_bin:
+            say(f"reapi       ready  binary {re_bin} (not running on {CFG.reapi_endpoint})")
+        else:
+            say("reapi       off  (build rust/ for `breakwater exec` and --executor reapi)")
     say(f"state dir   {cas.BW_HOME}")
     say(f"runs        {runs.root().resolve()}")
     sys.exit(0 if ok else 1)
@@ -186,7 +199,8 @@ def cmd_check(args):
         for k in range(args.repeats):
             r = run_trial({"trial_id": f"check/{sol}/{k}", "experiment_id": "check",
                            "task_id": tid, "attempts": 1,
-                           "spec": {"mode": "full", "solution": sol, "task_blob": task}})
+                           "spec": {"mode": "full", "solution": sol, "task_blob": task}},
+                          executor=args.executor)
             dd = r["detail"]
             ok = r["outcome"] == want
             bad += not ok
@@ -211,7 +225,8 @@ def cmd_audit(args):
         try:
             await bench.prepare(run)
             async with session.start(workers=workers, concurrency=concurrency,
-                                     prefix=f"audit-{bench.name}") as pool:
+                                     prefix=f"audit-{bench.name}",
+                                     executor=args.executor) as pool:
                 run.pool = pool
                 await bench.audit(run)
         finally:
@@ -383,6 +398,7 @@ def build_parser(argv: list[str]) -> argparse.ArgumentParser:
     u.set_defaults(func=cmd_up)
     sub.add_parser("doctor", help="check the local environment").set_defaults(func=cmd_doctor)
     sub.add_parser("worker", help="run a worker (see `worker -h`)", add_help=False)
+    sub.add_parser("exec", help="run the Rust/Tokio REAPI v2 engine (see `exec -h`)", add_help=False)
 
     t = sub.add_parser("tasks", help="list tasks and whether this runtime can run them")
     t.add_argument("source", help="tasks directory, or REPO@REF")
@@ -394,6 +410,8 @@ def build_parser(argv: list[str]) -> argparse.ArgumentParser:
     c.add_argument("task_dir")
     _bench_arg(c, "harbor")
     c.add_argument("--repeats", type=int, default=1)
+    c.add_argument("--executor", choices=("docker", "subprocess", "reapi"), default=None,
+                   help="execution backend (default: BW_EXECUTOR)")
     c.set_defaults(func=cmd_check)
 
     a = sub.add_parser("audit", help="audit one version of a benchmark's verifiers")
@@ -410,6 +428,8 @@ def build_parser(argv: list[str]) -> argparse.ArgumentParser:
     a.add_argument("--workers", type=int, default=None,
                    help="local worker processes to start (0: use a fleet that is already running)")
     a.add_argument("--concurrency", type=int, default=None, help="trials per worker")
+    a.add_argument("--executor", choices=("docker", "subprocess", "reapi"), default=None,
+                   help="execution backend: docker, subprocess, or reapi (default: BW_EXECUTOR)")
     a.add_argument("--parallel", type=int, default=3, help="tasks audited at once")
     a.add_argument("--fail-on-high", action="store_true", help="exit 2 on CRITICAL/HIGH (CI)")
     if bench:
@@ -506,9 +526,17 @@ def build_parser(argv: list[str]) -> argparse.ArgumentParser:
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    if argv[:1] == ["worker"]:        # these two parse their own arguments
+    if argv[:1] == ["worker"]:        # these parse their own arguments
         from .core import worker
         return worker.cli(argv[1:], prog="breakwater worker")
+    if argv[:1] == ["exec"]:
+        import subprocess
+        from .core import reapi
+        binary = reapi.find_binary()
+        if binary is None:
+            sys.exit("breakwater-exec binary not found; build it with:\n"
+                     "  cargo build --release --manifest-path rust/Cargo.toml")
+        sys.exit(subprocess.call([binary, *argv[1:]]))
     if argv[:1] == ["chaos"]:
         from . import chaos
         sys.argv = ["breakwater chaos", *argv[1:]]

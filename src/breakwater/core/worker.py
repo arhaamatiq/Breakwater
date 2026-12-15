@@ -275,12 +275,14 @@ def start_metrics_server(worker: Worker, port: int | None = None):
     return server
 
 
-async def main(worker_id: str, concurrency: int):
-    if CFG.executor not in runner.EXECUTORS:
-        raise SystemExit(f"BW_EXECUTOR={CFG.executor!r}: use one of {runner.EXECUTORS}")
+async def main(worker_id: str, concurrency: int, executor: str | None = None):
+    eff_executor = executor or CFG.executor
+    if eff_executor not in runner.EXECUTORS:
+        raise SystemExit(f"executor={eff_executor!r}: use one of {runner.EXECUTORS}")
     tracing.set_service_name("breakwater-worker")
     pool = await db.make_pool(max_size=concurrency + 2)
-    worker = Worker(pool, worker_id, concurrency, node_name=os.environ.get("NODE_NAME"))
+    worker = Worker(pool, worker_id, concurrency, node_name=os.environ.get("NODE_NAME"),
+                    executor=eff_executor)
     server = start_metrics_server(worker)
 
     loop = asyncio.get_running_loop()
@@ -304,9 +306,11 @@ def cli(argv=None, prog=None):
     ap = argparse.ArgumentParser(prog=prog)
     ap.add_argument("--id", default=None, help="worker id (default: $POD_NAME, else host-pid)")
     ap.add_argument("--concurrency", type=int, default=CFG.worker_concurrency)
+    ap.add_argument("--executor", choices=runner.EXECUTORS, default=None,
+                    help=f"execution backend (default: BW_EXECUTOR={CFG.executor})")
     args = ap.parse_args(argv)
     try:
-        asyncio.run(main(args.id or default_worker_id(), args.concurrency))
+        asyncio.run(main(args.id or default_worker_id(), args.concurrency, args.executor))
     except KeyboardInterrupt:
         sys.exit(0)
 

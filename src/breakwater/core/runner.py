@@ -48,7 +48,7 @@ import docker
 from docker.errors import DockerException
 
 from .config import CFG
-from . import storage, tracing
+from . import reapi, storage, tracing
 from . import runtimes
 from .suite import TASKS
 
@@ -235,7 +235,7 @@ class TrialExecutionError(Exception):
     """Infra-level failure (docker error, timeout, harness crash). Retryable."""
 
 
-EXECUTORS = ("docker", "subprocess")
+EXECUTORS = ("docker", "subprocess", "reapi")
 
 # Phase containers / process groups currently running in this process, so a
 # worker shutting down (SIGTERM) can stop them instead of waiting them out.
@@ -409,6 +409,17 @@ def _run_subprocess(files: dict[str, str], env: dict, label: str, timeout: float
         shutil.rmtree(workdir, ignore_errors=True)
 
 
+def _run_reapi(files: dict[str, str], env: dict, label: str, timeout: float,
+               fetch: str, *, cacheable: bool, client_id: str | None = None) -> tuple[bytes, bytes | None, bool]:
+    try:
+        return reapi.run_phase(
+            files, env, label, timeout, fetch,
+            entry=files_entry(files), cacheable=cacheable, client_id=client_id,
+        )
+    except Exception as e:
+        raise TrialExecutionError(f"{label}: reapi error: {e}") from e
+
+
 def files_entry(files: dict) -> str:
     for name in ("solve_harness.py", "verify_harness.py", "harness.py"):
         if name in files:
@@ -419,12 +430,11 @@ def files_entry(files: dict) -> str:
 def run_trial(trial: dict, executor: str | None = None) -> dict:
     """Execute one trial. Returns {outcome, detail, exec_ms, artifacts}.
     Raises TrialExecutionError on infra failure (retried by the worker).
-    executor: "docker" | "subprocess" (default BW_EXECUTOR); adapter runtimes
+    executor: "docker" | "subprocess" | "reapi" (default BW_EXECUTOR); adapter runtimes
     (harbor, tbench) bring their own images and always use Docker."""
     executor = executor or CFG.executor
     if executor not in EXECUTORS:
         raise ValueError(f"unknown executor {executor!r}: use one of {EXECUTORS}")
-    _run_phase = _run_container if executor == "docker" else _run_subprocess
     spec = trial.get("spec") or {}
     task_id = trial["task_id"]
     # adapter tasks travel inside the trial spec, so workers stay adapter-blind
@@ -438,15 +448,26 @@ def run_trial(trial: dict, executor: str | None = None) -> dict:
     src = spec.get("solution_source") or runtimes.solution_from(
         task, spec.get("solution", "agent"))
     harness = task.get("harness", "split")
+    client_id = str(trial.get("experiment_id") or "default")
+
+    def run_phase(files: dict[str, str], phase_env: dict, label: str,
+                  timeout: float, fetch: str, *, cacheable: bool = False) -> tuple[bytes, bytes | None, bool]:
+        if executor == "reapi":
+            return _run_reapi(files, phase_env, label, timeout, fetch,
+                              cacheable=cacheable, client_id=client_id)
+        fn = _run_container if executor == "docker" else _run_subprocess
+        logs, data = fn(files, phase_env, label, timeout, fetch)
+        return logs, data, False
 
     t0 = time.monotonic()
     uploads = {}
+    solve_cached = False
 
     if harness == "leaky" and mode == "full":
-        logs, raw = _run_phase(
+        logs, raw, _ = run_phase(
             {"harness.py": LEAKY_HARNESS, "solution.py": src, "verifier.py": task["verifier"],
              "task.json": json.dumps({"task_id": task_id, "cases": cases})},
-            env, "leaky", CFG.trial_timeout, "result.json")
+            env, "leaky", CFG.trial_timeout, "result.json", cacheable=False)
         result = json.loads(raw)
         outputs = result.get("outputs", [])
         verdicts = {"outcome": result["outcome"], "cases": result["cases"]}
@@ -454,20 +475,23 @@ def run_trial(trial: dict, executor: str | None = None) -> dict:
     else:
         if mode == "full":
             public = json.dumps({"cases": [{"input": c["input"]} for c in cases]})
-            solve_logs, raw_out = _run_phase(
+            # Solve phase is deterministic on (solution, inputs, env); verify phases
+            # below always bypass caching so flaky verifiers are never masked.
+            solve_logs, raw_out, solve_cached = run_phase(
                 {"solve_harness.py": SOLVE_HARNESS, "solution.py": src,
                  "task_public.json": public},
-                env, "solve", CFG.trial_timeout, "outputs.json")
+                env, "solve", CFG.trial_timeout, "outputs.json",
+                cacheable=CFG.reapi_cache_solve)
             outputs = json.loads(raw_out)
             uploads["solve.log"] = solve_logs
         else:
             outputs = spec["outputs"]
 
         private = json.dumps({"cases": cases})
-        verify_logs, raw_verdicts = _run_phase(
+        verify_logs, raw_verdicts, _ = run_phase(
             {"verify_harness.py": VERIFY_HARNESS, "verifier.py": task["verifier"],
              "task_private.json": private, "outputs.json": json.dumps(outputs)},
-            env, "verify", CFG.trial_timeout, "verdicts.json")
+            env, "verify", CFG.trial_timeout, "verdicts.json", cacheable=False)
         verdicts = json.loads(raw_verdicts)
         uploads["verify.log"] = verify_logs
 
@@ -479,7 +503,9 @@ def run_trial(trial: dict, executor: str | None = None) -> dict:
     uploads["meta.json"] = json.dumps({
         "trial_id": trial["trial_id"], "task_id": task_id, "mode": mode, "env": env,
         "harness": harness, "attempt": trial.get("attempts", 0), "executor": executor,
+        "solve_cached": solve_cached,
         "image": (CFG.docker_image if executor == "docker"
+                  else f"reapi:{CFG.reapi_endpoint}" if executor == "reapi"
                   else f"python:{platform.python_version()} (subprocess)"),
         "exec_ms": exec_ms, "ts": time.time()}).encode()
     with tracing.span("artifacts.store", {"bw.trial_id": trial["trial_id"],

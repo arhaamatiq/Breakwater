@@ -26,9 +26,20 @@ class Config:
     trial_timeout: float = field(default_factory=lambda: float(os.environ.get("BW_TRIAL_TIMEOUT", "60")))
     docker_image: str = field(default_factory=lambda: os.environ.get("BW_DOCKER_IMAGE", "python:3.11-slim"))
     # Where the split solve/verify harness runs: "docker" (one container per
-    # phase; local dev) or "subprocess" (a fresh temp dir + sys.executable with
-    # rlimits; for Kubernetes, where the worker pod itself is the sandbox).
+    # phase; local dev), "subprocess" (a fresh temp dir + sys.executable with
+    # rlimits; for Kubernetes, where the worker pod itself is the sandbox), or
+    # "reapi" (Rust/Tokio REAPI v2 execution backend with CAS, action caching
+    # and Linux namespace/OverlayFS isolation).
     executor: str = field(default_factory=lambda: os.environ.get("BW_EXECUTOR", "docker"))
+    reapi_endpoint: str = field(default_factory=lambda: os.environ.get(
+        "BW_REAPI_ENDPOINT", "127.0.0.1:8980"))
+    reapi_instance: str = field(default_factory=lambda: os.environ.get(
+        "BW_REAPI_INSTANCE", "breakwater"))
+    # Cache deterministic solve phases in the REAPI Action Cache; verify phases
+    # always bypass caching so nondeterministic verifiers are never hidden.
+    reapi_cache_solve: bool = field(default_factory=lambda: os.environ.get(
+        "BW_REAPI_CACHE_SOLVE", "1").strip().lower() in ("1", "true", "yes", "on"))
+    reapi_python: str = field(default_factory=lambda: os.environ.get("BW_REAPI_PYTHON", ""))
     # Worker pool: experiments created by this process land in it, and this process's
     # workers claim only from it. Keeps trials away from workers that cannot run them
     # (the nightly audit's container trials vs the cluster's subprocess workers).
