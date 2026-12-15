@@ -1,0 +1,59 @@
+load("//rules:firmware.bzl", "firmware_image", "firmware_obj", "host_sim_obj", "host_sim_verify")
+
+HEADERS = glob(["include/**/*.h"])
+
+COMMON_MODULES = [
+    "math_fixed",
+    "crc32",
+    "pid",
+    "kalman",
+    "bms",
+    "thermal",
+    "torque",
+    "foc",
+    "imu",
+    "can_protocol",
+    "watchdog",
+    "ringbuf",
+    "state_machine",
+    "fault_log",
+    "telemetry",
+    "regen",
+    "traction",
+    "controller",
+]
+
+[
+    firmware_obj(
+        name = "arm_" + mod,
+        src = "src/" + mod + ".c",
+        headers = HEADERS,
+    )
+    for mod in COMMON_MODULES + ["startup"]
+]
+
+firmware_image(
+    name = "vehicle_ctrl",
+    objs = [":arm_" + mod for mod in COMMON_MODULES + ["startup"]],
+    linker_script = "linker.ld",
+)
+
+[
+    host_sim_obj(
+        name = "host_" + mod,
+        src = "src/" + mod + ".c",
+        headers = HEADERS,
+    )
+    for mod in COMMON_MODULES
+]
+
+host_sim_obj(
+    name = "host_sim_main",
+    src = "sim/test_control_loop.c",
+    headers = HEADERS,
+)
+
+host_sim_verify(
+    name = "sim_verify",
+    objs = [":host_" + mod for mod in COMMON_MODULES] + [":host_sim_main"],
+)

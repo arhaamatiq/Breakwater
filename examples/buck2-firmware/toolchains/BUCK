@@ -1,0 +1,2 @@
+# Custom hermetic rules in //rules:firmware.bzl invoke the toolchain directly;
+# this cell satisfies the bundled Buck2 prelude's cell alias requirement.

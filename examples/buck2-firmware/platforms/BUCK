@@ -1,0 +1,13 @@
+load(":defs.bzl", "exec_platform")
+
+exec_platform(
+    name = "remote",
+    remote = True,
+    visibility = ["PUBLIC"],
+)
+
+exec_platform(
+    name = "local",
+    remote = False,
+    visibility = ["PUBLIC"],
+)
