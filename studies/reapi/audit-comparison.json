@@ -1,0 +1,152 @@
+{
+  "environment": {
+    "host": "macOS arm64 host + Linux 7.0.14-linuxkit Docker VM (8 vCPU, 2 GiB /dev/shm tmpfs)",
+    "postgres": "postgres:16-alpine (local Docker)",
+    "workers_config": "4 Python worker processes x 3 concurrency = 12 slots, --parallel 4",
+    "reapi_server": "breakwater-exec (Linux namespaces + shared empty netns + OverlayFS, 8 embedded workers)"
+  },
+  "single_trial_microbenchmark_ms": {
+    "task": "reverse_string (solve + verify, n=25)",
+    "docker": {
+      "p50_ms": 686.8,
+      "p95_ms": 1087.6
+    },
+    "subprocess_unsandboxed": {
+      "p50_ms": 99.23,
+      "p95_ms": 170.9
+    },
+    "reapi_uncached": {
+      "executor": "reapi-linux-ns-overlay",
+      "cache_solve": false,
+      "n": 25,
+      "total_ms_p50": 40.17,
+      "total_ms_p95": 45.21,
+      "exec_ms_p50": 36.14,
+      "reapi_stats": {
+        "calls": 52,
+        "cache_hits": 0
+      }
+    },
+    "reapi_solve_cached": {
+      "executor": "reapi-linux-ns-overlay",
+      "cache_solve": true,
+      "n": 25,
+      "total_ms_p50": 26.34,
+      "total_ms_p95": 32.23,
+      "exec_ms_p50": 20.57,
+      "reapi_stats": {
+        "calls": 52,
+        "cache_hits": 25
+      }
+    }
+  },
+  "builtin_17task_audit": {
+    "docker_baseline": {
+      "wall_s": 243.26,
+      "total_trials": 772,
+      "verify_only": 514,
+      "full_mode": 258,
+      "exec_p50_ms": 2854.9,
+      "exec_p95_ms": 6322.8,
+      "exec_p99_ms": 8607.8,
+      "qwait_p50_ms": 1957.3,
+      "findings_count": 16,
+      "scorecard": {
+        "planted": 7,
+        "detected": 7,
+        "missed": 0,
+        "critical_or_high_on_unplanted": 0
+      }
+    },
+    "reapi_uncached": {
+      "label": "reapi-uncached",
+      "cache_solve": false,
+      "wall_s": 23.814,
+      "findings_count": 17,
+      "scorecard": {
+        "planted": 7,
+        "detected": 7,
+        "missed": 0,
+        "critical_or_high_on_unplanted": 0
+      },
+      "db_stats": {
+        "total_trials": 772,
+        "verify_only": 514,
+        "full_mode": 258,
+        "exec_p50_ms": 37.37,
+        "exec_p95_ms": 94.91,
+        "exec_p99_ms": 134.15,
+        "qwait_p50_ms": 282.86,
+        "qwait_p95_ms": 559.46
+      },
+      "reapi_delta": {
+        "actions_submitted": 1019,
+        "actions_cache_hits": 0,
+        "actions_coalesced": 0,
+        "actions_executed": 1019,
+        "ac_hits": 0,
+        "ac_misses": 0
+      }
+    },
+    "reapi_cold_solve_cached": {
+      "label": "reapi-cold-cached",
+      "cache_solve": true,
+      "wall_s": 21.42,
+      "findings_count": 17,
+      "scorecard": {
+        "planted": 7,
+        "detected": 7,
+        "missed": 0,
+        "critical_or_high_on_unplanted": 0
+      },
+      "db_stats": {
+        "total_trials": 772,
+        "verify_only": 514,
+        "full_mode": 258,
+        "exec_p50_ms": 35.16,
+        "exec_p95_ms": 84.14,
+        "exec_p99_ms": 117.86,
+        "qwait_p50_ms": 285.9,
+        "qwait_p95_ms": 650.83
+      },
+      "reapi_delta": {
+        "actions_submitted": 1019,
+        "actions_cache_hits": 51,
+        "actions_coalesced": 13,
+        "actions_executed": 955,
+        "ac_hits": 51,
+        "ac_misses": 196
+      }
+    },
+    "reapi_warm_solve_cached": {
+      "label": "reapi-warm-cached",
+      "cache_solve": true,
+      "wall_s": 22.337,
+      "findings_count": 17,
+      "scorecard": {
+        "planted": 7,
+        "detected": 7,
+        "missed": 0,
+        "critical_or_high_on_unplanted": 0
+      },
+      "db_stats": {
+        "total_trials": 761,
+        "verify_only": 510,
+        "full_mode": 251,
+        "exec_p50_ms": 32.87,
+        "exec_p95_ms": 55.86,
+        "exec_p99_ms": 81.02,
+        "qwait_p50_ms": 257.19,
+        "qwait_p95_ms": 489.92
+      },
+      "reapi_delta": {
+        "actions_submitted": 1001,
+        "actions_cache_hits": 240,
+        "actions_coalesced": 0,
+        "actions_executed": 761,
+        "ac_hits": 240,
+        "ac_misses": 0
+      }
+    }
+  }
+}

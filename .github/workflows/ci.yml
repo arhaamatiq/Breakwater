@@ -39,3 +39,24 @@ jobs:
           uv run breakwater benchmarks
           uv run breakwater benchmarks --check builtin
           uv run python -m breakwater.core.setup
+
+  rust-reapi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install protoc
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends protobuf-compiler libprotobuf-dev
+      - name: Rust unit and REAPI integration tests
+        working-directory: rust
+        run: |
+          cargo test --workspace
+          sudo env PATH="$PATH" BW_REQUIRE_LINUX_NS=1 cargo test -p bw-sandbox linux_namespace_overlay_isolates_tmp_and_mounts_work -- --nocapture
+          cargo build --release --bin breakwater-exec
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - name: Python REAPI executor integration tests
+        run: |
+          uv sync
+          uv run pytest -q tests/test_reapi_executor.py tests/test_layering.py

@@ -310,6 +310,7 @@ is what has been exercised since, and what has not.
 | path | state | how |
 |---|---|---|
 | queue, workers, API, storage | run | the test suite against Postgres; `breakwater chaos` (136 of 136 results, 6 requeues, none lost or duplicated) |
+| REAPI v2 execution backend (`rust/`, `core/reapi.py`) | run | Rust workspace tests on macOS and Linux 7.0 (`bw-cas`, `bw-sandbox`, `bw-scheduler`, `bw-reapi`), `tests/test_reapi_executor.py`, full 17-task `builtin` audit (`--executor reapi`: 7/7 planted flaws, 0 missed), Buck2 remote builds (`examples/buck2-firmware/`), and 100k-action fault campaign ([`docs/reapi-backend.md`](reapi-backend.md), [`studies/reapi/README.md`](../studies/reapi/README.md)) |
 | falsification audit | run | `breakwater audit` on the built-in suite: 7 of 7 planted flaws, the same classes as `studies/builtin-suite/audit.json`; findings replay by id |
 | adding a benchmark | run | the example in [adding-a-benchmark.md](adding-a-benchmark.md), installed as its own package into a clean environment next to a built wheel, then checked and audited |
 | Harbor task parsing | run | `breakwater tasks` on Terminal-Bench v4.0.0: 52 supported, 11 multi-service, 3 GPU |

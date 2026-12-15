@@ -1,0 +1,280 @@
+{
+  "kernel": "7.0.14-linuxkit",
+  "workers": 8,
+  "storage": "tmpfs (/dev/shm)",
+  "notes": {
+    "breakwater_ns": "breakwater-exec with Linux mount/IPC/UTS namespaces, private /tmp tmpfs, shared empty netns via setns, OverlayFS",
+    "breakwater_no_ns": "breakwater-exec with --no-namespaces (bare host processes, matching NativeLink local worker isolation)",
+    "nativelink_simple": "NativeLink v1.10.0, 8 local workers (bare host processes), simple scheduler",
+    "nativelink_cache_lookup": "NativeLink v1.10.0, 8 local workers (bare host processes), cache_lookup + simple scheduler"
+  },
+  "peak_rss_kb": {
+    "breakwater_ns_1200_and_1500": 42472,
+    "breakwater_no_ns_1200": 15760,
+    "breakwater_ns_2000herd_1500clients": 29216,
+    "nativelink_simple_1200": 258508,
+    "nativelink_cache_lookup_1200_and_2000": 191136
+  },
+  "uncached_1200_128clients": {
+    "breakwater_ns": {
+      "target": "http://127.0.0.1:18981",
+      "total_actions": 1200,
+      "unique_actions": 200,
+      "concurrent_clients": 128,
+      "skip_cache": true,
+      "wall_ms": 1052.901667,
+      "throughput_actions_per_sec": 1139.707569671841,
+      "cache_hits": 0,
+      "coalesced_or_cached": 0,
+      "failures": 0,
+      "latency": {
+        "count": 1200,
+        "min_ms": 23.243,
+        "p50_ms": 106.573,
+        "p95_ms": 144.379,
+        "p99_ms": 151.152,
+        "max_ms": 156.969,
+        "mean_ms": 107.83063416666667
+      }
+    },
+    "breakwater_no_ns": {
+      "target": "http://127.0.0.1:18981",
+      "total_actions": 1200,
+      "unique_actions": 200,
+      "concurrent_clients": 128,
+      "skip_cache": true,
+      "wall_ms": 865.753584,
+      "throughput_actions_per_sec": 1386.0756942589799,
+      "cache_hits": 0,
+      "coalesced_or_cached": 0,
+      "failures": 0,
+      "latency": {
+        "count": 1200,
+        "min_ms": 17.862,
+        "p50_ms": 90.436,
+        "p95_ms": 107.833,
+        "p99_ms": 112.421,
+        "max_ms": 116.898,
+        "mean_ms": 88.25070833333334
+      }
+    },
+    "nativelink_simple": {
+      "target": "http://127.0.0.1:50051",
+      "total_actions": 1200,
+      "unique_actions": 200,
+      "concurrent_clients": 128,
+      "skip_cache": true,
+      "wall_ms": 615.284917,
+      "throughput_actions_per_sec": 1950.3159704465827,
+      "cache_hits": 0,
+      "coalesced_or_cached": 0,
+      "failures": 0,
+      "latency": {
+        "count": 1200,
+        "min_ms": 17.273,
+        "p50_ms": 57.541,
+        "p95_ms": 110.341,
+        "p99_ms": 110.617,
+        "max_ms": 144.49,
+        "mean_ms": 60.71344833333333
+      }
+    }
+  },
+  "cold_thundering_herd_1200_60unique_128clients": {
+    "breakwater_ns": {
+      "target": "http://127.0.0.1:18981",
+      "total_actions": 1200,
+      "unique_actions": 60,
+      "concurrent_clients": 128,
+      "skip_cache": false,
+      "wall_ms": 188.760583,
+      "throughput_actions_per_sec": 6357.259449659572,
+      "cache_hits": 809,
+      "coalesced_or_cached": 1140,
+      "failures": 0,
+      "latency": {
+        "count": 1200,
+        "min_ms": 0.104,
+        "p50_ms": 1.816,
+        "p95_ms": 113.335,
+        "p99_ms": 168.613,
+        "max_ms": 188.422,
+        "mean_ms": 19.41552
+      }
+    },
+    "breakwater_no_ns": {
+      "target": "http://127.0.0.1:18981",
+      "total_actions": 1200,
+      "unique_actions": 60,
+      "concurrent_clients": 128,
+      "skip_cache": false,
+      "wall_ms": 201.135376,
+      "throughput_actions_per_sec": 5966.1309903037645,
+      "cache_hits": 822,
+      "coalesced_or_cached": 1140,
+      "failures": 0,
+      "latency": {
+        "count": 1200,
+        "min_ms": 0.102,
+        "p50_ms": 1.984,
+        "p95_ms": 112.696,
+        "p99_ms": 181.765,
+        "max_ms": 200.935,
+        "mean_ms": 20.653486666666666
+      }
+    },
+    "nativelink_simple": {
+      "target": "http://127.0.0.1:50051",
+      "total_actions": 1200,
+      "unique_actions": 60,
+      "concurrent_clients": 128,
+      "skip_cache": false,
+      "wall_ms": 492.410917,
+      "throughput_actions_per_sec": 2436.9890239456245,
+      "cache_hits": 0,
+      "coalesced_or_cached": 0,
+      "failures": 0,
+      "latency": {
+        "count": 1200,
+        "min_ms": 4.256,
+        "p50_ms": 51.124,
+        "p95_ms": 84.696,
+        "p99_ms": 94.152,
+        "max_ms": 99.913,
+        "mean_ms": 47.243635000000005
+      }
+    },
+    "nativelink_cache_lookup": {
+      "target": "http://127.0.0.1:50052",
+      "total_actions": 1200,
+      "unique_actions": 60,
+      "concurrent_clients": 128,
+      "skip_cache": false,
+      "wall_ms": 345.094083,
+      "throughput_actions_per_sec": 3477.312591302819,
+      "cache_hits": 1070,
+      "coalesced_or_cached": 1070,
+      "failures": 1,
+      "latency": {
+        "count": 1200,
+        "min_ms": 2.264,
+        "p50_ms": 20.102,
+        "p95_ms": 163.111,
+        "p99_ms": 165.098,
+        "max_ms": 165.484,
+        "mean_ms": 35.48014333333333
+      }
+    }
+  },
+  "uncached_1500_1500clients": {
+    "breakwater_ns": {
+      "target": "http://127.0.0.1:18981",
+      "total_actions": 1500,
+      "unique_actions": 1500,
+      "concurrent_clients": 1500,
+      "skip_cache": true,
+      "wall_ms": 2031.794376,
+      "throughput_actions_per_sec": 738.263683430926,
+      "cache_hits": 0,
+      "coalesced_or_cached": 0,
+      "failures": 0,
+      "latency": {
+        "count": 1500,
+        "min_ms": 13.382,
+        "p50_ms": 1053.452,
+        "p95_ms": 1928.823,
+        "p99_ms": 2000.563,
+        "max_ms": 2024.23,
+        "mean_ms": 1030.7797073333334
+      }
+    }
+  },
+  "cold_thundering_herd_2000_50unique_1500clients": {
+    "breakwater_ns": {
+      "target": "http://127.0.0.1:18983",
+      "total_actions": 2000,
+      "unique_actions": 50,
+      "concurrent_clients": 1500,
+      "skip_cache": false,
+      "wall_ms": 185.967375,
+      "throughput_actions_per_sec": 10754.574559112856,
+      "cache_hits": 936,
+      "coalesced_or_cached": 1950,
+      "failures": 0,
+      "latency": {
+        "count": 2000,
+        "min_ms": 8.496,
+        "p50_ms": 121.351,
+        "p95_ms": 176.27,
+        "p99_ms": 182.394,
+        "max_ms": 184.88,
+        "mean_ms": 115.28476149999999
+      }
+    },
+    "nativelink_cache_lookup": {
+      "target": "http://127.0.0.1:50052",
+      "total_actions": 2000,
+      "unique_actions": 50,
+      "concurrent_clients": 1500,
+      "skip_cache": false,
+      "wall_ms": 283.17225099999996,
+      "throughput_actions_per_sec": 7062.838936149857,
+      "cache_hits": 1503,
+      "coalesced_or_cached": 1503,
+      "failures": 6,
+      "latency": {
+        "count": 2000,
+        "min_ms": 23.171,
+        "p50_ms": 184.742,
+        "p95_ms": 238.069,
+        "p99_ms": 266.733,
+        "max_ms": 280.803,
+        "mean_ms": 162.4123365
+      }
+    }
+  },
+  "warm_ac_burst_2000_50unique_1500clients": {
+    "breakwater_ns": {
+      "target": "http://127.0.0.1:18983",
+      "total_actions": 2000,
+      "unique_actions": 50,
+      "concurrent_clients": 1500,
+      "skip_cache": false,
+      "wall_ms": 45.130583,
+      "throughput_actions_per_sec": 44315.84675074993,
+      "cache_hits": 2000,
+      "coalesced_or_cached": 2000,
+      "failures": 0,
+      "latency": {
+        "count": 2000,
+        "min_ms": 1.411,
+        "p50_ms": 26.523,
+        "p95_ms": 39.52,
+        "p99_ms": 42.626,
+        "max_ms": 44.123,
+        "mean_ms": 24.839646000000002
+      }
+    },
+    "nativelink_cache_lookup": {
+      "target": "http://127.0.0.1:50052",
+      "total_actions": 2000,
+      "unique_actions": 50,
+      "concurrent_clients": 1500,
+      "skip_cache": false,
+      "wall_ms": 195.67950000000002,
+      "throughput_actions_per_sec": 10220.79471789329,
+      "cache_hits": 2000,
+      "coalesced_or_cached": 2000,
+      "failures": 0,
+      "latency": {
+        "count": 2000,
+        "min_ms": 5.855,
+        "p50_ms": 111.932,
+        "p95_ms": 139.564,
+        "p99_ms": 147.701,
+        "max_ms": 182.393,
+        "mean_ms": 95.503575
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "total_actions": 100000,
+  "workers": 64,
+  "seed": 42,
+  "wall_ms": 7699.919503,
+  "throughput_actions_per_sec": 12987.14875669006,
+  "faults_injected": {
+    "worker_crashes": 1255,
+    "worker_stalls_zombie": 819,
+    "graceful_releases": 1076,
+    "double_submits": 1565,
+    "cas_evictions_repaired": 50
+  },
+  "invariants": {
+    "total_operations": 100000,
+    "completed": 100000,
+    "failed": 0,
+    "unfinished": 0,
+    "results_count": 100000,
+    "executions_started": 103150,
+    "accepted_events": 100000,
+    "suppressed_events": 2384,
+    "stale_events": 819,
+    "completed_without_result": 0,
+    "result_on_unfinished": 0,
+    "double_claims": 0,
+    "results_without_claim": 0,
+    "accepted_events_mismatch": 0,
+    "epoch_mismatch": 0,
+    "lost_results": 0,
+    "ok": true
+  },
+  "ac_integrity_repairs": 50,
+  "pin_protected_skips": 0
+}

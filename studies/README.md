@@ -15,6 +15,7 @@ result files.
 | [`terminal-bench-classic/`](terminal-bench-classic/) | Terminal-Bench classic | planted-flaw receipts, and the quarantine of harness false positives |
 | [`builtin-suite/`](builtin-suite/) | built-in suite | audit of the planted-flaw tasks |
 | [`queue/`](queue/k8s/README.md) | none: the queue itself | chaos demo, Kubernetes failure campaigns and scaling sweeps |
+| [`reapi/`](reapi/README.md) | REAPI v2 execution engine | `docker` vs `reapi` audit comparison, Linux OverlayFS/`setns` staging, Buck2 firmware vs NativeLink, 100k-action fault campaign |
 
 ## terminal-bench/
 

@@ -7,6 +7,7 @@ with a receipt that anyone can replay.
 
 [![ci](https://github.com/arhaamatiq/Breakwater/actions/workflows/ci.yml/badge.svg)](https://github.com/arhaamatiq/Breakwater/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
+![rust](https://img.shields.io/badge/rust-1.85%2B-orange)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 ![Breakwater demo: listing benchmarks, auditing the built-in suite, replaying a finding, queue tests](docs/demo.svg)
@@ -60,6 +61,7 @@ breakwater doctor    # checks Docker, Postgres, disk
 
 # the built-in suite: every planted flaw should be reported
 breakwater audit
+breakwater audit --executor reapi   # optional Rust REAPI v2 backend (requires `cargo build --release` in rust/)
 
 # Terminal-Bench
 git clone https://github.com/harbor-framework/terminal-bench tb
@@ -196,6 +198,23 @@ several fleet sizes: [docs/kubernetes.md](docs/kubernetes.md),
 [results](studies/queue/k8s/README.md). A scheduled audit that watches an
 upstream repository is described in [docs/nightly-audits.md](docs/nightly-audits.md).
 
+## Rust REAPI v2 execution backend
+
+An optional Rust/Tokio Remote Execution API v2 engine lives under `rust/`
+(`breakwater-exec`). It runs either as a drop-in Breakwater executor
+(`--executor reapi`, `BW_EXECUTOR=reapi`) or as a standalone Buck2 remote
+execution and caching server (`breakwater exec serve`, `breakwater exec worker`).
+See [docs/reapi-backend.md](docs/reapi-backend.md) and
+[studies/reapi/README.md](studies/reapi/README.md).
+
+| workload | baseline | `breakwater-exec` | notes |
+|---|---|---|---|
+| built-in 17-task audit (772 trials, uncached) | `docker`: 243.3 s (2,855 ms exec p50) | 23.8 s (37.4 ms exec p50) | 10.2x wall, 76.4x exec p50; 7/7 planted flaws, 0 missed; verify phases always bypass cache |
+| 5,000-file incremental staging (64 actions, Linux 7.0) | hardlinks: 664.1 ms / copy: 987.7 ms | 74.2 ms (Merkle subtree OverlayFS) | 9.0x vs hardlinks, 13.3x vs copy; 320,000 file links avoided |
+| Buck2 ARM Cortex-M4 firmware + 1,500-header HAL (42 actions) | NativeLink v1.10.0 (8w): 12.27 s cold, 1,948 MB RSS | 2.27 s cold, 27.5 MB RSS | 5.4x faster cold and header invalidation; exact SHA-256 binary parity ([example](examples/buck2-firmware/README.md)) |
+| 2,000-action cold thundering herd (1,500 live clients) | NativeLink v1.10.0 (`cache_lookup`): 283 ms, 6 failures | 186 ms (10,755 act/s), 0 failures | 1,950/2,000 coalesced/cached; 44,316 act/s warm; Linux namespaces + shared empty netns (`setns`) |
+| 100,000-action fault campaign (64 workers, 4,765 faults) | - | 7.70 s (12,987 act/s) | 50/50 AC integrity repairs; 0 lost, 0 duplicates, 0 epoch mismatches |
+
 ## Upstream work
 
 - [terminal-bench#1964](https://github.com/harbor-framework/terminal-bench/pull/1964)
@@ -239,12 +258,14 @@ upstream repository is described in [docs/nightly-audits.md](docs/nightly-audits
 ```
 src/breakwater/
   cli.py          the breakwater command
-  core/           queue, workers, storage, tracing; knows no benchmark
+  core/           queue, workers, storage, tracing, REAPI client; knows no benchmark
   audit/          falsification audit, verifier diff, nightly audit, and what they share
   adapters/       one module or package per benchmark, plus the contract (base.py)
   k8sbench/       failure campaigns and scaling sweeps for the queue
+rust/             optional Rust/Tokio REAPI v2 execution engine (breakwater-exec)
+examples/         CI workflow and Buck2 embedded firmware remote execution example
 deploy/           Helm chart, Terraform, Argo workflow, GPU host scripts
-docs/             architecture, adding a benchmark, Kubernetes, failure testing
+docs/             architecture, REAPI backend, adding a benchmark, Kubernetes, failure testing
 studies/          published results with the evidence behind them
 tests/
 ```

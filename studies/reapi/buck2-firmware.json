@@ -1,0 +1,120 @@
+{
+  "kernel": "7.0.14-linuxkit",
+  "workload": "examples/buck2-firmware (ARM Cortex-M4 freestanding C firmware + host closed-loop simulation test, 42 remote actions)",
+  "standard_tree": {
+    "local_reference": {
+      "cold_ms": 543,
+      "firmware_bin_sha256": "b375e8166f00e30eb912fea79865c50954ca8fbeb1ef69526e36855eb8053666",
+      "sim_report_sha256": "0fe694899b59279c11b18396c6e5dfe9a7d3eaa2f88982904cec4191ffd4830d",
+      "sim_report_output": "PASS pid=196 iq_ok=345 iq_fault=0 crc=0x2e3f7473"
+    },
+    "remote_runs": [
+      {
+        "backend": "breakwater-exec-overlay-blake3",
+        "digest_algorithm": "BLAKE3",
+        "cold_ms": 440,
+        "cold_stats": "[2026-12-15T06:25:29.141+00:00] Cache hits: 0% [2026-12-15T06:25:29.141+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) ",
+        "warm_ms": 48,
+        "warm_stats": "[2026-12-15T06:25:31.171+00:00] Cache hits: 100% [2026-12-15T06:25:31.171+00:00] Commands: 42 (cached: 42, remote: 0, local: 0) ",
+        "incremental_1file_ms": 53,
+        "incremental_stats": "[2026-12-15T06:25:31.234+00:00] Cache hits: 0% [2026-12-15T06:25:31.234+00:00] Commands: 2 (cached: 0, remote: 2, local: 0) ",
+        "header_invalidation_ms": 263,
+        "header_invalidation_stats": "[2026-12-15T06:25:31.503+00:00] Cache hits: 0% [2026-12-15T06:25:31.503+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) ",
+        "binary_sha256_parity": true,
+        "header_change_invalidated_output": true,
+        "firmware_bin_sha256": "b375e8166f00e30eb912fea79865c50954ca8fbeb1ef69526e36855eb8053666"
+      },
+      {
+        "backend": "breakwater-exec-overlay-sha256",
+        "digest_algorithm": "SHA256",
+        "cold_ms": 474,
+        "cold_stats": "[2026-12-15T06:25:34.943+00:00] Cache hits: 0% [2026-12-15T06:25:34.943+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) ",
+        "warm_ms": 81,
+        "warm_stats": "[2026-12-15T06:25:37.102+00:00] Cache hits: 100% [2026-12-15T06:25:37.102+00:00] Commands: 42 (cached: 42, remote: 0, local: 0) ",
+        "incremental_1file_ms": 101,
+        "incremental_stats": "[2026-12-15T06:25:37.216+00:00] Cache hits: 0% [2026-12-15T06:25:37.216+00:00] Commands: 2 (cached: 0, remote: 2, local: 0) ",
+        "header_invalidation_ms": 250,
+        "header_invalidation_stats": "[2026-12-15T06:25:37.474+00:00] Cache hits: 0% [2026-12-15T06:25:37.474+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) ",
+        "binary_sha256_parity": true,
+        "header_change_invalidated_output": true,
+        "firmware_bin_sha256": "b375e8166f00e30eb912fea79865c50954ca8fbeb1ef69526e36855eb8053666"
+      },
+      {
+        "backend": "nativelink-v1.10.0-sha256",
+        "digest_algorithm": "SHA256",
+        "cold_ms": 860,
+        "cold_stats": "[2026-12-15T06:25:42.484+00:00] Cache hits: 0% [2026-12-15T06:25:42.484+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) ",
+        "warm_ms": 304,
+        "warm_stats": "[2026-12-15T06:25:45.107+00:00] Cache hits: 100% [2026-12-15T06:25:45.107+00:00] Commands: 42 (cached: 42, remote: 0, local: 0) ",
+        "incremental_1file_ms": 267,
+        "incremental_stats": "[2026-12-15T06:25:45.389+00:00] Cache hits: 0% [2026-12-15T06:25:45.389+00:00] Commands: 2 (cached: 0, remote: 2, local: 0) ",
+        "header_invalidation_ms": 1054,
+        "header_invalidation_stats": "[2026-12-15T06:25:46.450+00:00] Cache hits: 0% [2026-12-15T06:25:46.450+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) ",
+        "binary_sha256_parity": true,
+        "header_change_invalidated_output": true,
+        "firmware_bin_sha256": "b375e8166f00e30eb912fea79865c50954ca8fbeb1ef69526e36855eb8053666"
+      }
+    ]
+  },
+  "hal_1500_headers_tree": {
+    "description": "Same 42-action build with a 1,500-header generated HAL/SDK directory (63,000 header stagings per cold build), 8 concurrent workers on tmpfs",
+    "runs": [
+      {
+        "backend": "breakwater-exec-overlay-blake3",
+        "digest_algorithm": "BLAKE3",
+        "cold_ms": 2373,
+        "warm_ms": 205,
+        "incremental_1file_ms": 155,
+        "header_invalidation_ms": 332,
+        "server_peak_rss_kb": 32212,
+        "firmware_bin_sha256": "b375e8166f00e30eb912fea79865c50954ca8fbeb1ef69526e36855eb8053666",
+        "cold_stats": "[2026-12-15T06:31:49.388+00:00] Cache hits: 0% [2026-12-15T06:31:49.388+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) ",
+        "warm_stats": "[2026-12-15T06:31:52.058+00:00] Cache hits: 100% [2026-12-15T06:31:52.059+00:00] Commands: 42 (cached: 42, remote: 0, local: 0) ",
+        "incr_stats": "[2026-12-15T06:31:52.225+00:00] Cache hits: 0% [2026-12-15T06:31:52.225+00:00] Commands: 2 (cached: 0, remote: 2, local: 0) ",
+        "hdr_stats": "[2026-12-15T06:31:52.569+00:00] Cache hits: 0% [2026-12-15T06:31:52.569+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) "
+      },
+      {
+        "backend": "breakwater-exec-overlay-sha256",
+        "digest_algorithm": "SHA256",
+        "cold_ms": 2267,
+        "warm_ms": 260,
+        "incremental_1file_ms": 133,
+        "header_invalidation_ms": 330,
+        "server_peak_rss_kb": 27476,
+        "firmware_bin_sha256": "b375e8166f00e30eb912fea79865c50954ca8fbeb1ef69526e36855eb8053666",
+        "cold_stats": "[2026-12-15T06:31:58.449+00:00] Cache hits: 0% [2026-12-15T06:31:58.449+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) ",
+        "warm_stats": "[2026-12-15T06:32:01.722+00:00] Cache hits: 100% [2026-12-15T06:32:01.722+00:00] Commands: 42 (cached: 42, remote: 0, local: 0) ",
+        "incr_stats": "[2026-12-15T06:32:01.866+00:00] Cache hits: 0% [2026-12-15T06:32:01.866+00:00] Commands: 2 (cached: 0, remote: 2, local: 0) ",
+        "hdr_stats": "[2026-12-15T06:32:02.203+00:00] Cache hits: 0% [2026-12-15T06:32:02.203+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) "
+      },
+      {
+        "backend": "breakwater-exec-hardlink-sha256",
+        "digest_algorithm": "SHA256",
+        "cold_ms": 2384,
+        "warm_ms": 180,
+        "incremental_1file_ms": 127,
+        "header_invalidation_ms": 390,
+        "server_peak_rss_kb": 28244,
+        "firmware_bin_sha256": "b375e8166f00e30eb912fea79865c50954ca8fbeb1ef69526e36855eb8053666",
+        "cold_stats": "[2026-12-15T06:32:08.118+00:00] Cache hits: 0% [2026-12-15T06:32:08.118+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) ",
+        "warm_stats": "[2026-12-15T06:32:11.115+00:00] Cache hits: 100% [2026-12-15T06:32:11.115+00:00] Commands: 42 (cached: 42, remote: 0, local: 0) ",
+        "incr_stats": "[2026-12-15T06:32:11.257+00:00] Cache hits: 0% [2026-12-15T06:32:11.257+00:00] Commands: 2 (cached: 0, remote: 2, local: 0) ",
+        "hdr_stats": "[2026-12-15T06:32:11.660+00:00] Cache hits: 0% [2026-12-15T06:32:11.660+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) "
+      },
+      {
+        "backend": "nativelink-v1.10.0-8w-sha256",
+        "digest_algorithm": "SHA256",
+        "cold_ms": 12268,
+        "warm_ms": 379,
+        "incremental_1file_ms": 413,
+        "header_invalidation_ms": 1769,
+        "server_peak_rss_kb": 1948096,
+        "firmware_bin_sha256": "b375e8166f00e30eb912fea79865c50954ca8fbeb1ef69526e36855eb8053666",
+        "cold_stats": "[2026-12-15T06:32:28.213+00:00] Cache hits: 0% [2026-12-15T06:32:28.213+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) ",
+        "warm_stats": "[2026-12-15T06:32:30.927+00:00] Cache hits: 100% [2026-12-15T06:32:30.927+00:00] Commands: 42 (cached: 42, remote: 0, local: 0) ",
+        "incr_stats": "[2026-12-15T06:32:31.348+00:00] Cache hits: 0% [2026-12-15T06:32:31.348+00:00] Commands: 2 (cached: 0, remote: 2, local: 0) ",
+        "hdr_stats": "[2026-12-15T06:32:33.122+00:00] Cache hits: 0% [2026-12-15T06:32:33.122+00:00] Commands: 42 (cached: 0, remote: 42, local: 0) "
+      }
+    ]
+  }
+}
