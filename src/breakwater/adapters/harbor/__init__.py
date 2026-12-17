@@ -12,7 +12,7 @@ import os
 from ...core import cas
 from ...core.bundle import Bundle
 from ..base import Benchmark
-from . import conform, runtime
+from . import conform, runtime, static_audit
 from .format import FORMAT
 
 
@@ -40,8 +40,12 @@ class Harbor(Benchmark):
         return replay_diff(receipt, path, n=n, repo=repo, log=log)
 
     def commands(self):
-        return {"conform": ("re-verify recorded Harbor trials and compare rewards",
-                            conform.add_arguments, conform.main)}
+        return {
+            "conform": ("re-verify recorded Harbor trials and compare rewards",
+                        conform.add_arguments, conform.main),
+            "audit-static": ("audit Harbor task verifiers statically for reward, isolation, and runner defects",
+                             static_audit.add_arguments, static_audit.main),
+        }
 
 
 def replay_diff(rec: dict, path: str, *, n=None, repo=None, log=print) -> bool:

@@ -243,3 +243,97 @@ def test_platform_hint_from_arch_specific_wheels(tmp_path):
     os.makedirs(wheels)
     open(os.path.join(wheels, "numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.whl"), "w").close()
     assert parse_task(d).platform == "linux/amd64"
+
+
+# --- E2E-SWE / separate-mode without tests/Dockerfile & static audit ----------
+
+def test_hyphenated_no_network_and_separate_upload_tests(tmp_path):
+    d = _task(tmp_path, """
+        artifacts = ["/app/"]
+        [verifier]
+        environment_mode = "separate"
+        test_case_count = 12
+        [environment]
+        docker_image = "e2eswe/demo:latest"
+        network_mode = "no-network"
+        [verifier.environment]
+        network_mode = "no-network"
+    """, tests_dockerfile=False)
+    s = parse_task(d)
+    assert s.mode == "separate"
+    assert s.upload_tests is True
+    assert s.test_case_count == 12
+    assert s.agent_env.network == "no_network"
+    assert s.verifier_env.network == "no_network"
+    assert s.verifier_env.docker_image == "e2eswe/demo:latest"
+    assert unsupported_reason(s) is None
+
+
+def test_ctrf_reward_disagreement_detected_when_expected_count_set():
+    ctrf = json.dumps({
+        "results": {
+            "summary": {"tests": 10, "passed": 4, "failed": 6},
+            "tests": [{"name": "t0", "status": "passed"}],
+        }
+    }).encode()
+    v = _verdict(0, 1.0, 900, {"reward.txt": b"1\n", "ctrf.json": ctrf}, {}, expected_test_count=10)
+    assert v["outcome"] == "pass"
+    assert v["ctrf_summary"] == {"tests": 10, "passed": 4, "failed": 6}
+    assert v["ctrf_reward_agrees"] is False
+
+    ctrf_ok = json.dumps({
+        "results": {
+            "summary": {"tests": 10, "passed": 10, "failed": 0},
+            "tests": [],
+        }
+    }).encode()
+    v_ok = _verdict(0, 1.0, 900, {"reward.txt": b"1\n", "ctrf.json": ctrf_ok}, {}, expected_test_count=10)
+    assert v_ok["ctrf_reward_agrees"] is True
+
+
+def test_static_audit_detects_verifier_defects(tmp_path):
+    from breakwater.adapters.harbor.static_audit import audit_directory
+
+    d = tmp_path / "demo_task"
+    for sub in ("environment", "solution", "tests"):
+        (d / sub).mkdir(parents=True)
+    (d / "environment" / "Dockerfile").write_text("FROM python:3.12-slim\n")
+    (d / "solution" / "solve.sh").write_text("#!/bin/bash\ntrue\n")
+    (d / "task.toml").write_text(textwrap.dedent("""
+        artifacts = ["/app/"]
+        [verifier]
+        environment_mode = "separate"
+        test_case_count = 5
+        [environment]
+        docker_image = "demo:1"
+        network_mode = "no-network"
+    """))
+    (d / "instruction.md").write_text("Dependencies are installed for you by a `setup.sh` script.\n")
+    (d / "tests" / "test.sh").write_text(textwrap.dedent("""
+        #!/bin/bash
+        bash ./setup.sh
+        pytest --ctrf /logs/verifier/ctrf.json /tests/test_a.py
+        if [ $? -eq 0 ]; then
+          echo 1 > /logs/verifier/reward.txt
+        else
+          echo 0 > /logs/verifier/reward.txt
+        fi
+        bash /app/setup.sh
+    """))
+    (d / "tests" / "Runner.java").write_text('s.replace("\\\\", "\\\\\\\\").replace("\\"", "\\\\\\"");\n')
+    (d / "tests" / "make_ctrf.py").write_text("import json\njson.loads(line)\n")
+
+    rep = audit_directory(str(tmp_path))
+    assert rep["total_tasks"] == 1
+    codes = set(rep["finding_counts"])
+    assert {
+        "NEEDS_TESTS_UPLOAD",
+        "ROOT_SETUP_EXECUTION",
+        "EXIT_CODE_ONLY_REWARD",
+        "PYTEST_WORKSPACE_CONFIG_HIJACK",
+        "POST_REWARD_SETUP_EXECUTION",
+        "JAVA_UNESCAPED_JSON_CONTROL_CHARS",
+        "UNGUARDED_CTRF_JSON_LOADS",
+        "INSTRUCTION_SETUP_CONTRADICTION",
+    } <= codes
+

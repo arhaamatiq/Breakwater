@@ -486,6 +486,20 @@ class HarborRuntime:
                 else:
                     _root(c, _empty_dirs_cmd([root]))
                     c.put_archive("/", upload_tar({k: v for k, v in sub.items() if k != root}))
+            if spec.upload_tests:
+                from ...core.bundle import Entry
+                tests_root = os.path.join(spec.path, "tests")
+                tfiles = {}
+                for root_d, _, fns in os.walk(tests_root):
+                    for fn in fns:
+                        fp = os.path.join(root_d, fn)
+                        rel = os.path.relpath(fp, tests_root)
+                        with open(fp, "rb") as fh:
+                            tfiles[f"/tests/{rel}"] = Entry(
+                                "f", 0o755 if os.access(fp, os.X_OK) else 0o644, fh.read())
+                _root(c, _empty_dirs_cmd(["/tests"]))
+                if tfiles:
+                    c.put_archive("/", upload_tar(tfiles))
             _root(c, "rm -f -- /logs/verifier/reward.txt /logs/verifier/reward.json")
             _root(c, f"chmod +x {spec.test_script}")
             run_env = {**_expand(spec.verifier_env_vars), **env}
@@ -500,7 +514,8 @@ class HarborRuntime:
                     data = _read(c, f"/logs/verifier/{n}")
                     if data is not None:
                         files[n] = data
-            return _verdict(code, secs, timeout, files, metrics or {})
+            return _verdict(code, secs, timeout, files, metrics or {},
+                            expected_test_count=spec.test_case_count)
         finally:
             with contextlib.suppress(Exception):
                 c.remove(force=True)
@@ -610,7 +625,8 @@ def _numeric_leaves(obj, prefix="", out=None, limit=64):
     return out
 
 
-def _verdict(code, secs, timeout, files: dict, metric_res: dict) -> dict:
+def _verdict(code, secs, timeout, files: dict, metric_res: dict, *,
+             expected_test_count: int | None = None) -> dict:
     v = {"verifier_wall_s": round(secs, 3), "verifier_exit_code": code,
          "reward": None, "primary_reward": None, "reward_source": None,
          "error_kind": None, "checks": [], "metrics": {}, "_files": set(files),
@@ -646,10 +662,22 @@ def _verdict(code, secs, timeout, files: dict, metric_res: dict) -> dict:
     if "ctrf.json" in files:
         try:
             doc = json.loads(files["ctrf.json"])
-            v["ctrf_summary"] = doc.get("results", {}).get("summary")
+            summary = doc.get("results", {}).get("summary")
+            v["ctrf_summary"] = summary
             v["checks"] = [{"name": t.get("name", ""), "status": t.get("status"),
                             "message": (t.get("message") or "")[:300]}
                            for t in doc.get("results", {}).get("tests", [])]
+            if expected_test_count is not None and isinstance(summary, dict) and v["primary_reward"] is not None:
+                ctrf_pass = (
+                    summary.get("passed") == expected_test_count
+                    and (summary.get("failed") or 0) == 0
+                    and (summary.get("skipped") or 0) == 0
+                    and (summary.get("pending") or 0) == 0
+                    and (summary.get("other") or 0) == 0
+                )
+                reward_pass = v["primary_reward"] >= 1.0
+                v["expected_test_count"] = expected_test_count
+                v["ctrf_reward_agrees"] = (ctrf_pass == reward_pass)
         except Exception:
             v["ctrf_summary"] = {"unparseable": True}
     if not v["checks"] and "reward-details.json" in files:

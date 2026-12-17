@@ -82,6 +82,11 @@ class HarborTaskSpec:
     # set when the task ships architecture-specific binaries (e.g. x86_64-only
     # wheels): it must run under this platform even on an arm64 host
     platform: str | None = None
+    # optional [verifier].test_case_count (used by E2E-SWE to cross-check CTRF)
+    test_case_count: int | None = None
+    # True when separate-mode verifier reuses the env image and expects tests/
+    # to be uploaded into /tests at grade time (E2E-SWE tasks)
+    upload_tests: bool = False
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -139,7 +144,7 @@ def _network(section: dict | None, default: str = "public") -> str:
     section = section or {}
     mode = section.get("network_mode")
     if mode:
-        return str(mode).lower()
+        return str(mode).lower().replace("-", "_")
     ai = section.get("allow_internet")
     if ai is None:
         return default
@@ -210,9 +215,12 @@ def parse_task(task_dir: str) -> HarborTaskSpec:
         # may override network on top of that baseline.
         vcfg = ver_env_cfg if "environment" in ver_cfg else env_cfg
         net = _network(ver_cfg, default=_network(vcfg))
+        v_img = (
+            vcfg.get("docker_image") if "environment" in ver_cfg else None
+        ) or (None if has_tests_df else env_cfg.get("docker_image"))
         verifier_env = EnvSpec(
             context=tests_dir if has_tests_df else env_dir,
-            docker_image=vcfg.get("docker_image") if "environment" in ver_cfg else None,
+            docker_image=v_img,
             network=net, cpus=_num(vcfg.get("cpus")),
             memory_mb=_num(vcfg.get("memory_mb"), int),
             gpus=int(vcfg.get("gpus") or 0),
@@ -236,7 +244,9 @@ def parse_task(task_dir: str) -> HarborTaskSpec:
                            ((cfg.get("solution") or {}).get("env") or {}).items()},
         collect=collect, test_script="/tests/test.sh",
         steps=len(cfg.get("steps") or []), os=str(env_cfg.get("os", "linux")).lower(),
-        platform=platform_hint(task_dir))
+        platform=platform_hint(task_dir),
+        test_case_count=_num(ver_cfg.get("test_case_count"), int),
+        upload_tests=(mode == "separate" and not has_tests_df))
 
     verifier_contract = {
         "artifacts": artifacts, "mode": mode, "verifier": {
