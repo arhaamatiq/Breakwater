@@ -20,7 +20,7 @@ import inspect
 from ..core import runtimes
 from .base import Benchmark
 
-IN_TREE = ("builtin", "humaneval", "tbench", "harbor", "computeeval")
+IN_TREE = ("builtin", "humaneval", "tbench", "harbor", "computeeval", "programbench")
 
 _cache: dict[str, Benchmark] = {}
 
