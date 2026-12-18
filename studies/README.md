@@ -10,6 +10,9 @@ result files.
 | study | benchmark | what is here |
 |---|---|---|
 | [`terminal-bench/`](terminal-bench/) | Terminal-Bench 4 (Harbor) | verifier diffs, conformance against official Harbor, write-ups, fixtures, overlap index |
+| [`e2e-swe/`](e2e-swe/findings.md) | E2E-SWE (Harbor) | 186-task static verifier census across 11 languages |
+| [`programbench/`](programbench/findings.md) | ProgramBench | 6-probe degenerate executable study, test-registry survey, 30-model leaderboard reconciliation |
+| [`gaia2/`](gaia2/findings.md) | Gaia2 / ARE | 160-scenario live trajectory DAG mutation audit |
 | [`computeeval/`](computeeval/ce-2026-2/findings.md) | NVIDIA ComputeEval 2026-2 | grader audit: mutants, oracle confirmation, stability |
 | [`humaneval/`](humaneval/) | HumanEval | falsification audit results and receipts |
 | [`terminal-bench-classic/`](terminal-bench-classic/) | Terminal-Bench classic | planted-flaw receipts, and the quarantine of harness false positives |

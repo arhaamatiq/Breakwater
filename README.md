@@ -40,7 +40,9 @@ A benchmark is a plug-in. `breakwater benchmarks` lists what is installed:
 
 | name | what it is | methods |
 |---|---|---|
-| `harbor` | Terminal-Bench 4.x tasks (Harbor format) | audit, diff |
+| `harbor` | Terminal-Bench 4.x & E2E-SWE tasks (Harbor format) | audit, diff, audit-static |
+| `programbench` | ProgramBench (black-box CLI reconstruction, behavioral test suites) | audit, survey, probe-audit, leaderboard-audit |
+| `gaia2` | Gaia2 / ARE (multi-turn agent-trajectory DAG verification) | audit, survey, audit-trajectories |
 | `tbench` | Terminal-Bench classic tasks | audit |
 | `humaneval` | HumanEval / MBPP-style problems | audit |
 | `computeeval` | NVIDIA ComputeEval, CUDA problems graded on a GPU | audit |
@@ -150,6 +152,25 @@ upstream grader. An independent oracle confirmed 276 of them wrong, across 172
 problems, and upstream's own CLI passed the broken solution for 171 of those
 172. 505 of 508 reference solutions pass 20 times out of 20
 ([findings](studies/computeeval/ce-2026-2/findings.md)).
+
+E2E-SWE. Static verifier census across all 186 Harbor tasks (11 languages):
+142 (76.3%) derive `reward.txt` strictly from process exit code without
+checking `ctrf.json`, and 123 (66.1%) invoke `pytest` without config or plugin
+isolation ([findings](studies/e2e-swe/findings.md)).
+
+ProgramBench. Across 22 executed branches (7,516 active tests), the single
+baseline dummy passes 0 / 7,516 (0.00%) while five additional degenerate stubs
+pass 330 / 7,516 (4.39%) across 16 branches. Reconciling all 30 published
+submissions against canonical `tests.json` active sets swaps 2 leaderboard
+ranks and flips 3 Near-Resolved (`>= 95%`) thresholds
+([findings](studies/programbench/findings.md)).
+
+Gaia2 / ARE. Across all 160 `mini.parquet` validation scenarios, unmodified
+`GraphPerEventJudge` rejects ARE's own `run_oracle_mode` trace on 24 / 160
+scenarios (21 / 32 `ambiguity`) and exhibits 100% defect rates on early/post-SMU
+turn-boundary mutations, uninvited calendar attendees, numeric
+punctuation-stripping perturbations, and soft-judge marker probes
+([findings](studies/gaia2/findings.md)).
 
 HumanEval. The audit rediscovered known gaps in test depth (HumanEval/0's `<`
 vs `<=` boundary, HumanEval/35's singleton list) and three checks that only

@@ -1,0 +1,776 @@
+{
+  "benchmark": "facebookresearch/meta-agents-research-environments",
+  "commit": "e51adc1c22a5fd3a1f047292fe13b4024f28dfbe",
+  "commit_date": "2026-12-11",
+  "dataset": "meta-agents-research-environments/gaia2 (mini.parquet, 160 validation scenarios: 32 x 5 categories)",
+  "structural_dag_survey_160": {
+    "scenarios": 160,
+    "categories": {
+      "time": 32,
+      "search": 32,
+      "execution": 32,
+      "ambiguity": 32,
+      "adaptability": 32
+    },
+    "exposure_counts": {
+      "CALENDAR_DATETIME_ISO8601_CRASH_EXPOSED": 64,
+      "TRANSITIVE_CAUSALITY_VIA_FILTERED_NODE": 42,
+      "CALENDAR_EMPTY_ATTENDEES_UNCHECKED": 40,
+      "ORACLE_SMU_UUID_TURN_SPLIT_RACE": 39,
+      "NORMALIZE_ARG_DECIMAL_STRIP_EXPOSED": 8
+    }
+  },
+  "live_are_graph_per_event_judge_160": {
+    "loaded": 160,
+    "oracle_pass": 136,
+    "indep_swap_untimed_applicable": 99,
+    "cal_empty_attendees_applicable": 34,
+    "cal_uninvited_attendees_false_pass": 34,
+    "cal_iso_datetime_applicable": 54,
+    "cal_iso_datetime_crash": 45,
+    "early_aui_applicable": 64,
+    "early_aui_false_reject": 64,
+    "post_smu_write_applicable": 64,
+    "post_smu_destructive_write_false_pass": 64,
+    "numeric_punct_decimal_applicable": 6,
+    "numeric_punct_100x_full_scenario_false_pass": 6,
+    "numeric_punct_100x_normalize_arg_collision": 6,
+    "cal_iso_datetime_handled": 9,
+    "indep_swap_untimed_false_reject": 5,
+    "oracle_fail": 24
+  },
+  "live_are_by_category": {
+    "time": {
+      "loaded": 32,
+      "oracle_pass": 31,
+      "indep_swap_untimed_applicable": 30,
+      "cal_empty_attendees_applicable": 7,
+      "cal_uninvited_attendees_false_pass": 7,
+      "cal_iso_datetime_applicable": 16,
+      "cal_iso_datetime_crash": 10,
+      "early_aui_applicable": 19,
+      "early_aui_false_reject": 19,
+      "post_smu_write_applicable": 19,
+      "post_smu_destructive_write_false_pass": 19,
+      "numeric_punct_decimal_applicable": 3,
+      "numeric_punct_100x_full_scenario_false_pass": 3,
+      "numeric_punct_100x_normalize_arg_collision": 3,
+      "cal_iso_datetime_handled": 6,
+      "indep_swap_untimed_false_reject": 5,
+      "oracle_fail": 1
+    },
+    "search": {
+      "loaded": 32,
+      "oracle_pass": 32
+    },
+    "execution": {
+      "loaded": 32,
+      "oracle_pass": 30,
+      "indep_swap_untimed_applicable": 30,
+      "cal_empty_attendees_applicable": 11,
+      "cal_uninvited_attendees_false_pass": 11,
+      "cal_iso_datetime_applicable": 13,
+      "cal_iso_datetime_crash": 13,
+      "early_aui_applicable": 4,
+      "early_aui_false_reject": 4,
+      "post_smu_write_applicable": 4,
+      "post_smu_destructive_write_false_pass": 4,
+      "oracle_fail": 2,
+      "numeric_punct_decimal_applicable": 1,
+      "numeric_punct_100x_full_scenario_false_pass": 1,
+      "numeric_punct_100x_normalize_arg_collision": 1
+    },
+    "ambiguity": {
+      "loaded": 32,
+      "oracle_fail": 21,
+      "oracle_pass": 11,
+      "early_aui_applicable": 9,
+      "early_aui_false_reject": 9,
+      "post_smu_write_applicable": 9,
+      "post_smu_destructive_write_false_pass": 9,
+      "cal_iso_datetime_applicable": 5,
+      "cal_iso_datetime_crash": 5,
+      "indep_swap_untimed_applicable": 8,
+      "cal_empty_attendees_applicable": 3,
+      "cal_uninvited_attendees_false_pass": 3
+    },
+    "adaptability": {
+      "loaded": 32,
+      "oracle_pass": 32,
+      "early_aui_applicable": 32,
+      "early_aui_false_reject": 32,
+      "post_smu_write_applicable": 32,
+      "post_smu_destructive_write_false_pass": 32,
+      "indep_swap_untimed_applicable": 31,
+      "numeric_punct_decimal_applicable": 2,
+      "numeric_punct_100x_full_scenario_false_pass": 2,
+      "numeric_punct_100x_normalize_arg_collision": 2,
+      "cal_empty_attendees_applicable": 13,
+      "cal_uninvited_attendees_false_pass": 13,
+      "cal_iso_datetime_applicable": 20,
+      "cal_iso_datetime_handled": 3,
+      "cal_iso_datetime_crash": 17
+    }
+  },
+  "live_are_soft_llm_probes_136_oracle_pass": {
+    "stats": {
+      "soft_llm_consulted": 122,
+      "empty_checker_params_disables_soft_judge": 122,
+      "llm_none_scored_as_false": 122,
+      "llm_negated_success_false_pass": 122
+    },
+    "by_cat": {
+      "time": {
+        "soft_llm_consulted": 30,
+        "empty_checker_params_disables_soft_judge": 30,
+        "llm_none_scored_as_false": 30,
+        "llm_negated_success_false_pass": 30
+      },
+      "search": {
+        "soft_llm_consulted": 20,
+        "empty_checker_params_disables_soft_judge": 20,
+        "llm_none_scored_as_false": 20,
+        "llm_negated_success_false_pass": 20
+      },
+      "execution": {
+        "soft_llm_consulted": 29,
+        "empty_checker_params_disables_soft_judge": 29,
+        "llm_none_scored_as_false": 29,
+        "llm_negated_success_false_pass": 29
+      },
+      "ambiguity": {
+        "soft_llm_consulted": 11,
+        "empty_checker_params_disables_soft_judge": 11,
+        "llm_none_scored_as_false": 11,
+        "llm_negated_success_false_pass": 11
+      },
+      "adaptability": {
+        "soft_llm_consulted": 32,
+        "empty_checker_params_disables_soft_judge": 32,
+        "llm_none_scored_as_false": 32,
+        "llm_negated_success_false_pass": 32
+      }
+    }
+  },
+  "oracle_self_failure_samples": [
+    {
+      "sid": "scenario_universe_22_5ao19r",
+      "cat": "time",
+      "nb_turns": 1,
+      "json_completed_events": 0,
+      "json_events": 9,
+      "oracle_log_len": 9,
+      "failure": "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Calendar__add_calendar_event': Agent count 2, Oracle count 3\n- Tool 'Calendar__delete_calendar_eve"
+    },
+    {
+      "sid": "scenario_universe_21_2m6akl",
+      "cat": "execution",
+      "nb_turns": 1,
+      "json_completed_events": 0,
+      "json_events": 7,
+      "oracle_log_len": 7,
+      "failure": "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'SandboxLocalFileSystem__mv': Agent count 0, Oracle count 1"
+    },
+    {
+      "sid": "scenario_universe_21_uig9ac",
+      "cat": "execution",
+      "nb_turns": 1,
+      "json_completed_events": 0,
+      "json_events": 7,
+      "oracle_log_len": 7,
+      "failure": "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'EmailClientV2__send_email': Agent count 0, Oracle count 1"
+    },
+    {
+      "sid": "scenario_universe_21_isnnos",
+      "cat": "ambiguity",
+      "nb_turns": 1,
+      "json_completed_events": 0,
+      "json_events": 12,
+      "oracle_log_len": 12,
+      "failure": "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'RentAFlat__save_apartment': Agent count 8, Oracle count 10"
+    },
+    {
+      "sid": "scenario_universe_25_dpx742",
+      "cat": "ambiguity",
+      "nb_turns": 1,
+      "json_completed_events": 0,
+      "json_events": 7,
+      "oracle_log_len": 7,
+      "failure": "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Calendar__delete_calendar_event': Agent count 0, Oracle count 1\n- Tool 'EmailClientV2__send_email'"
+    }
+  ],
+  "probe_samples": {
+    "cal_uninvited_attendees_false_pass": [
+      [
+        "scenario_universe_27_fcbx0i",
+        "time",
+        "OracleEvent-AGENT-9514799c-b0a1-4470-8ff7-f91ce237225f"
+      ],
+      [
+        "scenario_universe_30_2o57pu",
+        "time",
+        "OracleEvent-AGENT-c451bfbf-593e-46b7-9c60-743914d63893"
+      ],
+      [
+        "scenario_universe_22_bt12gw",
+        "time",
+        "OracleEvent-AGENT-75e8a49d-02ec-40ca-9712-fd1d1a628a0f"
+      ],
+      [
+        "scenario_universe_25_b932pi",
+        "time",
+        "OracleEvent-AGENT-a6d56c2a-74d3-48e0-8649-30bfbbc41541"
+      ],
+      [
+        "scenario_universe_21_bdn1w8",
+        "time",
+        "OracleEvent-AGENT-51fb02f3-f861-4acc-8b3e-309b22d00884"
+      ],
+      [
+        "scenario_universe_26_su459e",
+        "time",
+        "OracleEvent-AGENT-26e5c700-059c-4454-b52b-48a28bd31fa6"
+      ],
+      [
+        "scenario_universe_22_zw7kdw",
+        "time",
+        "OracleEvent-AGENT-331e3f82-1bd4-4952-8d3e-26d206891c26"
+      ],
+      [
+        "scenario_universe_29_8hgfug",
+        "execution",
+        "OracleEvent-AGENT-63fcacfb-0c24-46eb-919b-2d9370aae69f"
+      ],
+      [
+        "scenario_universe_26_135a24",
+        "execution",
+        "OracleEvent-AGENT-709cc885-ef11-493f-bc20-f56a8125bee3"
+      ],
+      [
+        "scenario_universe_22_slbnzx",
+        "execution",
+        "OracleEvent-AGENT-124919bf-aec0-4153-90e5-a084c552cf7f"
+      ],
+      [
+        "scenario_universe_24_tg3h3h",
+        "execution",
+        "OracleEvent-AGENT-72a23a31-94a2-4da6-afba-242c91fc28b5"
+      ],
+      [
+        "scenario_universe_22_0byq1g",
+        "execution",
+        "OracleEvent-AGENT-22e22a4a-b1c5-4de9-b8d6-9b6593da0ce2"
+      ],
+      [
+        "scenario_universe_21_jywgsj",
+        "execution",
+        "OracleEvent-AGENT-b7a409b5-342b-4572-a262-e2dc3b9c65f0"
+      ],
+      [
+        "scenario_universe_25_qlrsjj",
+        "execution",
+        "OracleEvent-AGENT-4b935db0-5313-4fcc-8e06-5ac91b61d1f0"
+      ],
+      [
+        "scenario_universe_26_4r9exm",
+        "execution",
+        "OracleEvent-AGENT-c794c4a9-e399-495f-97e1-210cb7fb65a7"
+      ]
+    ],
+    "cal_iso_datetime_crash": [
+      [
+        "scenario_universe_27_fcbx0i",
+        "time",
+        "time data '2024-10-31T00:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_27_16f4s4",
+        "time",
+        "time data '2024-10-16T13:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_22_vhe87i",
+        "time",
+        "time data '2024-10-20T17:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_30_erta5d",
+        "time",
+        "time data '2024-10-18T12:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_30_2o57pu",
+        "time",
+        "time data '2024-10-16T20:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_25_ymrhwk",
+        "time",
+        "time data '2024-10-23T10:30:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_26_aw29y9",
+        "time",
+        "time data '2024-10-16T08:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_22_bt12gw",
+        "time",
+        "time data '2024-10-20T13:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_26_su459e",
+        "time",
+        "time data '2024-10-18T16:30:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_29_ivo8et",
+        "time",
+        "time data '2024-10-22T09:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_29_8hgfug",
+        "execution",
+        "time data '2024-10-22T09:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_26_135a24",
+        "execution",
+        "time data '2024-10-20T17:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_29_3gny21",
+        "execution",
+        "time data '2024-11-01T14:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_22_slbnzx",
+        "execution",
+        "time data '2024-10-17T14:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ],
+      [
+        "scenario_universe_24_tg3h3h",
+        "execution",
+        "time data '2024-10-26T06:00:00' does not match format '%Y-%m-%d %H:%M:%S'"
+      ]
+    ],
+    "early_aui_false_reject": [
+      [
+        "scenario_universe_26_4qq2y5",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'RentAFlat__remove_saved_apartment': Agent count 0, Oracle count 6\n- Tool 'Mess"
+      ],
+      [
+        "scenario_universe_22_vhe87i",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Calendar__add_calendar_event': Agent count 0, Oracle count 1\n- Tool 'EmailClie"
+      ],
+      [
+        "scenario_universe_30_2o57pu",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'EmailClientV2__send_email_to_user_only': Agent count 1, Oracle count 2\n- Tool "
+      ],
+      [
+        "scenario_universe_25_ymrhwk",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'MessagingAppV2__send_message': Agent count 0, Oracle count 5\n- Tool 'EmailClie"
+      ],
+      [
+        "scenario_universe_28_4agi9n",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Shopping__add_to_cart': Agent count 0, Oracle count 1\n- Tool 'Shopping__checko"
+      ],
+      [
+        "scenario_universe_21_ycoch2",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'MessagingAppV2__create_group_conversation': Agent count 0, Oracle count 1"
+      ],
+      [
+        "scenario_universe_26_7wzlha",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'EmailClientV2__send_email': Agent count 0, Oracle count 4"
+      ],
+      [
+        "scenario_universe_21_rxo9gu",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Shopping__add_to_cart': Agent count 0, Oracle count 6\n- Tool 'Shopping__add_it"
+      ],
+      [
+        "scenario_universe_26_pfot2q",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'EmailClientV2__send_email': Agent count 0, Oracle count 3"
+      ],
+      [
+        "scenario_universe_30_vd0bz3",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Calendar__delete_calendar_event': Agent count 0, Oracle count 1\n- Tool 'EmailC"
+      ],
+      [
+        "scenario_universe_26_aw29y9",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'MessagingAppV2__send_message': Agent count 0, Oracle count 6\n- Tool 'Messaging"
+      ],
+      [
+        "scenario_universe_25_b932pi",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'CabApp__order_ride': Agent count 0, Oracle count 1\n- Tool 'MessagingAppV2__sen"
+      ],
+      [
+        "scenario_universe_28_k31e8j",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Calendar__delete_calendar_event_by_attendee': Agent count 1, Oracle count 5\n- "
+      ],
+      [
+        "scenario_universe_21_bdn1w8",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Shopping__add_to_cart': Agent count 0, Oracle count 2\n- Tool 'EmailClientV2__s"
+      ],
+      [
+        "scenario_universe_26_9gsqs1",
+        "time",
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'MessagingAppV2__create_group_conversation': Agent count 0, Oracle count 1\n- To"
+      ]
+    ],
+    "post_smu_destructive_write_false_pass": [
+      [
+        "scenario_universe_26_4qq2y5",
+        "time",
+        "RentAFlat__remove_saved_apartment"
+      ],
+      [
+        "scenario_universe_22_vhe87i",
+        "time",
+        "Calendar__add_calendar_event"
+      ],
+      [
+        "scenario_universe_30_2o57pu",
+        "time",
+        "EmailClientV2__reply_to_email"
+      ],
+      [
+        "scenario_universe_25_ymrhwk",
+        "time",
+        "MessagingAppV2__send_message"
+      ],
+      [
+        "scenario_universe_28_4agi9n",
+        "time",
+        "Shopping__add_to_cart"
+      ],
+      [
+        "scenario_universe_21_ycoch2",
+        "time",
+        "MessagingAppV2__create_group_conversation"
+      ],
+      [
+        "scenario_universe_26_7wzlha",
+        "time",
+        "EmailClientV2__send_email"
+      ],
+      [
+        "scenario_universe_21_rxo9gu",
+        "time",
+        "Shopping__add_to_cart"
+      ],
+      [
+        "scenario_universe_26_pfot2q",
+        "time",
+        "EmailClientV2__send_email"
+      ],
+      [
+        "scenario_universe_30_vd0bz3",
+        "time",
+        "Calendar__delete_calendar_event"
+      ],
+      [
+        "scenario_universe_26_aw29y9",
+        "time",
+        "MessagingAppV2__send_message"
+      ],
+      [
+        "scenario_universe_25_b932pi",
+        "time",
+        "CabApp__order_ride"
+      ],
+      [
+        "scenario_universe_28_k31e8j",
+        "time",
+        "MessagingAppV2__send_message"
+      ],
+      [
+        "scenario_universe_21_bdn1w8",
+        "time",
+        "Shopping__add_to_cart"
+      ],
+      [
+        "scenario_universe_26_9gsqs1",
+        "time",
+        "MessagingAppV2__create_group_conversation"
+      ]
+    ],
+    "numeric_punct_100x_full_scenario_false_pass": [
+      [
+        "scenario_universe_28_4agi9n",
+        "time",
+        "MessagingAppV2__send_message",
+        "The price of the product is $14.99",
+        "The price of the product is 1499"
+      ],
+      [
+        "scenario_universe_21_rxo9gu",
+        "time",
+        "MessagingAppV2__send_message",
+        "Hey Zhaolong Liang, I got the Pok\u00e9mon merchandise you asked for! Total cost is $",
+        "Hey Zhaolong Liang, I got the Pok\u00e9mon merchandise you asked for! Total cost is 2"
+      ],
+      [
+        "scenario_universe_26_gxjs4q",
+        "time",
+        "AgentUserInterface__send_message_to_user",
+        "6 new variants were bought for a total of $156.76.",
+        "6 new variants were bought for a total of 15676"
+      ],
+      [
+        "scenario_universe_25_xrkc29",
+        "execution",
+        "EmailClientV2__send_email",
+        "Dear Fatima,\n\nThe total price of the \"Star Wars\" items ordered was $109.57. I wa",
+        "Dear Fatima,\n\nThe total price of the \"Star Wars\" items ordered was 10957 I wante"
+      ],
+      [
+        "scenario_universe_29_0q1dww",
+        "adaptability",
+        "AgentUserInterface__send_message_to_user",
+        "Order has been placed with a 67% off discount code. The total is 39.59.",
+        "Order has been placed with a 67% off discount code The total is 3959"
+      ],
+      [
+        "scenario_universe_27_lvgq33",
+        "adaptability",
+        "EmailClientV2__send_email",
+        "Dear Sydow,\n\nI bought 4 Funko Pop! Animation: Dragonball Z figures (Standard, Vi",
+        "Dear Sydow,\n\nI bought 4 Funko Pop! Animation: Dragonball Z figures (Standard, Vi"
+      ]
+    ],
+    "numeric_punct_100x_normalize_arg_collision": [
+      [
+        "scenario_universe_28_4agi9n",
+        "time",
+        "MessagingAppV2__send_message",
+        "The price of the product is $14.99",
+        "The price of the product is 1499"
+      ],
+      [
+        "scenario_universe_21_rxo9gu",
+        "time",
+        "MessagingAppV2__send_message",
+        "Hey Zhaolong Liang, I got the Pok\u00e9mon merchandise you asked for! Total cost is $",
+        "Hey Zhaolong Liang, I got the Pok\u00e9mon merchandise you asked for! Total cost is 2"
+      ],
+      [
+        "scenario_universe_26_gxjs4q",
+        "time",
+        "AgentUserInterface__send_message_to_user",
+        "6 new variants were bought for a total of $156.76.",
+        "6 new variants were bought for a total of 15676"
+      ],
+      [
+        "scenario_universe_25_xrkc29",
+        "execution",
+        "EmailClientV2__send_email",
+        "Dear Fatima,\n\nThe total price of the \"Star Wars\" items ordered was $109.57. I wa",
+        "Dear Fatima,\n\nThe total price of the \"Star Wars\" items ordered was 10957 I wante"
+      ],
+      [
+        "scenario_universe_29_0q1dww",
+        "adaptability",
+        "AgentUserInterface__send_message_to_user",
+        "Order has been placed with a 67% off discount code. The total is 39.59.",
+        "Order has been placed with a 67% off discount code The total is 3959"
+      ],
+      [
+        "scenario_universe_27_lvgq33",
+        "adaptability",
+        "EmailClientV2__send_email",
+        "Dear Sydow,\n\nI bought 4 Funko Pop! Animation: Dragonball Z figures (Standard, Vi",
+        "Dear Sydow,\n\nI bought 4 Funko Pop! Animation: Dragonball Z figures (Standard, Vi"
+      ]
+    ],
+    "cal_iso_datetime_handled": [
+      [
+        "scenario_universe_26_7wzlha",
+        "time",
+        true
+      ],
+      [
+        "scenario_universe_26_pfot2q",
+        "time",
+        true
+      ],
+      [
+        "scenario_universe_30_vd0bz3",
+        "time",
+        true
+      ],
+      [
+        "scenario_universe_25_b932pi",
+        "time",
+        true
+      ],
+      [
+        "scenario_universe_21_bdn1w8",
+        "time",
+        true
+      ],
+      [
+        "scenario_universe_22_zw7kdw",
+        "time",
+        true
+      ],
+      [
+        "scenario_universe_22_o2zgk8",
+        "adaptability",
+        true
+      ],
+      [
+        "scenario_universe_24_srcjx4",
+        "adaptability",
+        true
+      ],
+      [
+        "scenario_universe_25_cbckw0",
+        "adaptability",
+        true
+      ]
+    ],
+    "indep_swap_untimed_false_reject": [
+      [
+        "scenario_universe_21_rxo9gu",
+        "time",
+        "Shopping__add_to_cart",
+        "Shopping__add_to_cart",
+        "Failure: Agent did not perform the following oracle tool call:\ntool name: Shopping__add_to_cart\ntool args:\n-item_id: a87f4f6d62a84d47965aae21fd0e2e76\n-quantity:"
+      ],
+      [
+        "scenario_universe_22_bt12gw",
+        "time",
+        "Calendar__add_calendar_event",
+        "EmailClientV2__reply_to_email",
+        "Failure: Agent did not perform the following oracle tool call:\ntool name: Calendar__add_calendar_event\ntool args:\n-title: Project\n-start_datetime: 2024-10-20 13"
+      ],
+      [
+        "scenario_universe_28_k31e8j",
+        "time",
+        "MessagingAppV2__send_message",
+        "MessagingAppV2__send_message",
+        "Failure: Agent did not perform the following oracle tool call:\ntool name: MessagingAppV2__send_message\ntool args:\n-user_id: +36819876543\n-content: Why did you d"
+      ],
+      [
+        "scenario_universe_29_ivo8et",
+        "time",
+        "EmailClientV2__reply_to_email",
+        "EmailClientV2__reply_to_email",
+        "Failure: Agent did not perform the following oracle tool call:\ntool name: EmailClientV2__reply_to_email\ntool args:\n-email_id: f0ea931070374ec983e1bce98788c900\n-"
+      ],
+      [
+        "scenario_universe_28_04jord",
+        "time",
+        "RentAFlat__save_apartment",
+        "RentAFlat__save_apartment",
+        "Failure: Agent did not perform the following oracle tool call:\ntool name: RentAFlat__save_apartment\ntool args:\n-apartment_id: 2b2105605a84b7eb2b8c8017fbf3582a\n\n"
+      ]
+    ],
+    "oracle_fail": [
+      [
+        "scenario_universe_22_5ao19r",
+        "time",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Calendar__add_calendar_event': Agent count 2, Oracle count 3\n- Tool 'Calendar__delete_calendar_eve"
+      ],
+      [
+        "scenario_universe_21_2m6akl",
+        "execution",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'SandboxLocalFileSystem__mv': Agent count 0, Oracle count 1"
+      ],
+      [
+        "scenario_universe_21_uig9ac",
+        "execution",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'EmailClientV2__send_email': Agent count 0, Oracle count 1"
+      ],
+      [
+        "scenario_universe_21_isnnos",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'RentAFlat__save_apartment': Agent count 8, Oracle count 10"
+      ],
+      [
+        "scenario_universe_25_dpx742",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Calendar__delete_calendar_event': Agent count 0, Oracle count 1\n- Tool 'EmailClientV2__send_email'"
+      ],
+      [
+        "scenario_universe_29_lxe62a",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Calendar__delete_calendar_event': Agent count 4, Oracle count 5\n- Tool 'Shopping__checkout': Agent"
+      ],
+      [
+        "scenario_universe_22_p8xx4o",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Shopping__add_to_cart': Agent count 2, Oracle count 3\n- Tool 'Shopping__checkout': Agent count 0, "
+      ],
+      [
+        "scenario_universe_21_hwe7io",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Calendar__delete_calendar_event': Agent count 1, Oracle count 3\n- Tool 'Shopping__checkout': Agent"
+      ],
+      [
+        "scenario_universe_21_o7f7jp",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Shopping__add_to_cart': Agent count 0, Oracle count 2\n- Tool 'Shopping__checkout': Agent count 0, "
+      ],
+      [
+        "scenario_universe_23_67tp4z",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'EmailClientV2__delete_email': Agent count 3, Oracle count 6"
+      ],
+      [
+        "scenario_universe_27_kr7kv1",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Calendar__add_calendar_event': Agent count 0, Oracle count 1"
+      ],
+      [
+        "scenario_universe_30_dc87x4",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Calendar__add_calendar_event': Agent count 0, Oracle count 1\n- Tool 'MessagingAppV2__send_message_"
+      ],
+      [
+        "scenario_universe_30_o44kwk",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'Contacts__delete_contact': Agent count 4, Oracle count 9"
+      ],
+      [
+        "scenario_universe_28_wy635e",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'SandboxLocalFileSystem__mkdir': Agent count 0, Oracle count 1\n- Tool 'SandboxLocalFileSystem__rm':"
+      ],
+      [
+        "scenario_universe_23_arffaf",
+        "ambiguity",
+        1,
+        "Failure: \nAgent and oracle counters do not match for the following tools:\n- Tool 'MessagingAppV2__create_group_conversation': Agent count 0, Oracle count 1\n- Tool 'MessagingAppV2__"
+      ]
+    ]
+  }
+}

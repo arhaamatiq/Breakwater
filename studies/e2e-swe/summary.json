@@ -1,0 +1,79 @@
+{
+  "benchmark": "facebookresearch/E2E-SWE",
+  "commit": "e696e96cb0f024d3231a9c1a41527c016d872f36",
+  "commit_date": "2026-10-28",
+  "license": "CC BY-NC 4.0",
+  "total_tasks": 186,
+  "finding_counts": {
+    "NEEDS_TESTS_UPLOAD": 186,
+    "ROOT_SETUP_EXECUTION": 176,
+    "EXIT_CODE_ONLY_REWARD": 142,
+    "PYTEST_WORKSPACE_CONFIG_HIJACK": 123,
+    "INSTRUCTION_SETUP_CONTRADICTION": 41,
+    "UNGUARDED_CTRF_JSON_LOADS": 8,
+    "JAVA_UNESCAPED_JSON_CONTROL_CHARS": 6,
+    "SWIFT_STDOUT_SUBSTRING_PASS": 6,
+    "NODE_SKIP_COUNTED_AS_PASS": 4,
+    "POST_REWARD_SETUP_EXECUTION": 3,
+    "UTF8_TRUNCATION_CRASH": 2,
+    "AGENT_NODE_MODULES_HIJACK": 1,
+    "IGNORED_SETUP_SH": 1
+  },
+  "exit_code_only_by_language": {
+    "Python": {
+      "total": 103,
+      "exit_only": 102,
+      "ctrf_checked": 1
+    },
+    "C++": {
+      "total": 15,
+      "exit_only": 4,
+      "ctrf_checked": 11
+    },
+    "Java": {
+      "total": 15,
+      "exit_only": 2,
+      "ctrf_checked": 13
+    },
+    "Go": {
+      "total": 14,
+      "exit_only": 11,
+      "ctrf_checked": 3
+    },
+    "C": {
+      "total": 9,
+      "exit_only": 9,
+      "ctrf_checked": 0
+    },
+    "Swift": {
+      "total": 8,
+      "exit_only": 0,
+      "ctrf_checked": 8
+    },
+    "JavaScript": {
+      "total": 6,
+      "exit_only": 3,
+      "ctrf_checked": 3
+    },
+    "TypeScript": {
+      "total": 6,
+      "exit_only": 2,
+      "ctrf_checked": 4
+    },
+    "C#": {
+      "total": 4,
+      "exit_only": 4,
+      "ctrf_checked": 0
+    },
+    "Rust": {
+      "total": 4,
+      "exit_only": 4,
+      "ctrf_checked": 0
+    },
+    "Kotlin": {
+      "total": 2,
+      "exit_only": 1,
+      "ctrf_checked": 1
+    }
+  }
+}

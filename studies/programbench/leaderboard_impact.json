@@ -1,0 +1,1180 @@
+{
+  "benchmark": "ProgramBench/submissions",
+  "programbench_commit": "895f65916bc5ba34a915d36da321fde0301125ad",
+  "submissions_commit": "0e2d155aed1ce72f55ec9ab357d9b3b17f29f19e",
+  "models_audited": 30,
+  "total_near_resolved_flips": 3,
+  "rank_swaps": [
+    {
+      "model": "20260918_mini-v2.4.5_muse-spark-1.3-max",
+      "published_rank": 8,
+      "canonical_rank": 7,
+      "published_mean_pct": 70.764,
+      "canonical_mean_pct": 70.764,
+      "delta_pp": 0.0
+    },
+    {
+      "model": "20260717_mini-v2.4.5_opus-4.8-xhigh",
+      "published_rank": 7,
+      "canonical_rank": 8,
+      "published_mean_pct": 70.862,
+      "canonical_mean_pct": 70.501,
+      "delta_pp": -0.361
+    },
+    {
+      "model": "20260508_mini-v2.2.6_gpt-5-5-xhigh",
+      "published_rank": 10,
+      "canonical_rank": 9,
+      "published_mean_pct": 69.835,
+      "canonical_mean_pct": 69.896,
+      "delta_pp": 0.061
+    },
+    {
+      "model": "20260802_mini-v2.4.2_gpt-5-6-sol-xhigh",
+      "published_rank": 9,
+      "canonical_rank": 10,
+      "published_mean_pct": 69.89,
+      "canonical_mean_pct": 69.89,
+      "delta_pp": 0.0
+    }
+  ],
+  "models": [
+    {
+      "published_rank": 1,
+      "canonical_rank": 1,
+      "model": "20261005_mini-v2.4.5_opus-5.5-xhigh",
+      "tasks_scored": 195,
+      "published_mean_pct": 89.95,
+      "canonical_mean_pct": 89.95,
+      "mean_delta_pp": 0.0,
+      "published_near_resolved": 141,
+      "canonical_near_resolved": 141,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 0,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 2,
+      "canonical_rank": 2,
+      "model": "20261007_mini-v2.4.6_muse-wonder-full",
+      "tasks_scored": 200,
+      "published_mean_pct": 88.522,
+      "canonical_mean_pct": 88.522,
+      "mean_delta_pp": 0.0,
+      "published_near_resolved": 120,
+      "canonical_near_resolved": 120,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 0,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 3,
+      "canonical_rank": 3,
+      "model": "20260929_mini-v2.4.5_muse-wonder-xhigh",
+      "tasks_scored": 199,
+      "published_mean_pct": 86.885,
+      "canonical_mean_pct": 86.885,
+      "mean_delta_pp": 0.0,
+      "published_near_resolved": 101,
+      "canonical_near_resolved": 101,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 0,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 4,
+      "canonical_rank": 4,
+      "model": "20261001_mini-v2.4.5_gpt-6-astra-max",
+      "tasks_scored": 200,
+      "published_mean_pct": 86.884,
+      "canonical_mean_pct": 86.884,
+      "mean_delta_pp": 0.0,
+      "published_near_resolved": 105,
+      "canonical_near_resolved": 105,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 0,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 5,
+      "canonical_rank": 5,
+      "model": "20261007_mini-v2.4.5_fable-5.1-xhigh",
+      "tasks_scored": 196,
+      "published_mean_pct": 84.234,
+      "canonical_mean_pct": 84.234,
+      "mean_delta_pp": 0.0,
+      "published_near_resolved": 111,
+      "canonical_near_resolved": 111,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 0,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 6,
+      "canonical_rank": 6,
+      "model": "20260731_mini-v2.4.2_opus-5-xhigh",
+      "tasks_scored": 198,
+      "published_mean_pct": 75.438,
+      "canonical_mean_pct": 75.438,
+      "mean_delta_pp": 0.0,
+      "published_near_resolved": 74,
+      "canonical_near_resolved": 74,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 1,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 8,
+      "canonical_rank": 7,
+      "model": "20260918_mini-v2.4.5_muse-spark-1.3-max",
+      "tasks_scored": 200,
+      "published_mean_pct": 70.764,
+      "canonical_mean_pct": 70.764,
+      "mean_delta_pp": 0.0,
+      "published_near_resolved": 50,
+      "canonical_near_resolved": 50,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 3,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 7,
+      "canonical_rank": 8,
+      "model": "20260717_mini-v2.4.5_opus-4.8-xhigh",
+      "tasks_scored": 200,
+      "published_mean_pct": 70.862,
+      "canonical_mean_pct": 70.501,
+      "mean_delta_pp": -0.361,
+      "published_near_resolved": 33,
+      "canonical_near_resolved": 32,
+      "missing_active_tests": 920,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 0,
+      "threshold_flips": [
+        {
+          "task_id": "tomarrell__wrapcheck.c058da1",
+          "published_pct": 99.78,
+          "canonical_pct": 93.33,
+          "direction": "dropped_below_95"
+        }
+      ],
+      "top_anomalies": [
+        {
+          "task_id": "ammarabouzor__tui-journal.2b4540d",
+          "published_pct": 72.33,
+          "canonical_pct": 58.56,
+          "delta_pp": -13.78,
+          "missing_active": 267,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "tomarrell__wrapcheck.c058da1",
+          "published_pct": 99.78,
+          "canonical_pct": 93.33,
+          "delta_pp": -6.44,
+          "missing_active": 31,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "sigoden__argc.04a08f1",
+          "published_pct": 52.16,
+          "canonical_pct": 48.44,
+          "delta_pp": -3.72,
+          "missing_active": 71,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "svenstaro__miniserve.8449e8b",
+          "published_pct": 94.22,
+          "canonical_pct": 91.12,
+          "delta_pp": -3.1,
+          "missing_active": 10,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "rs__curlie.5dfcbb1",
+          "published_pct": 92.89,
+          "canonical_pct": 90.48,
+          "delta_pp": -2.41,
+          "missing_active": 18,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 10,
+      "canonical_rank": 9,
+      "model": "20260508_mini-v2.2.6_gpt-5-5-xhigh",
+      "tasks_scored": 198,
+      "published_mean_pct": 69.835,
+      "canonical_mean_pct": 69.896,
+      "mean_delta_pp": 0.061,
+      "published_near_resolved": 27,
+      "canonical_near_resolved": 27,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 273,
+      "extra_unexpected_tests": 3,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "yassinebridi__serpl.c48a9d7",
+          "published_pct": 62.11,
+          "canonical_pct": 65.95,
+          "delta_pp": 3.84,
+          "missing_active": 0,
+          "ignored_scored": 29,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "antonmedv__walk.bf802ef",
+          "published_pct": 89.57,
+          "canonical_pct": 92.25,
+          "delta_pp": 2.68,
+          "missing_active": 0,
+          "ignored_scored": 44,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "noborus__ov.b96c2ba",
+          "published_pct": 79.83,
+          "canonical_pct": 81.69,
+          "delta_pp": 1.86,
+          "missing_active": 0,
+          "ignored_scored": 52,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 76.65,
+          "canonical_pct": 78.45,
+          "delta_pp": 1.8,
+          "missing_active": 0,
+          "ignored_scored": 17,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "mkj__dropbear.75f699b",
+          "published_pct": 65.49,
+          "canonical_pct": 66.42,
+          "delta_pp": 0.93,
+          "missing_active": 0,
+          "ignored_scored": 11,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 9,
+      "canonical_rank": 10,
+      "model": "20260802_mini-v2.4.2_gpt-5-6-sol-xhigh",
+      "tasks_scored": 200,
+      "published_mean_pct": 69.89,
+      "canonical_mean_pct": 69.89,
+      "mean_delta_pp": 0.0,
+      "published_near_resolved": 31,
+      "canonical_near_resolved": 31,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 5,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 11,
+      "canonical_rank": 11,
+      "model": "20260910_mini-v2.4.5_muse-spark-1.3-xhigh",
+      "tasks_scored": 199,
+      "published_mean_pct": 68.961,
+      "canonical_mean_pct": 68.944,
+      "mean_delta_pp": -0.017,
+      "published_near_resolved": 33,
+      "canonical_near_resolved": 33,
+      "missing_active_tests": 35,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 2,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "direnv__direnv.02040c7",
+          "published_pct": 83.42,
+          "canonical_pct": 79.98,
+          "delta_pp": -3.44,
+          "missing_active": 35,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 12,
+      "canonical_rank": 12,
+      "model": "20260507_mini-v2.2.6_gpt-5-5-high",
+      "tasks_scored": 196,
+      "published_mean_pct": 67.004,
+      "canonical_mean_pct": 67.087,
+      "mean_delta_pp": 0.083,
+      "published_near_resolved": 10,
+      "canonical_near_resolved": 10,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 276,
+      "extra_unexpected_tests": 4,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "yassinebridi__serpl.c48a9d7",
+          "published_pct": 61.88,
+          "canonical_pct": 65.71,
+          "delta_pp": 3.82,
+          "missing_active": 0,
+          "ignored_scored": 29,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "antonmedv__walk.bf802ef",
+          "published_pct": 83.83,
+          "canonical_pct": 87.56,
+          "delta_pp": 3.73,
+          "missing_active": 0,
+          "ignored_scored": 44,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "noborus__ov.b96c2ba",
+          "published_pct": 84.57,
+          "canonical_pct": 86.9,
+          "delta_pp": 2.33,
+          "missing_active": 0,
+          "ignored_scored": 52,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 63.16,
+          "canonical_pct": 64.64,
+          "delta_pp": 1.48,
+          "missing_active": 0,
+          "ignored_scored": 17,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "jrnxf__thokr.09375ef",
+          "published_pct": 83.82,
+          "canonical_pct": 84.77,
+          "delta_pp": 0.95,
+          "missing_active": 0,
+          "ignored_scored": 5,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 13,
+      "canonical_rank": 13,
+      "model": "20260717_mini-v2.4.5_glm-5.2",
+      "tasks_scored": 199,
+      "published_mean_pct": 64.916,
+      "canonical_mean_pct": 64.595,
+      "mean_delta_pp": -0.321,
+      "published_near_resolved": 17,
+      "canonical_near_resolved": 15,
+      "missing_active_tests": 920,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 0,
+      "threshold_flips": [
+        {
+          "task_id": "shashwatah__jot.a92aad8",
+          "published_pct": 95.3,
+          "canonical_pct": 94.28,
+          "direction": "dropped_below_95"
+        },
+        {
+          "task_id": "sheepla__pingu.926d475",
+          "published_pct": 95.43,
+          "canonical_pct": 93.92,
+          "direction": "dropped_below_95"
+        }
+      ],
+      "top_anomalies": [
+        {
+          "task_id": "ammarabouzor__tui-journal.2b4540d",
+          "published_pct": 66.96,
+          "canonical_pct": 54.21,
+          "delta_pp": -12.75,
+          "missing_active": 267,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "tomarrell__wrapcheck.c058da1",
+          "published_pct": 87.31,
+          "canonical_pct": 81.67,
+          "delta_pp": -5.64,
+          "missing_active": 31,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "rs__curlie.5dfcbb1",
+          "published_pct": 88.89,
+          "canonical_pct": 86.58,
+          "delta_pp": -2.31,
+          "missing_active": 18,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "sclevine__yj.8016400",
+          "published_pct": 84.89,
+          "canonical_pct": 82.79,
+          "delta_pp": -2.1,
+          "missing_active": 19,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "svenstaro__miniserve.8449e8b",
+          "published_pct": 63.95,
+          "canonical_pct": 61.84,
+          "delta_pp": -2.1,
+          "missing_active": 10,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 14,
+      "canonical_rank": 14,
+      "model": "20260815_mini-v2.4.2_gemini-3-7-flash",
+      "tasks_scored": 199,
+      "published_mean_pct": 61.553,
+      "canonical_mean_pct": 61.553,
+      "mean_delta_pp": 0.0,
+      "published_near_resolved": 11,
+      "canonical_near_resolved": 11,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 2,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 15,
+      "canonical_rank": 15,
+      "model": "20260730_mini-v2.2.8_gpt-5-6-sol",
+      "tasks_scored": 197,
+      "published_mean_pct": 58.692,
+      "canonical_mean_pct": 58.692,
+      "mean_delta_pp": 0.0,
+      "published_near_resolved": 5,
+      "canonical_near_resolved": 5,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 3,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 16,
+      "canonical_rank": 16,
+      "model": "20260908_mini-v2.4.2_muse-spark-1.2-xhigh",
+      "tasks_scored": 198,
+      "published_mean_pct": 57.771,
+      "canonical_mean_pct": 57.773,
+      "mean_delta_pp": 0.001,
+      "published_near_resolved": 9,
+      "canonical_near_resolved": 9,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 6,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 17,
+      "canonical_rank": 17,
+      "model": "20260507_mini-v2.2.6_gpt-5-5",
+      "tasks_scored": 199,
+      "published_mean_pct": 56.796,
+      "canonical_mean_pct": 56.869,
+      "mean_delta_pp": 0.074,
+      "published_near_resolved": 3,
+      "canonical_near_resolved": 3,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 279,
+      "extra_unexpected_tests": 3,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "yassinebridi__serpl.c48a9d7",
+          "published_pct": 60.31,
+          "canonical_pct": 64.51,
+          "delta_pp": 4.19,
+          "missing_active": 0,
+          "ignored_scored": 29,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "antonmedv__walk.bf802ef",
+          "published_pct": 80.43,
+          "canonical_pct": 84.04,
+          "delta_pp": 3.61,
+          "missing_active": 0,
+          "ignored_scored": 44,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "noborus__ov.b96c2ba",
+          "published_pct": 72.49,
+          "canonical_pct": 74.58,
+          "delta_pp": 2.09,
+          "missing_active": 0,
+          "ignored_scored": 52,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 61.13,
+          "canonical_pct": 62.43,
+          "delta_pp": 1.3,
+          "missing_active": 0,
+          "ignored_scored": 17,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "rs__curlie.5dfcbb1",
+          "published_pct": 82.31,
+          "canonical_pct": 83.12,
+          "delta_pp": 0.81,
+          "missing_active": 0,
+          "ignored_scored": 8,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 18,
+      "canonical_rank": 18,
+      "model": "20260731_mini-v2.4.2_gemini-3-6-flash",
+      "tasks_scored": 198,
+      "published_mean_pct": 56.224,
+      "canonical_mean_pct": 56.224,
+      "mean_delta_pp": 0.0,
+      "published_near_resolved": 8,
+      "canonical_near_resolved": 8,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 4,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 19,
+      "canonical_rank": 19,
+      "model": "20260507_mini-v2.2.6_opus-4-7-xhigh",
+      "tasks_scored": 199,
+      "published_mean_pct": 55.116,
+      "canonical_mean_pct": 55.117,
+      "mean_delta_pp": 0.001,
+      "published_near_resolved": 9,
+      "canonical_near_resolved": 9,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 3,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 20,
+      "canonical_rank": 20,
+      "model": "20260729_mini-v2.2.8_gemini-3-5-flash",
+      "tasks_scored": 198,
+      "published_mean_pct": 54.136,
+      "canonical_mean_pct": 54.134,
+      "mean_delta_pp": -0.002,
+      "published_near_resolved": 6,
+      "canonical_near_resolved": 6,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 18,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "guumaster__hostctl.d6d9699",
+          "published_pct": 62.82,
+          "canonical_pct": 62.32,
+          "delta_pp": -0.5,
+          "missing_active": 0,
+          "ignored_scored": 0,
+          "extra_tests": 14
+        }
+      ]
+    },
+    {
+      "published_rank": 21,
+      "canonical_rank": 21,
+      "model": "20260430_mini-v2.2.6_opus-4-6",
+      "tasks_scored": 200,
+      "published_mean_pct": 52.154,
+      "canonical_mean_pct": 52.186,
+      "mean_delta_pp": 0.032,
+      "published_near_resolved": 5,
+      "canonical_near_resolved": 5,
+      "missing_active_tests": 621,
+      "ignored_tests_still_scored": 262,
+      "extra_unexpected_tests": 3,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "yassinebridi__serpl.c48a9d7",
+          "published_pct": 40.81,
+          "canonical_pct": 43.65,
+          "delta_pp": 2.84,
+          "missing_active": 0,
+          "ignored_scored": 29,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "noborus__ov.b96c2ba",
+          "published_pct": 87.32,
+          "canonical_pct": 89.18,
+          "delta_pp": 1.85,
+          "missing_active": 0,
+          "ignored_scored": 52,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "mkj__dropbear.75f699b",
+          "published_pct": 51.77,
+          "canonical_pct": 52.47,
+          "delta_pp": 0.7,
+          "missing_active": 0,
+          "ignored_scored": 11,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 0.0,
+          "canonical_pct": 0.0,
+          "delta_pp": 0.0,
+          "missing_active": 621,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 22,
+      "canonical_rank": 22,
+      "model": "20260429_mini-v2.2.6_opus-4-7",
+      "tasks_scored": 200,
+      "published_mean_pct": 51.804,
+      "canonical_mean_pct": 51.484,
+      "mean_delta_pp": -0.32,
+      "published_near_resolved": 6,
+      "canonical_near_resolved": 6,
+      "missing_active_tests": 621,
+      "ignored_tests_still_scored": 262,
+      "extra_unexpected_tests": 2,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 91.26,
+          "canonical_pct": 12.98,
+          "delta_pp": -78.28,
+          "missing_active": 621,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "antonmedv__walk.bf802ef",
+          "published_pct": 74.26,
+          "canonical_pct": 79.81,
+          "delta_pp": 5.56,
+          "missing_active": 0,
+          "ignored_scored": 44,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "yassinebridi__serpl.c48a9d7",
+          "published_pct": 60.54,
+          "canonical_pct": 64.51,
+          "delta_pp": 3.97,
+          "missing_active": 0,
+          "ignored_scored": 29,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "noborus__ov.b96c2ba",
+          "published_pct": 71.09,
+          "canonical_pct": 73.14,
+          "delta_pp": 2.05,
+          "missing_active": 0,
+          "ignored_scored": 52,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "jrnxf__thokr.09375ef",
+          "published_pct": 63.15,
+          "canonical_pct": 63.86,
+          "delta_pp": 0.72,
+          "missing_active": 0,
+          "ignored_scored": 5,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 23,
+      "canonical_rank": 23,
+      "model": "20260429_mini-v2.2.6_sonnet-4-6",
+      "tasks_scored": 192,
+      "published_mean_pct": 48.598,
+      "canonical_mean_pct": 48.624,
+      "mean_delta_pp": 0.026,
+      "published_near_resolved": 3,
+      "canonical_near_resolved": 3,
+      "missing_active_tests": 1258,
+      "ignored_tests_still_scored": 250,
+      "extra_unexpected_tests": 8,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "noborus__ov.b96c2ba",
+          "published_pct": 87.16,
+          "canonical_pct": 88.79,
+          "delta_pp": 1.63,
+          "missing_active": 0,
+          "ignored_scored": 52,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "antonmedv__walk.bf802ef",
+          "published_pct": 48.3,
+          "canonical_pct": 49.77,
+          "delta_pp": 1.47,
+          "missing_active": 0,
+          "ignored_scored": 44,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 0.96,
+          "canonical_pct": 0.14,
+          "delta_pp": -0.82,
+          "missing_active": 621,
+          "ignored_scored": 0,
+          "extra_tests": 1
+        },
+        {
+          "task_id": "rhysd__kiro-editor.4157485",
+          "published_pct": 85.88,
+          "canonical_pct": 86.42,
+          "delta_pp": 0.54,
+          "missing_active": 0,
+          "ignored_scored": 6,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "duckdb__duckdb.bdb65ec",
+          "published_pct": 0.0,
+          "canonical_pct": 0.0,
+          "delta_pp": 0.0,
+          "missing_active": 637,
+          "ignored_scored": 1,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 24,
+      "canonical_rank": 24,
+      "model": "20260906_mini-v2.4.2_muse-spark-1.1-xhigh",
+      "tasks_scored": 198,
+      "published_mean_pct": 47.462,
+      "canonical_mean_pct": 47.464,
+      "mean_delta_pp": 0.001,
+      "published_near_resolved": 8,
+      "canonical_near_resolved": 8,
+      "missing_active_tests": 0,
+      "ignored_tests_still_scored": 0,
+      "extra_unexpected_tests": 8,
+      "threshold_flips": [],
+      "top_anomalies": []
+    },
+    {
+      "published_rank": 25,
+      "canonical_rank": 25,
+      "model": "20260429_mini-v2.2.6_gpt-5-4",
+      "tasks_scored": 200,
+      "published_mean_pct": 38.676,
+      "canonical_mean_pct": 38.431,
+      "mean_delta_pp": -0.245,
+      "published_near_resolved": 0,
+      "canonical_near_resolved": 0,
+      "missing_active_tests": 621,
+      "ignored_tests_still_scored": 262,
+      "extra_unexpected_tests": 2,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 63.11,
+          "canonical_pct": 8.98,
+          "delta_pp": -54.13,
+          "missing_active": 621,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "antonmedv__walk.bf802ef",
+          "published_pct": 30.21,
+          "canonical_pct": 31.46,
+          "delta_pp": 1.24,
+          "missing_active": 0,
+          "ignored_scored": 44,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "noborus__ov.b96c2ba",
+          "published_pct": 36.68,
+          "canonical_pct": 37.74,
+          "delta_pp": 1.06,
+          "missing_active": 0,
+          "ignored_scored": 52,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "mkj__dropbear.75f699b",
+          "published_pct": 57.96,
+          "canonical_pct": 58.77,
+          "delta_pp": 0.81,
+          "missing_active": 0,
+          "ignored_scored": 11,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 26,
+      "canonical_rank": 26,
+      "model": "20260429_mini-v2.2.6_gemini-3-1-pro",
+      "tasks_scored": 198,
+      "published_mean_pct": 37.119,
+      "canonical_mean_pct": 36.951,
+      "mean_delta_pp": -0.168,
+      "published_near_resolved": 0,
+      "canonical_near_resolved": 0,
+      "missing_active_tests": 621,
+      "ignored_tests_still_scored": 262,
+      "extra_unexpected_tests": 4,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 45.63,
+          "canonical_pct": 6.49,
+          "delta_pp": -39.14,
+          "missing_active": 621,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "yassinebridi__serpl.c48a9d7",
+          "published_pct": 52.91,
+          "canonical_pct": 56.12,
+          "delta_pp": 3.2,
+          "missing_active": 0,
+          "ignored_scored": 29,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "rs__curlie.5dfcbb1",
+          "published_pct": 79.03,
+          "canonical_pct": 79.8,
+          "delta_pp": 0.77,
+          "missing_active": 0,
+          "ignored_scored": 8,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "mkj__dropbear.75f699b",
+          "published_pct": 39.53,
+          "canonical_pct": 40.18,
+          "delta_pp": 0.65,
+          "missing_active": 0,
+          "ignored_scored": 11,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "rhysd__kiro-editor.4157485",
+          "published_pct": 63.36,
+          "canonical_pct": 64.01,
+          "delta_pp": 0.65,
+          "missing_active": 0,
+          "ignored_scored": 6,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 27,
+      "canonical_rank": 27,
+      "model": "20260429_mini-v2.2.6_gemini-3-flash",
+      "tasks_scored": 199,
+      "published_mean_pct": 32.629,
+      "canonical_mean_pct": 32.467,
+      "mean_delta_pp": -0.162,
+      "published_near_resolved": 0,
+      "canonical_near_resolved": 0,
+      "missing_active_tests": 621,
+      "ignored_tests_still_scored": 262,
+      "extra_unexpected_tests": 20,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 41.75,
+          "canonical_pct": 5.94,
+          "delta_pp": -35.81,
+          "missing_active": 621,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "antonmedv__walk.bf802ef",
+          "published_pct": 26.17,
+          "canonical_pct": 28.87,
+          "delta_pp": 2.7,
+          "missing_active": 0,
+          "ignored_scored": 44,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "mkj__dropbear.75f699b",
+          "published_pct": 47.05,
+          "canonical_pct": 47.83,
+          "delta_pp": 0.78,
+          "missing_active": 0,
+          "ignored_scored": 11,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "rs__curlie.5dfcbb1",
+          "published_pct": 70.33,
+          "canonical_pct": 71.0,
+          "delta_pp": 0.67,
+          "missing_active": 0,
+          "ignored_scored": 8,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "guumaster__hostctl.d6d9699",
+          "published_pct": 52.68,
+          "canonical_pct": 52.05,
+          "delta_pp": -0.63,
+          "missing_active": 0,
+          "ignored_scored": 0,
+          "extra_tests": 14
+        }
+      ]
+    },
+    {
+      "published_rank": 28,
+      "canonical_rank": 28,
+      "model": "20260429_mini-v2.2.6_haiku-4-5",
+      "tasks_scored": 200,
+      "published_mean_pct": 30.42,
+      "canonical_mean_pct": 30.223,
+      "mean_delta_pp": -0.196,
+      "published_near_resolved": 0,
+      "canonical_near_resolved": 0,
+      "missing_active_tests": 621,
+      "ignored_tests_still_scored": 262,
+      "extra_unexpected_tests": 9,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 56.31,
+          "canonical_pct": 8.01,
+          "delta_pp": -48.3,
+          "missing_active": 621,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "yassinebridi__serpl.c48a9d7",
+          "published_pct": 54.26,
+          "canonical_pct": 57.55,
+          "delta_pp": 3.29,
+          "missing_active": 0,
+          "ignored_scored": 29,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "antonmedv__walk.bf802ef",
+          "published_pct": 44.04,
+          "canonical_pct": 46.01,
+          "delta_pp": 1.97,
+          "missing_active": 0,
+          "ignored_scored": 44,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "noborus__ov.b96c2ba",
+          "published_pct": 56.2,
+          "canonical_pct": 57.82,
+          "delta_pp": 1.62,
+          "missing_active": 0,
+          "ignored_scored": 52,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "rs__curlie.5dfcbb1",
+          "published_pct": 56.63,
+          "canonical_pct": 57.29,
+          "delta_pp": 0.65,
+          "missing_active": 0,
+          "ignored_scored": 8,
+          "extra_tests": 0
+        }
+      ]
+    },
+    {
+      "published_rank": 29,
+      "canonical_rank": 29,
+      "model": "20260429_mini-v2.2.6_gpt-5-4-mini",
+      "tasks_scored": 199,
+      "published_mean_pct": 17.103,
+      "canonical_mean_pct": 17.135,
+      "mean_delta_pp": 0.032,
+      "published_near_resolved": 0,
+      "canonical_near_resolved": 0,
+      "missing_active_tests": 621,
+      "ignored_tests_still_scored": 253,
+      "extra_unexpected_tests": 2,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "yassinebridi__serpl.c48a9d7",
+          "published_pct": 41.03,
+          "canonical_pct": 43.88,
+          "delta_pp": 2.85,
+          "missing_active": 0,
+          "ignored_scored": 29,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "antonmedv__walk.bf802ef",
+          "published_pct": 25.96,
+          "canonical_pct": 28.64,
+          "delta_pp": 2.68,
+          "missing_active": 0,
+          "ignored_scored": 44,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "sheepla__pingu.926d475",
+          "published_pct": 18.28,
+          "canonical_pct": 17.46,
+          "delta_pp": -0.82,
+          "missing_active": 0,
+          "ignored_scored": 5,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 0.96,
+          "canonical_pct": 0.14,
+          "delta_pp": -0.82,
+          "missing_active": 621,
+          "ignored_scored": 0,
+          "extra_tests": 1
+        }
+      ]
+    },
+    {
+      "published_rank": 30,
+      "canonical_rank": 30,
+      "model": "20260429_mini-v2.2.6_gpt-5-mini",
+      "tasks_scored": 200,
+      "published_mean_pct": 16.151,
+      "canonical_mean_pct": 16.0,
+      "mean_delta_pp": -0.151,
+      "published_near_resolved": 0,
+      "canonical_near_resolved": 0,
+      "missing_active_tests": 621,
+      "ignored_tests_still_scored": 262,
+      "extra_unexpected_tests": 177,
+      "threshold_flips": [],
+      "top_anomalies": [
+        {
+          "task_id": "unhappychoice__gittype.34b72d0",
+          "published_pct": 33.01,
+          "canonical_pct": 4.7,
+          "delta_pp": -28.31,
+          "missing_active": 621,
+          "ignored_scored": 0,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "stacked-git__stgit.430027d",
+          "published_pct": 20.0,
+          "canonical_pct": 11.36,
+          "delta_pp": -8.64,
+          "missing_active": 0,
+          "ignored_scored": 0,
+          "extra_tests": 162
+        },
+        {
+          "task_id": "yassinebridi__serpl.c48a9d7",
+          "published_pct": 41.26,
+          "canonical_pct": 44.12,
+          "delta_pp": 2.87,
+          "missing_active": 0,
+          "ignored_scored": 29,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "antonmedv__walk.bf802ef",
+          "published_pct": 22.34,
+          "canonical_pct": 24.65,
+          "delta_pp": 2.31,
+          "missing_active": 0,
+          "ignored_scored": 44,
+          "extra_tests": 0
+        },
+        {
+          "task_id": "noborus__ov.b96c2ba",
+          "published_pct": 35.28,
+          "canonical_pct": 36.29,
+          "delta_pp": 1.02,
+          "missing_active": 0,
+          "ignored_scored": 52,
+          "extra_tests": 0
+        }
+      ]
+    }
+  ]
+}
